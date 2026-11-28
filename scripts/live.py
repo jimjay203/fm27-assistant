@@ -197,6 +197,7 @@ def import_live(
     countries = club_countries(conn, save)
     export, alias = namen.export_namen(conn, save), namen.alias_laden(config_dir)
     n_own = n_attr = 0
+    verlauf: dict[str, dict] = {}
     abweichend: list[str] = []
     with conn:
         sid = fm_import._replace_snapshot(conn, save, f"live_{date}", date, "live")
@@ -234,12 +235,14 @@ def import_live(
                 )
             if c["attrs"]:
                 n_attr += 1
+                verlauf[uid] = c["attrs"]
                 for attr, v in c["attrs"].items():
                     conn.execute(
                         "INSERT OR REPLACE INTO player_attributes VALUES(?,?,?,?,?,?,?)",
                         (sid, uid, attr, v, 0, v, v),
                     )
             n_own += c["own"]
+    attribute_mitschreiben(conn, save, verlauf, date)  # Verlauf wie beim Laden im Kaderplaner
     n_no_country = sum(
         1 for r in conn.execute("SELECT club_country FROM players WHERE snapshot_id=?", (sid,))
         if r[0] is None

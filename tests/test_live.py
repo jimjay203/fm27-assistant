@@ -85,6 +85,17 @@ def test_import_replaces_snapshot_and_stores_view():
     assert conn.execute("SELECT value FROM players WHERE player_uid='1'").fetchone()[0] == 1_500_000
 
 
+def test_import_writes_attribute_history_for_own_players_only():
+    conn = common.connect(":memory:")
+    r = resp(row(1, "Eigen"), row(3, "Fremd", club_id=9))
+    live.import_live(conn, "test", r, CFG, lambda m: None, DERIVED)
+    live.import_live(conn, "test", r, CFG, lambda m: None, DERIVED)  # gleicher Tag: ein Stand
+    got = conn.execute(
+        "SELECT player_uid, COUNT(*), COUNT(DISTINCT datum) FROM attribut_verlauf WHERE save='test' GROUP BY 1"
+    ).fetchall()
+    assert [tuple(z) for z in got] == [("1", N_ATTR, 1)]
+
+
 def test_import_requires_calibrated_wage_period():
     conn = common.connect(":memory:")
     uncal = CFG | {"gehalt": {"periode": None, "faktor": 1.0}}
