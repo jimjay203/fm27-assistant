@@ -83,11 +83,13 @@ def stat_scores(v: pd.Series, spec: dict) -> pd.Series:
 
 
 def score_profile(
-    df: pd.DataFrame, profile: dict, defaults: dict, min_minuten: int | None = None
+    df: pd.DataFrame, profile: dict, defaults: dict, min_minuten: int | None = None, stufen_min=None
 ) -> pd.DataFrame:
     """Spieler des Profils (Position, Minuten) mit score, n_stats, spitze und Einzelwerten (v_/s_<stat>)."""
     threshold = min_minuten if min_minuten is not None else defaults.get("min_minuten", 900)
     sub = df[df["minutes"].fillna(0) >= threshold]
+    if stufen_min is not None:  # je Liga-Stufe (Video-Annahme), zusätzlich zur allgemeinen Untergrenze
+        sub = sub[sub["minutes"].fillna(0) >= sub["league"].map(stufen_min).fillna(threshold)]
     sub = sub[sub["position"].map(lambda p: position_ok(p, profile["positionen"]))].copy()
     specs = profile["stats"]
     scores = {}
@@ -471,6 +473,8 @@ def main(argv=None) -> None:
     ap.add_argument("--quelle", choices=["live", "db"], default="live")
     ap.add_argument("--url", default=live.DEFAULT_URL)
     ap.add_argument("--min-minuten", type=int)
+    ap.add_argument("--stufen-minuten", choices=["saison", "winter"],
+                    help="Mindestminuten je Liga-Stufe (config/saison.yaml tier_minuten, Video-Annahme, ungeprüft)")
     ap.add_argument("--max-alter", type=int)
     ap.add_argument("--liga", help="Teil des Liganamens, z. B. 'Bundesliga'")
     ap.add_argument("--nur-volle-daten", action="store_true", help="nur Ligen mit vollem Datensatz")
@@ -553,7 +557,12 @@ def main(argv=None) -> None:
         )
         return
 
-    sc = score_profile(df, prof, defaults, a.min_minuten)
+    stufen_min = None
+    if a.stufen_minuten:
+        lg_ = ligen.Ligen.laden(a.config_dir, common.resolve_save(a.save))
+        winter = a.stufen_minuten == "winter"
+        stufen_min = lambda d: lg_.min_minuten(d, winter)  # noqa: E731
+    sc = score_profile(df, prof, defaults, a.min_minuten, stufen_min)
     if defaults.get("nur_senior", True) and "team" in sc:
         sc = sc[sc["team"] == "Senior Team"]
     if a.nur_volle_daten:

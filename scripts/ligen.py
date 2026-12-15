@@ -125,6 +125,13 @@ class Ligen:
         ]  # fmt: skip
         return pd.Series([np.nan if x is None else x for x in werte], index=df.index, dtype=float)
 
+    def min_minuten(self, division, winter: bool = False, cfg: dict | None = None) -> int | None:
+        """Mindestminuten der Liga-Stufe (config/saison.yaml: tier_minuten); None = Stufe unbekannt."""
+        st = self.stufe(division)
+        tm = ((cfg or common.load_yaml("saison.yaml")).get("tier_minuten") or {}).get("stufen") or {}
+        e = tm.get(st) if st else None
+        return None if not e else int(e["winter" if winter else "saison"])
+
     def schemata(self) -> list[str]:
         return list(self.gewichte)
 

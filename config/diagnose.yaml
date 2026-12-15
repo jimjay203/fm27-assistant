@@ -1,0 +1,8 @@
+# Taktik- vs. Personal-Diagnose (scripts/diagnose.py). Quelle: MustermannFM (Video), für FM27 ungeprüft.
+# Schwellen sind Setzungen aus dem Video, keine Messwerte.
+min_spiele: 8                 # darunter: "nicht belastbar"
+fenster: 10                   # letzte N Spiele des Teams
+xg_pro_schuss_min: 0.10       # darunter: Schüsse aus schlechten Positionen
+tore_unter_xg: 0.8            # Tore / xG darunter = Abschluss-Problem (Teamebene)
+gegentore_ueber_xga: 1.25     # Gegentore / xG gegen darüber = Torwart prüfen
+min_minuten_gruppe: 300       # eigene Spieler ab so vielen Minuten zählen für "alle/einer"

@@ -109,6 +109,9 @@ CREATE TABLE IF NOT EXISTS spieleinsaetze(  -- scripts/spiele.py: Spiellisten au
 CREATE TABLE IF NOT EXISTS attribut_verlauf(  -- scripts/live.py: Attribute eigener Spieler live, je In-Game-Tag
   save TEXT NOT NULL, player_uid TEXT NOT NULL, datum TEXT NOT NULL, attribute TEXT NOT NULL, value REAL,
   PRIMARY KEY(save, player_uid, datum, attribute));
+CREATE TABLE IF NOT EXISTS liga_team_saison(  -- scripts/formation.py --import: Saisonsummen der Teams (Teamtabelle der Liga)
+  save TEXT NOT NULL, datum TEXT NOT NULL, team TEXT NOT NULL, spiele INTEGER NOT NULL,
+  xg_for REAL NOT NULL, xg_against REAL NOT NULL, PRIMARY KEY(save, datum, team));
 """
 
 

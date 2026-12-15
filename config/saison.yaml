@@ -8,3 +8,17 @@
 
 saison_grenze: "07-01"  # MM-TT: ab diesem Tag zählt ein Snapshot zur neuen Saison
 saison_uebergang_minuten: 1200
+
+# Mindestminuten je Ansehen-Stufe der Liga (scripts/ligen.py: min_minuten; benchmark.py --stufen-minuten).
+# Quelle: Video "Ultimate Moneyball Guide" (Kempi), für FM27 ungeprüft. Die Video-Tiers (Semi-Pro / etablierte
+# Profi-Ligen / Elite) sind hier ANNAHMSWEISE auf die Ansehen-Stufen abgebildet. Winter = Hinrunde mit kurzer Stichprobe.
+# Nicht Standard: ohne Schalter gilt weiter defaults.min_minuten (config/profile.yaml).
+tier_minuten:
+  stufen:
+    Herausragend: {saison: 2000, winter: 1000}
+    Exzellent: {saison: 2000, winter: 1000}
+    Beeindruckend: {saison: 1800, winter: 900}
+    Gut: {saison: 1800, winter: 900}
+    "Recht gut": {saison: 1800, winter: 900}
+    Brauchbar: {saison: 1500, winter: 800}
+    Durchschnittlich: {saison: 1500, winter: 800}

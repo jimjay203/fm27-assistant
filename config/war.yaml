@@ -1,0 +1,20 @@
+# WAR / Replacement (scripts/war.py). Quelle: MustermannFM "Introducing WAR" (Video), für FM27 ungeprüft.
+# Alle Zahlen hier sind Setzungen aus dem Video, keine Messwerte.
+baseline_perzentil: 37.5    # Replacement = 35.-40. Perzentil der Gruppe (Mitte)
+punkte_je_tor: 0.27         # PAR = GAR x 0,27; WAR (Siege) = GAR / tore_je_sieg
+tore_je_sieg: 11
+min_gruppe: 8               # Mindestzahl Spieler im Pool je Gruppe, sonst keine Baseline
+min_minuten_pool: 450       # Pool der Baseline (Video: 300-450)
+min_minuten_spieler: 90     # darunter kein WAR-Wert
+
+# Beitrag je 90 Minuten, nur aus vorhandenen Statistiken (spalten.yaml). Positiv = gut.
+# Feldspieler: Offensivbeitrag = npxg + xa. Defensivbeitrag ist im Video "positionsabhängig" ohne Formel und fehlt
+# hier bewusst für Feldspieler -> WAR gilt für sie nur offensiv; Verteidiger/Sechser also nicht mit Stürmern vergleichen.
+# Torhüter: xgp (verhinderte Tore, Summe/Minuten).
+gruppen:
+  TW: {positionen: [{pos: GK}], bausteine: {xgp: 1.0}}
+  IV: {positionen: [{pos: D, seiten: [C]}], bausteine: {npxg: 1.0, xa: 1.0}}
+  AV: {positionen: [{pos: D, seiten: [R, L]}, {pos: WB}], bausteine: {npxg: 1.0, xa: 1.0}}
+  ZM: {positionen: [{pos: DM}, {pos: M, seiten: [C]}], bausteine: {npxg: 1.0, xa: 1.0}}
+  OM: {positionen: [{pos: AM}, {pos: M, seiten: [R, L]}], bausteine: {npxg: 1.0, xa: 1.0}}
+  ST: {positionen: [{pos: ST}], bausteine: {npxg: 1.0, xa: 1.0}}
