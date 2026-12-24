@@ -1,5 +1,5 @@
 /* Kaderplaner V2: Seiten über den Hash (#/lage, #/befund/<id>, #/entwicklung/<uid>, #/kaderplan, #/markt/<slot>,
-   #/spieler/<uid>/<slot>, #/daten, #/hilfe/<anker>). Daten: /api/v2/* (scripts/lage.py) und die bestehende API. */
+   #/schatten/<slot>, #/spieler/<uid>/<slot>, #/daten, #/hilfe/<anker>). Daten: /api/v2/* (scripts/lage.py) und die bestehende API. */
 "use strict";
 const $ = (s, w = document) => w.querySelector(s);
 const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -265,8 +265,76 @@ async function seiteMarkt(slot) {
     ["Spieler", (z) => `${spielerLink(z.uid, z.name, s.slot)}<div class="leise klein">${esc(z.club)}, ${esc(z.league)}</div>`], ["Alter", (z) => zahl(z.age), "rechts"], ["Score", (z) => score(z.paar_gew)],
     ["Zum Stamm", (z) => (eigener?.score == null ? "–" : zahl(z.paar_gew - eigener.score, 0, true)), "rechts"],
     ["Key-Attribute", (z) => (z.key?.key_n ? `${z.key.key_unsicher ? "etwa " : ""}${z.key.key_n - z.key.key_fehlt} von ${z.key.key_n}${z.key.key_unsicher ? `<div class="leise klein">${z.key.key_unsicher} unsicher</div>` : ""}` : "–")],
-    ["Marktwert", (z) => geld(z.value), "rechts fest"], ["Gehalt je Jahr", (z) => geld(z.wage), "rechts fest"], ["Vertrag", (z) => datum(z.contract_end), "fest"], ["Minuten", (z) => esc(z.minuten_text), "klein"], ["Im Spiel", (z) => scoutFeld(z.uid, z.name, V.gescoutet[z.uid])]], r.treffer)}</section>`;
+    ["Marktwert", (z) => geld(z.value), "rechts fest"], ["Gehalt je Jahr", (z) => geld(z.wage), "rechts fest"], ["Vertrag", (z) => datum(z.contract_end), "fest"], ["Minuten", (z) => esc(z.minuten_text), "klein"], ["Im Spiel", (z) => scoutFeld(z.uid, z.name, V.gescoutet[z.uid])], ["Schattenkader", (z) => merkKnopf(z.uid, s.slot, V.schattenkader[z.uid])]], r.treffer)}</section>`;
 }
+
+// ---------------------------------------------------------------- Schattenkader
+const STUFE = { wunsch: "Wunschspieler", alternative: "Alternative", beobachten: "Beobachten" };
+const merkKnopf = (uid, slot, gemerkt) => (gemerkt ? `<a class="fest" href="#/schatten/${encodeURIComponent(gemerkt.slot)}">gemerkt für ${esc(gemerkt.slot)}</a>`
+  : `<button type="button" class="merken fest" data-uid="${esc(uid)}" data-slot="${esc(slot)}">Für ${esc(slot)} merken</button>`);
+async function merkenSenden(knopf, body, text) {
+  knopf.disabled = true;
+  try { const e = await api("/api/v2/schatten", body); await zeigen(); meldung(text(e)); } catch (err) { knopf.disabled = false; meldung(err.message, true); }
+}
+document.addEventListener("click", (e) => {
+  const k = e.target.closest(".merken, .vergessen"); if (!k) return;
+  const { uid, slot } = k.dataset;
+  if (k.matches(".merken")) merkenSenden(k, { uid, slot }, (x) => `${x.name} ist für ${x.slot} gemerkt.`);
+  else merkenSenden(k, { uid, an: false }, (x) => `${x.name} ist nicht mehr im Schattenkader.`);
+});
+const FILTER_ORT = "kaderplaner-schatten";
+let schattenFilter = null;
+async function seiteSchatten(slot) {
+  const [L, K, S] = await Promise.all([holen("lage"), holen("kaderplan"), api("/api/v2/schatten")]), g = L.grenzen.schattenkader;
+  if (!schattenFilter) {
+    schattenFilter = { max_alter: g.max_alter, max_wert_mio: "", min_minuten: g.min_minuten, auslaufend: "" };
+    try { Object.assign(schattenFilter, JSON.parse(localStorage.getItem(FILTER_ORT) || "{}")); } catch { /* Vorgaben gelten */ }
+  }
+  const F = schattenFilter, alle = Object.values(S.slots).flat(), fehlt = (sn) => K.gruppen.find((x) => x.slots.includes(sn));
+  const s = L.feld.find((f) => f.slot === slot) || L.feld.find((f) => f.slot === luecke(K)[0]?.slots[0]) || L.feld[0], stamm = s.spieler;
+  const q = new URLSearchParams({ slot: s.slot, min_minuten: +F.min_minuten || 0, auslaufend: !!F.auslaufend });
+  for (const k of ["max_alter", "max_wert_mio"]) if (F[k] !== "" && F[k] != null) q.set(k, F[k]);
+  const R = await api(`/api/v2/schatten/vorschlaege?${q}`);
+  setTimeout(() => $("#schattenfilter")?.addEventListener("submit", (e) => {
+    e.preventDefault(); schattenFilter = { auslaufend: "", ...Object.fromEntries(new FormData(e.target)) };
+    try { localStorage.setItem(FILTER_ORT, JSON.stringify(schattenFilter)); } catch { /* gilt dann bis zum Neuladen */ }
+    zeigen();
+  }));
+  const karten = L.feld.map((f) => {
+    const l = S.slots[f.slot] || [], p = l.find((x) => !x.hinweis) || l[0];
+    return `<a class="slot ${f.slot === s.slot ? "aktiv" : ""}" ${f.slot === s.slot ? 'aria-current="true"' : ""} href="#/schatten/${encodeURIComponent(f.slot)}" style="left:${Math.min(88, Math.max(12, f.x))}%;top:${f.y}%">
+      <div class="rolle pos ${ART[f.position] || ""}" style="border-radius:0;text-align:left"><span>${esc(f.slot)}</span><span>${l.length ? `${l.length} gemerkt` : ""}</span></div>
+      <div class="wer"><span>${p ? esc(p.name) : "niemand gemerkt"}</span>${p?.paar_gew != null ? score(p.paar_gew) : ""}</div>
+      <div class="was">${f.spieler ? `Stamm: ${esc(f.spieler.name)}${f.spieler.score == null ? "" : `, ${zahl(f.spieler.score)}`}` : "kein Stamm bekannt"}</div></a>`;
+  }).join("");
+  const stat = (x, art) => `<tr><td>${marke(art, art === "gut" ? "stark" : "schwach")}</td><td>${esc(x.label)}</td><td class="rechts">${zahl(x.wert, 2)}</td><td class="rechts">${zahl(x.perzentil)}</td>${stamm ? `<td class="rechts">${zahl(x.stamm_wert, 2)}</td><td class="rechts">${zahl(x.stamm_perzentil)}</td>` : ""}</tr>`;
+  const statistik = (z) => (z.staerken?.length || z.schwaeche ? `<div class="rollbar"><table class="klein"><thead><tr><th></th><th>Statistik</th><th class="rechts">Wert</th><th class="rechts">besser als %</th>${stamm ? '<th class="rechts">Stamm</th><th class="rechts">besser als %</th>' : ""}</tr></thead><tbody>${z.staerken.map((x) => stat(x, "gut")).join("")}${z.schwaeche ? stat(z.schwaeche, "schlecht") : ""}</tbody></table></div>` : "");
+  const zeile = (z, unten) => `<article class="punkt"><div class="reihe zwischen"><div><h3>${spielerLink(z.uid, z.name, s.slot)}</h3><p class="klein leise">${[z.club, z.league, z.age == null ? null : `${zahl(z.age)} Jahre`, z.position].filter(Boolean).map(esc).join(", ")}</p></div>
+      ${z.paar_gew == null ? "" : `<div class="fest">Score ${score(z.paar_gew)}${stamm?.score == null ? "" : ` <span class="klein leise">${zahl(z.paar_gew - stamm.score, 0, true)} zum Stamm</span>`}</div>`}</div>
+    ${z.hinweis ? `<p>${marke("mittel", z.hinweis)}</p>` : ""}
+    ${z.club ? `<p class="klein">Marktwert ${geld(z.value)}, Gehalt ${geld(z.wage)} im Jahr, Vertrag bis ${datum(z.contract_end)}, Minuten: ${esc(z.minuten_text || "–")}${z.key?.key_n ? `, Key-Attribute: ${z.key.key_unsicher ? "etwa " : ""}${z.key.key_n - z.key.key_fehlt} von ${z.key.key_n}` : ""}</p>` : ""}
+    ${statistik(z)}${unten}</article>`;
+  const form = (z) => `<form class="reihe schattenform" data-uid="${esc(z.uid)}">${auswahl("stufe", STUFE, z.stufe, "Einordnung")}${auswahl("slot", { ...(L.feld.some((f) => f.slot === z.slot) ? {} : { "": "bitte wählen" }), ...Object.fromEntries(L.feld.map((f) => [f.slot, f.slot])) }, z.slot, "Platz")}
+    <label class="notiz">Notiz<input name="notiz" maxlength="300" value="${esc(z.notiz)}"></label><button>Speichern</button><button type="button" class="vergessen" data-uid="${esc(z.uid)}">Entfernen</button></form>`;
+  const hier = S.slots[s.slot] || [], gr = fehlt(s.slot), ab = gr ? gr.fehlt.findIndex((x) => x > 0) : -1;
+  return `<div><h1>Schattenkader</h1><p>${alle.length ? `${alle.length === 1 ? "1 gemerkter Spieler" : `${alle.length} gemerkte Spieler`} für ${Object.values(S.slots).filter((l) => l.length).length} von ${L.feld.length} Plätzen.` : "Noch niemand gemerkt. Wähle einen Platz und merke dir Spieler aus den Vorschlägen, vom Markt oder von einer Spielerseite."}</p></div>
+  ${S.ohne_platz.length ? `<section class="karte"><h2>Ohne Platz in der Formation</h2><p>Diese Plätze gibt es nicht mehr. Wähle einen neuen.</p>${S.ohne_platz.map((z) => zeile(z, form(z))).join("")}</section>` : ""}
+  <div class="raster lage"><section class="taktik haftend"><h2>${esc(L.formation)}</h2><p class="klein leise">Je Platz der wichtigste gemerkte Spieler mit Rollen-Score. Platz anklicken für Gemerkte und Vorschläge.</p>
+    <div class="rollbar"><div class="feld"><i class="mitte"></i><i class="kreis"></i><i class="oben"></i><i class="unten"></i>${karten}</div></div></section>
+  <div class="stapel"><section class="karte"><h2>${esc(s.slot)}: gemerkt</h2><p class="klein leise">${esc(s.mit)} / ${esc(s.ohne)}. ${stamm ? `Stamm: ${esc(stamm.name)}, Score ${zahl(stamm.score)}.` : ""} ${gr ? (ab < 0 ? `${esc(gr.gruppe)} ist laut Kaderplan gedeckt.` : `${esc(gr.gruppe)}: laut Kaderplan fehlt ab ${esc(K.saisons[ab])} jemand.`) : ""}</p>
+      ${hier.map((z) => zeile(z, form(z))).join("") || '<p class="leise">Für diesen Platz ist niemand gemerkt.</p>'}</section>
+    <section class="karte"><h2>${esc(s.slot)}: Vorschläge nach Statistik</h2>
+      <form id="schattenfilter" class="reihe"><label>Höchstalter<input name="max_alter" type="number" min="15" max="45" placeholder="egal" value="${esc(F.max_alter)}"></label><label>Marktwert bis (Mio €)<input name="max_wert_mio" type="number" min="0" step="0.1" placeholder="egal" value="${esc(F.max_wert_mio)}"></label>
+        <label>Mindestminuten<input name="min_minuten" type="number" min="0" step="90" value="${esc(F.min_minuten)}"></label><label class="haken"><input name="auslaufend" type="checkbox" value="1" ${F.auslaufend ? "checked" : ""}><span>Vertrag endet spätestens im Sommer</span></label><button class="primaer">Anwenden</button></form>
+      <p class="klein leise">${zahl(R.n_treffer)} Treffer, die besten ${R.spieler.length} nach Rollen-Score. Filter gelten für alle Plätze. Ablöse und Interesse stehen nicht in den Daten. ${hilfe("schatten", "So entstehen Vorschläge")}</p>
+      ${R.spieler.map((z) => zeile(z, `<div>${merkKnopf(z.uid, s.slot)}</div>`)).join("") || '<p class="leise">Kein Treffer. Lockere die Filter.</p>'}</section></div></div>`;
+}
+document.addEventListener("submit", (e) => {
+  if (!e.target.matches(".schattenform")) return;
+  e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
+  if (!d.slot) return meldung("Wähle zuerst einen Platz.", true);
+  merkenSenden($("button", e.target), { uid: e.target.dataset.uid, ...d }, (x) => `Gespeichert: ${x.name}, ${STUFE[x.stufe]} für ${x.slot}.`);
+});
 
 // ---------------------------------------------------------------- Spieler
 // Spalten, Blöcke und Reihenfolge wie im Attribut-Bildschirm von FM27; was hier fehlt, landet unter „Weitere“
@@ -312,7 +380,7 @@ async function seiteSpieler(uid, slot) {
   const eigene = L.kader.filter((x) => x.uid !== uid), scouts = Object.entries(V.gescoutet).map(([u, x]) => ({ uid: u, name: x.name })).filter((x) => x.uid !== uid && !L.kader.some((k) => k.uid === x.uid));
   const gegenFeld = `<label>Vergleichen mit<select id="gegen"><option value="keiner">niemandem</option>${gruppe(`Eigene für ${esc(s.slot)}`, eigene.filter((x) => x.slots.includes(s.slot)))}${gruppe("Voll gescoutete Kandidaten", scouts)}${gruppe("Übriger Kader", eigene.filter((x) => !x.slots.includes(s.slot)))}</select></label>`;
   return `<div class="reihe zwischen"><div class="reihe"><img class="gesicht" src="/api/face/${esc(uid)}" alt=""><div><h1>${esc(a.name)}</h1><p class="leise">${esc(a.club)}, ${zahl(a.age)} Jahre, ${esc(a.position)}, Vertrag bis ${datum(a.contract_end)}${a.loan_end ? `, Leihe bis ${datum(a.loan_end)}` : ""}</p></div></div>
-    <div class="reihe"><label>Bewerten als<select id="rolle">${L.feld.map((f) => `<option ${f.slot === s.slot ? "selected" : ""}>${esc(f.slot)}</option>`).join("")}</select></label>${gegenFeld}</div></div>
+    <div class="reihe"><label>Bewerten als<select id="rolle">${L.feld.map((f) => `<option ${f.slot === s.slot ? "selected" : ""}>${esc(f.slot)}</option>`).join("")}</select></label>${gegenFeld}${a.eigen ? "" : merkKnopf(uid, s.slot, V.schattenkader[uid])}</div></div>
   <div class="raster vier">${kennzahl(`Score als ${esc(s.slot)}`, zahl(a.paar_gew), v ? `${esc(v.name)}: ${zahl(v.paar_gew)}` : stamm ? "ohne Vergleich" : "Stamm auf dieser Position")}${kennzahl("Key-Attribute", ks?.key_n ? `${ks.key_unsicher && !ks.exakt ? "etwa " : ""}${ks.key_n - ks.key_fehlt} von ${ks.key_n}` : "–", ks?.key_unsicher && !ks.exakt ? `${ks.key_unsicher} unsicher (nur Stufe bekannt)` : `Schwelle ${zahl(ka?.schwelle)}`)}
     ${kennzahl("Marktwert", geld(a.value), "live bis etwa ±35 % neben der Anzeige im Spiel")}${kennzahl("Gehalt je Jahr", geld(a.wage), `Minuten: ${esc(a.minuten_text || "–")}${v ? `<br>${esc(v.name)}: ${esc(v.minuten_text || "–")}` : ""}`)}</div>
   ${attrKarte}
@@ -321,7 +389,7 @@ async function seiteSpieler(uid, slot) {
 }
 
 // ---------------------------------------------------------------- Rahmen
-const SEITEN = { lage: seiteLage, befund: seiteBefund, entwicklung: seiteEntwicklung, kaderplan: seiteKaderplan, markt: seiteMarkt, spieler: seiteSpieler, daten: seiteDaten, hilfe: seiteHilfe };
+const SEITEN = { lage: seiteLage, befund: seiteBefund, entwicklung: seiteEntwicklung, kaderplan: seiteKaderplan, markt: seiteMarkt, schatten: seiteSchatten, spieler: seiteSpieler, daten: seiteDaten, hilfe: seiteHilfe };
 let letzteSeite = null;
 async function zeigen() {
   const [name = "lage", ...teile] = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent), nr = ++lauf;

@@ -3,6 +3,9 @@ gescoutet:
   '2000113505':
     name: Tobias Guddal
     datum: '2028-10-30'
+  '2000018335':
+    name: Carlos Mora
+    datum: '2028-11-04'
 leihen:
   '2000221745':
     name: Loun Srdanovic
@@ -22,3 +25,10 @@ leihen:
     betrag_mio: null
     tendenz: offen
     datum: '2028-10-30'
+schattenkader:
+  '2000113505':
+    name: Tobias Guddal
+    slot: IV z
+    stufe: beobachten
+    notiz: ''
+    datum: '2028-11-04'

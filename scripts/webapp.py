@@ -40,6 +40,7 @@ import gespraeche
 import lage
 import live
 import planer
+import schatten
 import spiele
 import spielerprofil
 import spielstand
@@ -135,6 +136,14 @@ class LeiheIn(BaseModel):
 class GescoutetIn(BaseModel):
     uid: str = Field(pattern=r"^\d+$")
     an: bool
+
+
+class MerkenIn(BaseModel):
+    uid: str = Field(pattern=r"^\d+$")
+    an: bool = True
+    slot: str = Field("", max_length=20)
+    stufe: str | None = Field(None, pattern="^(wunsch|alternative|beobachten)$")  # None = wie bisher
+    notiz: str | None = Field(None, max_length=300)
 
 
 class PunktIn(BaseModel):
@@ -459,6 +468,46 @@ def create_app(
         ctx.attrs.pop(body.uid, None)  # Attribut-Cache des Kontexts
         ctx.attr_datum.pop(body.uid, None)
         return {"gescoutet": body.an, "werte": werte, "hinweis": hinweis}
+
+    def _staemme() -> dict:
+        return {f["slot"]: (f["spieler"] or {}).get("uid") for f in _v2("lage")["feld"]}
+
+    @app.get("/api/v2/schatten")
+    def v2_schatten():
+        ctx, d = _db_ctx(), _v2("daten")
+        return schatten.gemerkte(ctx, d.slots, vermerke.laden(ctx.save)["schattenkader"], _staemme(), d.cfg["schattenkader"])
+
+    @app.get("/api/v2/schatten/vorschlaege")
+    def v2_schatten_vorschlaege(slot: str, max_alter: int | None = None, max_wert_mio: float | None = None,
+                                min_minuten: int = 900, auslaufend: bool = False):  # fmt: skip
+        ctx, d = _db_ctx(), _v2("daten")
+        if slot not in d.slots:
+            raise HTTPException(status_code=404, detail=f"Den Platz '{slot}' gibt es in der Formation nicht.")
+        try:
+            return schatten.vorschlaege(
+                ctx, d.slots[slot], _staemme().get(slot), set(vermerke.laden(ctx.save)["schattenkader"]), d.cfg["schattenkader"],
+                d.heute, max_alter=max_alter, max_wert_mio=max_wert_mio, min_minuten=min_minuten, auslaufend=auslaufend,
+            )  # fmt: skip
+        except SystemExit as e:
+            raise _fehler(e) from None
+
+    @app.post("/api/v2/schatten")
+    def v2_merken(body: MerkenIn):
+        ctx = _db_ctx()
+        alt = vermerke.laden(ctx.save)["schattenkader"].get(body.uid)
+        if not body.an:
+            vermerke.vergessen(ctx.save, body.uid)
+            return {"name": (alt or {}).get("name")}
+        if body.slot not in _v2("daten").slots:
+            raise HTTPException(status_code=400, detail=f"Den Platz '{body.slot}' gibt es in der Formation nicht.")
+        if alt is None:  # Gemerkte dürfen im Stand fehlen, neue nicht
+            z = _spieler_zeile(ctx, body.uid)
+            if z.get("own") is True or z.get("eigen") in ("kader", "leihe_ein", "leihe_aus"):
+                raise HTTPException(status_code=400, detail="Eigene Spieler stehen schon im Kaderplan.")
+            alt = {"name": z["name"]}
+        return vermerke.merken(ctx.save, body.uid, alt["name"], body.slot, body.stufe or alt.get("stufe") or "beobachten",
+                               alt.get("notiz") or "" if body.notiz is None else body.notiz,
+                               str(ctx.stand.get("datum") or "")[:10])  # fmt: skip
 
     @app.post("/api/v2/spielstand")
     def v2_spielstand():

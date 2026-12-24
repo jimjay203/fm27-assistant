@@ -1,4 +1,4 @@
-"""Eigene Vermerke zu Spielern: Kaufoption und Tendenz bei Leihspielern, „voll gescoutet“ bei Kandidaten.
+"""Eigene Vermerke zu Spielern: Kaufoption und Tendenz bei Leihspielern, „voll gescoutet“ und Schattenkader bei Kandidaten.
 
 Vermerke: saves/<save>/data/vermerke.yaml (von Hand änderbar). Attribute fremder Spieler sind sonst nur als Stufen bekannt
 (live.convert_row). Nur für Spieler, die Jimmy im Spiel voll gescoutet und hier markiert hat, stehen die im Spiel
@@ -21,6 +21,8 @@ import common
 
 OPTIONEN = ("unbekannt", "keine", "option", "pflicht")
 TENDENZEN = ("offen", "ziehen", "nicht_ziehen")
+STUFEN = ("wunsch", "alternative", "beobachten")
+ARTEN = ("gescoutet", "leihen", "schattenkader")  # laden() und _setzen() schreiben genau diese Abschnitte
 KOPF = "# Vermerke zu Spielern (scripts/vermerke.py, Kaderplaner V2). Beträge in Mio €.\n"
 SCHEMA = """CREATE TABLE IF NOT EXISTS scout_attribute(
   -- scripts/vermerke.py: sichtbare Attribute voll gescouteter Spieler (nur mit Markierung in vermerke.yaml)
@@ -34,10 +36,11 @@ def _datei(save: str) -> Path:
 
 
 def laden(save: str | None) -> dict:
-    """{"gescoutet": {uid: {name, datum}}, "leihen": {uid: {name, option, betrag_mio, tendenz, datum}}}"""
+    """{"gescoutet": {uid: {name, datum}}, "leihen": {uid: {name, option, betrag_mio, tendenz, datum}},
+    "schattenkader": {uid: {name, slot, stufe, notiz, datum}}}"""
     f = _datei(save) if save else None
     d = (yaml.safe_load(f.read_text(encoding="utf-8")) or {}) if f and f.exists() else {}
-    return {k: {str(u): v or {} for u, v in (d.get(k) or {}).items()} for k in ("gescoutet", "leihen")}
+    return {k: {str(u): v or {} for u, v in (d.get(k) or {}).items()} for k in ARTEN}
 
 
 def _setzen(save: str, art: str, uid: str, eintrag: dict | None) -> None:
@@ -71,6 +74,23 @@ def bleibt(vermerk: dict | None) -> bool:
     """Plant der Kader über das Leihende hinaus mit dem Spieler?"""
     v = vermerk or {}
     return v.get("option") == "pflicht" or (v.get("option") == "option" and v.get("tendenz") == "ziehen")
+
+
+# ---------------------------------------------------------------------- Schattenkader
+
+
+def merken(save: str, uid: str, name: str, slot: str, stufe: str, notiz: str, datum: str) -> dict:
+    """Spieler für einen Platz merken oder ändern; das Datum des ersten Merkens bleibt."""
+    if stufe not in STUFEN:
+        common.die(f"Stufe: {', '.join(STUFEN)}.")
+    alt = laden(save)["schattenkader"].get(str(uid)) or {}
+    e = {"name": name, "slot": slot, "stufe": stufe, "notiz": notiz.strip(), "datum": alt.get("datum") or datum}
+    _setzen(save, "schattenkader", uid, e)
+    return e
+
+
+def vergessen(save: str, uid: str) -> None:
+    _setzen(save, "schattenkader", uid, None)
 
 
 # ---------------------------------------------------------------------- voll gescoutet

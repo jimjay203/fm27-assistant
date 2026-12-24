@@ -27,6 +27,15 @@ entwicklung:
   min_monate: 2.5                # kürzere Zeiträume bekommen kein Urteil
   leihe_ab_alter: 18
 
+schattenkader:          # Vorgaben der Filter und Auswahl der Statistiken (scripts/schatten.py)
+  vorschlaege: 6
+  max_alter: 26
+  min_minuten: 900
+  min_minuten_gemerkt: 90   # gemerkte Spieler bekommen schon ab hier einen Score
+  statistiken: 3            # so viele Stärken je Spieler, je Baustein höchstens eine
+  staerke_ab: 60            # Perzentil, ab dem eine Statistik als Stärke gilt
+  schwaeche_unter: 40       # Perzentil, unter dem die schwächste Statistik genannt wird
+
 kaderplan:
   saisons: 3
   spieler_je_platz: 2
