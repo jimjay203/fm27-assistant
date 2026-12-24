@@ -1,0 +1,106 @@
+/* Kaderplaner V2. Farben aus Football Manager 27 abgelesen (Taktikansicht, 24.12.2026): dunkle Flächen, Grün für Taktik,
+   Positionsfarben, Magenta für die Hauptaktion. Hell oder dunkel entscheidet allein das Betriebssystem.
+   Das Spiel hat keine helle Ansicht: Die hellen Werte sind daraus abgeleitet. */
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url(fonts/barlow-condensed-700-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url(fonts/barlow-condensed-700-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+@font-face { font-family: "Figtree"; font-weight: 400 700; font-display: swap; src: url(fonts/figtree-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: "Figtree"; font-weight: 400 700; font-display: swap; src: url(fonts/figtree-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+
+:root {
+  color-scheme: light dark;
+  --bg: #e9ebf0; --flaeche: #ffffff; --zeile: #f3f4f7; --knopf: #e4e6eb; --linie: #d3d6de; --text: #15171b; --leise: #545a67;
+  --link: #03614f; --verein: #d9dce3; --auf-verein: #15171b;
+  --gut: #1c7a43; --mittel: #7b6206; --schlecht: #b3342a; --auf-farbe: #ffffff;
+  --taktik: #036150; --taktik-rand: #188b78; --rasen: #0f4037; --rasen-linie: #7fa79c;
+  --tw: #43437a; --iv: #02796f; --fv: #0d7741; --om: #6d1a94; --st: #9c1660;
+  --primaer: linear-gradient(90deg, #c2128f, #d9205f);
+  --schatten: 0 1px 2px rgb(13 16 30 / .1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d101e; --flaeche: #15171b; --zeile: #232528; --knopf: #36383b; --linie: #2f3236; --text: #ffffff; --leise: #abb0ba;
+    --link: #63d6bd;
+    --gut: #56cf85; --mittel: #e0c341; --schlecht: #ff8b7c; --auf-farbe: #0d101e;
+    --schatten: none;
+  }
+}
+* { box-sizing: border-box; }
+html { font-size: clamp(15px, .25vw + 10.5px, 20px); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.45 Figtree, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
+h1, h2, h3, .zahl, .kopf-titel strong { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 700; line-height: 1.12; margin: 0; }
+h1 { font-size: 2.1rem; text-wrap: balance; } h2 { font-size: 1.5rem; } h3 { font-size: 1.2rem; }
+h1 + p { margin-top: .3rem; }
+p { margin: 0; max-width: 72ch; } ul, ol { margin: 0; padding-left: 1.3rem; } li { margin: .3rem 0; max-width: 72ch; } a { color: var(--link); } .leise { color: var(--leise); } .klein { font-size: .88rem; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+#seite:focus { outline: none; }
+
+.kopf { background: var(--verein); color: var(--auf-verein); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; align-items: center; padding: .6rem 1.6rem; }
+.kopf-titel { display: flex; flex-direction: column; } .kopf-titel strong { font-size: 1.45rem; } .kopf-titel span { font-size: .9rem; }
+.kopf-rechts { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; font-size: .88rem; }
+.reiter { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding: 0 1.6rem; background: var(--flaeche); border-bottom: 1px solid var(--linie); }
+.reiter a { color: var(--leise); text-decoration: none; padding: .75rem 0 .6rem; border-bottom: 3px solid transparent; }
+.reiter a:hover { color: var(--text); } .reiter a[aria-current] { color: var(--text); font-weight: 600; border-color: var(--taktik-rand); }
+.reiter .alt { margin-left: auto; font-size: .88rem; }
+
+button, select, input, textarea { font: inherit; color: var(--text); background: var(--knopf); border: 1px solid var(--linie); border-radius: 4px; padding: .4rem .8rem; min-height: 2.3rem; }
+input, select, textarea { background: var(--zeile); } textarea { width: 100%; resize: vertical; }
+button { cursor: pointer; } button:hover { border-color: var(--leise); } button:disabled { opacity: .55; cursor: wait; }
+.primaer { background: var(--primaer); color: #fff; border-color: transparent; font-weight: 600; }
+label { display: flex; flex-direction: column; gap: .2rem; font-size: .88rem; color: var(--leise); }
+
+#seite { max-width: 100rem; margin: 0 auto; padding: 1.4rem 1.6rem 3rem; display: flex; flex-direction: column; gap: 1rem; }
+#meldung { margin: 1rem 1.6rem 0; padding: .7rem 1rem; background: var(--flaeche); border: 1px solid var(--mittel); border-radius: 6px; }
+#meldung.fehler { border-color: var(--schlecht); }
+.karte { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 6px; padding: 1.1rem 1.2rem; box-shadow: var(--schatten); min-width: 0; display: flex; flex-direction: column; gap: .7rem; }
+.raster { display: grid; gap: 1rem; align-items: start; } .zwei { grid-template-columns: repeat(2, minmax(0, 1fr)); } .drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vier { grid-template-columns: repeat(4, minmax(0, 1fr)); } .lage { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } .breit { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+@media (max-width: 1050px) { .zwei, .drei, .lage, .breit { grid-template-columns: minmax(0, 1fr); } .vier { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stapel { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.reihe { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; } .zwischen { justify-content: space-between; align-items: flex-end; }
+.kennzahl { gap: .1rem; } .zahl { font-size: 2.3rem; }
+
+.rollbar { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; } th { text-align: left; font-size: .82rem; font-weight: 600; color: var(--leise); padding: .35rem .6rem; }
+td { padding: .5rem .6rem; border-top: 1px solid var(--linie); vertical-align: middle; } tbody tr:nth-child(odd) { background: var(--zeile); }
+tr[data-link] { cursor: pointer; } tr[data-link]:hover td { background: var(--knopf); } td.oben { vertical-align: top; } .rechts { text-align: right; } .fest { white-space: nowrap; }
+tr.gewaehlt td:first-child { box-shadow: inset 4px 0 0 var(--taktik-rand); }
+
+.note { display: inline-block; min-width: 3em; text-align: center; padding: .05rem .5rem; border-radius: 99px; font-weight: 600; color: var(--auf-farbe); background: var(--leise); }
+.note.gut { background: var(--gut); } .note.mittel { background: var(--mittel); } .note.schlecht { background: var(--schlecht); }
+.marke { display: inline-block; font-size: .85rem; font-weight: 600; padding: .1rem .55rem; border-radius: 4px; border: 1px solid currentColor; white-space: nowrap; }
+.marke.gut { color: var(--gut); } .marke.mittel { color: var(--mittel); } .marke.schlecht { color: var(--schlecht); } .marke.leise { color: var(--leise); }
+.pos { display: inline-block; min-width: 3.1em; text-align: center; padding: .1rem .4rem; border-radius: 4px; color: #fff; font-weight: 600; font-size: .85rem; background: var(--fv); }
+.pos.TW { background: var(--tw); } .pos.IV { background: var(--iv); } .pos.OM, .pos.AS, .pos.FL { background: var(--om); } .pos.ST { background: var(--st); }
+
+/* Spielfeld im grünen Taktikrahmen des Spiels */
+.taktik { background: var(--taktik); border: 1px solid var(--taktik-rand); border-radius: 6px; padding: 1rem; color: #fff; display: flex; flex-direction: column; gap: .7rem; min-width: 0; }
+.taktik .leise { color: #cfe6df; } .taktik .rollbar { overflow-x: auto; }
+.feld { position: relative; height: 46rem; min-width: 40rem; background: var(--rasen); border: 2px solid var(--rasen-linie); }
+.feld i { position: absolute; border: 2px solid var(--rasen-linie); } .feld .mitte { left: 0; right: 0; top: 50%; border-width: 2px 0 0; }
+.feld .kreis { left: 50%; top: 50%; width: 9rem; height: 9rem; border-radius: 50%; transform: translate(-50%, -50%); }
+.feld .oben { left: 25%; right: 25%; top: -2px; height: 14%; } .feld .unten { left: 25%; right: 25%; bottom: -2px; height: 14%; }
+.slot { position: absolute; transform: translate(-50%, -50%); width: 10.4rem; background: #15171b; border-radius: 5px; overflow: hidden; color: #fff; text-decoration: none; font-size: .86rem; box-shadow: 0 2px 6px rgb(0 0 0 / .35); }
+.slot:hover { outline: 2px solid #fff; } .slot.auffaellig { outline: 3px solid #ff8b7c; }
+.slot .rolle { display: flex; justify-content: space-between; gap: .4rem; padding: .2rem .5rem; font-weight: 600; font-size: .78rem; }
+.slot .wer { display: flex; justify-content: space-between; align-items: center; gap: .4rem; padding: .35rem .5rem .1rem; font-weight: 600; line-height: 1.2; }
+.slot .was { padding: 0 .5rem .35rem; color: #c3c8d1; font-size: .78rem; line-height: 1.25; }
+.taktik .note { color: #0d101e; background: #abb0ba; } .slot .note { min-width: 2.7em; padding: 0 .4rem; } .taktik .note.gut { background: #56cf85; } .taktik .note.mittel { background: #e0c341; } .taktik .note.schlecht { background: #ff8b7c; }
+
+.punkt { display: flex; flex-direction: column; gap: .25rem; padding: .75rem 0; border-top: 1px solid var(--linie); } .punkt:last-child { padding-bottom: 0; }
+.schritt { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--taktik); color: #fff; font-weight: 700; flex: none; }
+.balken { position: relative; height: .55rem; min-width: 4rem; flex: 1; border-radius: 9px; background: var(--knopf); } .balken b { display: block; height: 100%; border-radius: 9px; background: var(--leise); }
+.balken b.gut { background: var(--gut); } .balken b.mittel { background: var(--mittel); } .balken b.schlecht { background: var(--schlecht); }
+.balken s { position: absolute; top: -.2rem; height: .95rem; border-left: 2px solid var(--text); }
+.mitbalken { display: flex; align-items: center; gap: .5rem; min-width: 8rem; }
+.matrix { position: relative; height: 22rem; border: 1px solid var(--linie); border-radius: 6px; background: var(--zeile); overflow: hidden; }
+.matrix > em { position: absolute; border: 0 dashed var(--leise); } .matrix .ecke { position: absolute; font-size: .85rem; max-width: 48%; }
+.matrix .wert { position: absolute; width: 0; height: 0; } .matrix .wert i { position: absolute; left: -.4rem; top: -.4rem; width: .8rem; height: .8rem; border-radius: 50%; background: var(--text); }
+.matrix .wert.erster i { background: var(--schlecht); } .matrix .wert span { position: absolute; top: -.65rem; white-space: nowrap; font-size: .85rem; font-weight: 600; }
+.weg { text-decoration: line-through; color: var(--leise); } .neu { color: var(--gut); font-weight: 600; }
+.formular { display: grid; gap: .7rem; } .spalten { columns: 2; column-gap: 1.5rem; } @media (max-width: 700px) { .spalten { columns: 1; } }
+.attribut { display: flex; justify-content: space-between; padding: .16rem .4rem; break-inside: avoid; border-bottom: 1px solid var(--linie); } .attribut.key span { font-weight: 600; }
+.a16 { color: var(--gut); } .a11 { color: var(--link); } .a6 { color: var(--mittel); } .a1 { color: var(--schlecht); }
+.gesicht { width: 5rem; height: 5rem; border-radius: 6px; background: var(--knopf); object-fit: cover; }
+.diagramm { width: 100%; height: auto; display: block; } .diagramm text { fill: var(--text); font-size: 13px; } .diagramm .achse { fill: var(--leise); font-size: 12px; }
+.hilfe { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; align-items: start; } .hilfe > nav { position: sticky; top: 1rem; display: flex; flex-direction: column; gap: .4rem; } @media (max-width: 900px) { .hilfe { grid-template-columns: 1fr; } .hilfe > nav { position: static; } }
+.laden { padding: 3rem 0; color: var(--leise); }

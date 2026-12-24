@@ -1,2 +1,3 @@
 # Einstellungen des Saves.
 geschlecht: maenner   # frauen | maenner: wählt Liga-Ranking, Anker und Vergleichspool
+farbe: "#e0b4c5"       # Vereinsfarbe für die Kopfzeile des Kaderplaners (aus dem Spiel abgelesen)

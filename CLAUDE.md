@@ -73,6 +73,12 @@ Unbekannte Ereignisnamen in `config/spiel_ereignisse.yaml` ergänzen.
   `--kein-fmmt`); Quelle `auto`: live, wenn FM27 lesbar ist, sonst DB.
   Formationen in `config/formationen.yaml`, Logik in `scripts/planer.py` (Rollen-Score aus `scripts/rollen.py`).
   Spielerbilder: `face_<uid>.png` aus dem FM27-Faces-Ordner (`--faces`, sonst `FM27_FACES`, sonst Standardpfad).
+- Kaderplaner V2: gleicher Server, http://127.0.0.1:8700/v2 (`web/v2/`, ohne Build; V1 bleibt unter `/`). Ablauf Lage → Befund →
+  Entscheidung (log.md), dazu Entwicklung, Kaderplan (3 Saisons), Markt, Daten, Hilfe. Logik `scripts/lage.py`, Schwellen
+  `config/lage.yaml` (eigene Annahmen). Spielplan, xG-Tabelle (F3) und Startelf/Gegentore (importierte Mitschnitte) leitet
+  `scripts/spielstand.py --save <save> [--neu]` in die DB-Tabelle `ableitungen` ab (Knopf „Alles aktualisieren“).
+  Farben aus dem Spiel, hell/dunkel nach Betriebssystem, Vereinsfarbe `farbe` in `saves/<save>/save.yaml`.
+  Neue Kennzahl oder Schwelle: auch `web/v2/hilfe.js` anpassen.
 - Taktiktafel (Kaderplaner-Button, Taste t): eigene Form gegen Gegner, Spielszenen aus Mitschnitten. Vorlagen,
   Blockhöhen und Schwellen in `config/taktiktafel.yaml` (eigene Annahmen); Logik `scripts/taktiktafel.py`,
   Quellen (F3: Taktikeditor, Spielansicht, Gegnerbericht; Mitschnitte) `scripts/taktik_quellen.py`.

@@ -1,0 +1,307 @@
+/* Kaderplaner V2: Seiten über den Hash (#/lage, #/befund/<id>, #/entwicklung/<uid>, #/kaderplan, #/markt/<slot>,
+   #/spieler/<uid>/<slot>, #/daten, #/hilfe/<anker>). Daten: /api/v2/* (scripts/lage.py) und die bestehende API. */
+"use strict";
+const $ = (s, w = document) => w.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const zahl = (v, n = 0, vz = false) => (v == null ? "–" : (vz && v > 0 ? "+" : "") + v.toLocaleString("de-DE", { minimumFractionDigits: n, maximumFractionDigits: n }).replace("-", "−"));
+const datum = (d) => (/^\d{4}-\d{2}-\d{2}/.test(d || "") ? `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}` : d || "–");
+const geld = (v) => (v == null ? "–" : v >= 1e6 ? `${zahl(v / 1e6, 1)} Mio €` : `${zahl(v / 1e3)} Tsd. €`);
+const cache = {};
+let lauf = 0; // verwirft Antworten, wenn inzwischen eine andere Seite offen ist
+
+async function api(pfad, body) {
+  const r = await fetch(pfad, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof j.detail === "string" ? j.detail : `Der Server meldet Fehler ${r.status}.`);
+  return j;
+}
+const holen = (teil) => (cache[teil] ??= api(`/api/v2/${teil}`).catch((e) => { delete cache[teil]; throw e; }));
+function meldung(text, fehler = false) {
+  const m = $("#meldung"); m.hidden = !text; m.textContent = text || ""; m.classList.toggle("fehler", fehler);
+}
+
+// ---------------------------------------------------------------- Bausteine
+const marke = (art, t) => `<span class="marke ${art}">${esc(t)}</span>`;
+const spielerLink = (u, name, slot = "") => `<a href="#/spieler/${u}${slot ? "/" + encodeURIComponent(slot) : ""}">${esc(name)}</a>`;
+const pos = (slot, art) => `<span class="pos ${esc(art || slot.split(" ")[0])}">${esc(slot)}</span>`;
+const noteArt = (n, g) => (n == null ? "" : n >= g.note.gut ? "gut" : n >= g.note.mittel ? "mittel" : "schlecht");
+const note = (n, g) => `<span class="note ${noteArt(n, g)}">${zahl(n, 2)}</span>`;
+const scoreArt = (v) => (v == null ? "" : v >= 66 ? "gut" : v >= 40 ? "mittel" : "schlecht");
+const score = (v) => `<span class="note ${scoreArt(v)}">${zahl(v)}</span>`;
+const hilfe = (anker, text) => `<a class="klein" href="#/hilfe/${anker}">${text}</a>`;
+function keyBalken(k, g) {
+  if (!k) return "–";
+  const a = k.ok / k.n;
+  return `<div class="mitbalken"><div class="balken"><b class="${a >= g.eignung.passt ? "gut" : a >= g.eignung.nah ? "mittel" : "schlecht"}" style="width:${a * 100}%"></b></div><span class="fest">${k.ok} von ${k.n}</span></div>`;
+}
+/** spalten: [Titel, Zeile -> HTML, Klasse?]; zeile.link macht die ganze Zeile klickbar */
+function tabelle(spalten, zeilen, link, gewaehlt) {
+  if (!zeilen.length) return '<p class="leise">Keine Einträge.</p>';
+  return `<div class="rollbar"><table><thead><tr>${spalten.map(([t, , k]) => `<th scope="col" class="${k || ""}">${t}</th>`).join("")}</tr></thead><tbody>${zeilen.map((z) =>
+    `<tr${link ? ` data-link="${esc(link(z))}"` : ""}${gewaehlt?.(z) ? ' class="gewaehlt"' : ""}>${spalten.map(([, f, k]) => `<td class="${k || ""}">${f(z)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+const ART = { TW: "TW", IV: "IV", AV: "FV", FV: "FV", DM: "DM", ZM: "DM", OM: "OM", AS: "AS", FL: "FL", ST: "ST" };
+
+// ---------------------------------------------------------------- Lage
+function kennzahl(titel, wert, text) {
+  return `<div class="karte kennzahl"><span class="leise klein">${titel}</span><span class="zahl">${wert}</span><span class="klein">${text}</span></div>`;
+}
+function feld(L) {
+  const auf = new Set(L.befunde.filter((b) => b.slot).map((b) => b.slot));
+  const karten = L.feld.map((s) => {
+    const p = s.spieler, b = L.befunde.find((x) => x.slot === s.slot);
+    const ziel = b ? `#/befund/${b.id}` : p ? `#/spieler/${p.uid}/${encodeURIComponent(s.slot)}` : "#/markt/" + encodeURIComponent(s.slot);
+    return `<a class="slot ${auf.has(s.slot) ? "auffaellig" : ""}" href="${ziel}" style="left:${Math.min(88, Math.max(12, s.x))}%;top:${s.y}%">
+      <div class="rolle pos ${ART[s.position] || ""}" style="border-radius:0;text-align:left"><span>${esc(s.slot)}</span><span>${p ? `${p.starts} Starts` : ""}</span></div>
+      <div class="wer"><span>${p ? esc(p.name) : "keine Daten"}</span>${p ? note(p.note, L.grenzen) : ""}</div>
+      <div class="was">${esc(s.mit)} / ${esc(s.ohne)}</div></a>`;
+  }).join("");
+  return `<div class="rollbar"><div class="feld"><i class="mitte"></i><i class="kreis"></i><i class="oben"></i><i class="unten"></i>${karten}</div></div>`;
+}
+async function seiteLage() {
+  const L = await holen("lage"), li = L.liga, n = L.naechste, g = L.grenzen;
+  const leer = (t) => `<p class="leise">${L.pflichtspiele || li.xg != null ? t : "Ohne Spieldaten ist keine Aussage möglich. Was fehlt, steht unter <a href='#/daten'>Daten</a>."}</p>`;
+  const kz = [];
+  if (li.platz) kz.push(kennzahl(`${esc(li.name)}, ${li.spiele} Spiele`, `Platz ${li.platz}`, `${li.punkte} Punkte, ${li.siege}-${li.remis}-${li.niederlagen}`));
+  if (li.xg != null) {
+    kz.push(kennzahl("Tore / xG", `${li.tore} / ${zahl(li.xg, 2)}`, `xG-Rang ${li.xg_rang} von ${li.teams}`));
+    kz.push(kennzahl("Gegentore / xGA", `${li.gegentore} / ${zahl(li.xga, 2)}`, `xGA-Rang ${li.xga_rang}, ${zahl(li.gegentore - li.xga, 1, true)} Tore gegenüber Erwartung`));
+    kz.push(kennzahl("Punkte / xPunkte", `${li.punkte} / ${zahl(li.xpunkte, 2)}`, `${zahl(li.punkte - li.xpunkte, 1, true)} gegenüber Erwartung`));
+  }
+  return `<div><h1>Wo stehen wir?</h1><p class="leise">${n.length ? `Nächstes Pflichtspiel: ${esc(n[0].gegner)} (${esc(n[0].ort)}) am ${datum(n[0].datum)}. Danach ${n.slice(1, 4).map((s) => `${esc(s.gegner)} (${esc(s.ort)})`).join(", ")}.` : "Spielplan fehlt: im Spiel den Kalender öffnen, F3 drücken, dann „Alles aktualisieren“."}</p></div>
+  ${kz.length ? `<div class="raster vier">${kz.join("")}</div>` : `<div class="karte"><p>Ligawerte fehlen. Im Spiel die xG-Tabelle öffnen und F3 drücken, dann hier „Alles aktualisieren“.</p></div>`}
+  <div class="raster lage"><div class="stapel"><section class="taktik"><div class="reihe zwischen"><h2>${esc(L.formation)}</h2><span class="klein leise">Stand der Rollen: ${esc(L.taktik)}</span></div>
+    <p class="klein leise">${L.pflichtspiele ? `Meist gespielte Elf aus ${L.pflichtspiele} Pflichtspielen dieser Saison. Zahl: Ø Note. Rot umrandet: dazu gibt es einen Befund. Spieler anklicken für Details.` : "Noch kein Mitschnitt eines Pflichtspiels ausgewertet. Deshalb sind nur die Rollen zu sehen."}</p>
+    ${feld(L)}
+    <p class="klein reihe"><span class="note gut">ab ${zahl(g.note.gut, 1)}</span><span class="note mittel">ab ${zahl(g.note.mittel, 1)}</span><span class="note schlecht">darunter</span></p></section>
+    <section class="karte"><h2>Offene Entscheidungen</h2>${L.entscheidungen.map((e) => `<div class="punkt"><p><b>${esc(e.bereich)}, ${datum(e.datum)}:</b> ${esc(e.entscheidung)}</p><p class="klein leise">Prüfen: ${esc(datum(e.pruefen))}</p></div>`).join("") || '<p class="leise">Keine offen.</p>'}</section></div>
+  <div class="stapel">
+    <section class="karte"><h2>Was funktioniert</h2>${L.staerken.map((s) => `<div class="punkt"><h3>${esc(s.titel)}</h3><p>${esc(s.text)}</p><div class="reihe">${marke("gut", s.hebel)}${s.uid ? spielerLink(s.uid, "Spieler ansehen") : ""}</div></div>`).join("") || leer("Noch keine Auffälligkeit nach oben.")}</section>
+    <section class="karte"><h2>Was nicht funktioniert</h2>${L.befunde.map((b, i) => `<div class="punkt"><h3>${i + 1}. ${esc(b.titel)}</h3><p>${esc(b.text)}</p><div class="reihe">${marke(i ? "mittel" : "schlecht", b.hebel)}<a href="#/befund/${b.id}">Ursache und Möglichkeiten</a></div></div>`).join("") || leer("Kein Befund über den Schwellen.")}
+      ${hilfe("befunde", "Wie Befunde entstehen")}</section>
+  </div></div>`;
+}
+
+// ---------------------------------------------------------------- Befund
+function matrix(m, g) {
+  const lo = 0.3, x = (e) => Math.max(1, Math.min(97, ((e - lo) / (1.04 - lo)) * 100)), tx = x(g.eignung.passt);
+  // Beschriftung ohne Überdeckung: rechts, links, dann in Schritten nach oben oder unten versetzt (Maße in px bei 640 × 350)
+  const boxen = [[0, 0, 190, 44], [450, 0, 640, 44], [0, 306, 190, 350], [450, 306, 640, 350]];
+  const punkte = m.map((p) => ({ p, px: x(p.eignung), py: Math.max(5, Math.min(93, p.score)) }));
+  punkte.forEach((q) => { const cx = q.px * 6.4, cy = 350 - q.py * 3.5; boxen.push([cx - 7, cy - 7, cx + 7, cy + 7]); });
+  const wert = punkte.map(({ p, px, py }, i) => {
+    const cx = px * 6.4, cy = 350 - py * 3.5, b = p.name.length * 7.4;
+    let wahl = null;
+    for (const dy of [0, -16, 16, -32, 32, -48, 48]) for (const links of [false, true]) {
+      const x0 = links ? cx - 12 - b : cx + 12, box = [x0, cy - 8 + dy, x0 + b, cy + 8 + dy];
+      if (!wahl && x0 > 2 && x0 + b < 638 && !boxen.some((k) => box[0] < k[2] && box[2] > k[0] && box[1] < k[3] && box[3] > k[1])) wahl = { links, dy, box };
+    }
+    wahl ??= { links: px > 60, dy: 0, box: [0, 0, 0, 0] };
+    boxen.push(wahl.box);
+    return `<div class="wert ${i ? "" : "erster"}" style="left:${px}%;bottom:${py}%"><i></i><span style="${wahl.links ? "right" : "left"}:.8rem;margin-top:${wahl.dy}px">${esc(p.name)}</span></div>`;
+  }).join("");
+  return `<div class="matrix"><em style="left:0;right:0;bottom:${g.leistung_score}%;border-top-width:1px"></em><em style="top:0;bottom:0;left:${tx}%;border-left-width:1px"></em>
+    <div class="ecke" style="left:.7rem;top:.5rem"><b>liefert, Attribute dünn</b><br><span class="leise">beobachten, Ersatz planen</span></div><div class="ecke rechts" style="right:.7rem;top:.5rem"><b>passt und liefert</b><br><span class="leise">behalten</span></div>
+    <div class="ecke" style="left:.7rem;bottom:.5rem"><b>passt nicht</b><br><span class="leise">ersetzen</span></div><div class="ecke rechts" style="right:.7rem;bottom:.5rem"><b>passt, liefert nicht</b><br><span class="leise">Form, Taktik oder Pech</span></div>${wert}</div>
+  <p class="klein leise">Nach rechts: mehr Key-Attribute über der Schwelle (Eignung). Nach oben: besserer Rollen-Score (Leistung). Rot: der aktuelle Stammspieler.</p>`;
+}
+function befundSpieler(b, g) {
+  const tw = b.id === "gegentore";
+  return tabelle([
+    ["Spieler", (z) => `${spielerLink(z.uid, z.name, b.slot)} <span class="leise">${zahl(z.alter)}</span>`],
+    ["Starts hier", (z) => zahl(z.starts), "rechts"], ["Minuten", (z) => zahl(z.minuten), "rechts"], ["Ø Note", (z) => note(z.note, g)],
+    ...(tw ? [["xGP je Saison", (z) => z.xgp_verlauf.map((x) => `<div class="fest"><b>${zahl(x.xgp, 2, true)}</b> <span class="leise klein">in ${zahl(x.minuten)} Min. (${esc(x.saison)})</span></div>`).join("") || "–"]]
+      : [["Tore", (z) => zahl(z.tore), "rechts"], ["Vorlagen", (z) => zahl(z.vorlagen), "rechts"], ["xG", (z) => zahl(z.xg, 2), "rechts"]]),
+    ["Score", (z) => score(z.score)], ["Key-Attribute", (z) => keyBalken(z.key, g)]], b.spieler);
+}
+const STATUS = { vorschlag: ["gut", "Vorschlag"], kombinieren: ["gut", "zusätzlich"], "möglich": ["mittel", "möglich"], danach: ["mittel", "danach"], zuletzt: ["leise", "zuletzt"] };
+async function seiteBefund(id) {
+  const L = await holen("lage"), b = L.befunde.find((x) => x.id === id), g = L.grenzen;
+  if (!b) return `<h1>Befund nicht mehr aktuell</h1><p><a href="#/lage">Zurück zur Lage</a></p>`;
+  const schritt = (n, h, inhalt) => `<section class="karte"><div class="reihe"><span class="schritt">${n}</span><h2>${h}</h2></div>${inhalt}</section>`;
+  const gt = b.gegentore, l = b.log;
+  const sehen = (b.spieler.length ? befundSpieler(b, g) : "") + (gt ? `<p><b>Entstehung der ${gt.tore.length} Gegentore</b> in ${gt.spiele} Pflichtspielen: ${Object.entries(gt.arten).map(([k, v]) => `${v} ${esc(k)}`).join(", ")}. „Standard“ umfasst auch Einwürfe. ${hilfe("gegentore", "Wie gezählt wird")}</p>
+    <details><summary>Alle Gegentore</summary>${tabelle([["Datum", (z) => datum(z.datum), "fest"], ["Gegner", (z) => esc(z.gegner)], ["Minute", (z) => esc(z.minute)], ["Art", (z) => esc(z.art)], ["Auslöser", (z) => esc(z.ausloeser)]], gt.tore)}</details>` : "");
+  setTimeout(() => $("#logform")?.addEventListener("submit", logSenden));
+  return `<div><p><a href="#/lage">Zurück zur Lage</a></p><h1>${esc(b.titel)}</h1><p>${esc(b.text)}</p></div>
+  ${schritt(1, "Was ist zu sehen?", sehen)}
+  <div class="raster zwei">${schritt(2, "Woran liegt es?", `<p>${esc(b.ursache)}</p>${b.matrix.length ? matrix(b.matrix, g) : ""}`)}
+  ${schritt(3, "Was spricht dagegen?", `<ul>${b.gegen.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`)}</div>
+  ${schritt(4, "Was können wir tun?", tabelle([["Möglichkeit", (o) => `<b>${esc(o.titel)}</b>`], ["Dafür", (o) => esc(o.dafuer) || "–"], ["Dagegen", (o) => esc(o.dagegen)], ["", (o) => marke(...STATUS[o.status])]], b.optionen))}
+  ${schritt(5, "Entscheiden und messen", `<p class="leise">Der Eintrag ist ein Vorschlag. Ändere ihn, bevor du ihn ins Log übernimmst.</p><form id="logform" class="formular" data-heute="${esc(L.heute)}">
+    <input type="hidden" name="bereich" value="${esc(l.bereich)}"><label>Entscheidung<textarea name="entscheidung" rows="2" required>${esc(l.entscheidung)}</textarea></label>
+    <label>Woran messen wir es?<textarea name="kriterium" rows="2" required>${esc(l.kriterium)}</textarea></label><label>Prüfen am<input name="pruefen" value="${esc(l.pruefen)}" required></label>
+    <div><button class="primaer">Ins Log übernehmen</button></div></form>`)}`;
+}
+async function logSenden(e) {
+  e.preventDefault();
+  const f = e.target, knopf = $("button", f); knopf.disabled = true;
+  try {
+    await api("/api/v2/log", { datum: f.dataset.heute, ...Object.fromEntries(new FormData(f)) });
+    delete cache.lage; knopf.textContent = "Im Log eingetragen"; meldung("Die Entscheidung steht jetzt in log.md und auf der Seite Lage.");
+  } catch (err) { knopf.disabled = false; meldung(err.message, true); }
+}
+
+// ---------------------------------------------------------------- Entwicklung
+const TREND = { "wächst": "gut", knapp: "mittel", stagniert: "schlecht", neu: "leise" };
+function linie(v) {
+  if (v.length < 2) return '<p class="leise">Für eine Kurve fehlen mindestens zwei Stände.</p>';
+  const t = v.map((p) => +new Date(p.datum)), w = v.map((p) => p.index), lo = Math.min(...w), sp = Math.max(0.4, Math.max(...w) - lo);
+  const x = (i) => 40 + ((t[i] - t[0]) / (t[t.length - 1] - t[0])) * 390, y = (i) => 120 - ((w[i] - lo) / sp) * 85;
+  let letzte = -99; // Beschriftung nur, wo Platz ist; der jüngste Stand immer
+  const zeigen = v.map((_, i) => i).reverse().filter((i) => { if (i === v.length - 1 || letzte - x(i) >= 58) { letzte = x(i); return true; } return false; });
+  return `<svg class="diagramm" viewBox="0 0 470 160" role="img" aria-label="Ability-Index von ${zahl(w[0], 2)} am ${datum(v[0].datum)} bis ${zahl(w[w.length - 1], 2)} am ${datum(v[v.length - 1].datum)}">
+    <polyline points="${v.map((_, i) => `${x(i)},${y(i)}`).join(" ")}" fill="none" stroke="var(--taktik-rand)" stroke-width="3"/>${v.map((p, i) => `<circle cx="${x(i)}" cy="${y(i)}" r="4" fill="var(--taktik-rand)"/>${zeigen.includes(i)
+      ? `<text x="${x(i)}" y="${y(i) - 11}" text-anchor="middle">${zahl(p.index, 2)}</text><text class="achse" x="${x(i)}" y="150" text-anchor="middle">${datum(p.datum).slice(0, 6)}${p.datum.slice(2, 4)}</text>` : ""}`).join("")}</svg>`;
+}
+function luecken(k, schwelle) {
+  if (!k?.fehlt.length) return k ? "<p>Alle Key-Attribute liegen über der Schwelle.</p>" : "";
+  return [...k.fehlt].sort((a, b) => a.wert - b.wert).map((a) => `<div class="mitbalken"><span style="width:10.5rem">${esc(a.attribut)}</span><div class="balken"><b class="${a.wert >= schwelle - 3 ? "mittel" : "schlecht"}" style="width:${a.wert * 5}%"></b><s style="left:${schwelle * 5}%"></s></div><span class="fest"><b>${zahl(a.wert)}</b> / ${schwelle}</span></div>`).join("");
+}
+let entwFilter = "alle";
+async function seiteEntwicklung(uid) {
+  const [E, L] = await Promise.all([holen("entwicklung"), holen("lage")]), g = L.grenzen;
+  const stufen = ["bereit", "nah dran", "Entwicklung"];
+  const liste = E.spieler.filter((s) => entwFilter === "alle" || s.stufe === entwFilter);
+  const s = E.spieler.find((x) => x.uid === uid) || liste[0];
+  const bereit = E.spieler.filter((x) => x.stufe === "bereit"), nah = E.spieler.filter((x) => x.stufe === "nah dran");
+  const satz = (l) => l.map((x) => esc(x.name)).join(", ");
+  setTimeout(() => $("#stufe")?.addEventListener("change", (e) => { entwFilter = e.target.value; zeigen(); }));
+  const regel = E.regel, letzte = s && s.verlauf.length > 1 ? s.verlauf.slice(-2) : null;
+  return `<div class="reihe zwischen"><div><h1>Wer wächst in die erste Elf hinein?</h1><p>${bereit.length ? `Nach Attributen bereit: ${satz(bereit)}.` : "Noch ist kein Talent nach Attributen bereit."} ${nah.length ? `Nah dran: ${satz(nah)}.` : ""}</p></div>
+    <label>Zeigen<select id="stufe">${["alle", ...stufen].map((x) => `<option ${x === entwFilter ? "selected" : ""}>${x}</option>`).join("")}</select></label></div>
+  <div class="raster breit"><section class="karte">${tabelle([
+    ["Spieler", (z) => `<b>${esc(z.name)}</b> <span class="leise">${zahl(z.alter)}</span>`], ["Zielrolle", (z) => (z.slot ? pos(z.slot, ART[L.feld.find((f) => f.slot === z.slot)?.position]) : '<span class="leise">keine</span>')],
+    ["Key-Attribute", (z) => keyBalken(z.key, g)], ["Index", (z) => zahl(z.verlauf.at(-1)?.index, 2), "rechts"],
+    ["Zuwachs", (z) => `<b>${zahl(z.trend.delta, 2, true)}</b> <span class="leise klein">in ${zahl(z.trend.monate, 1)} Mon.</span>`, "fest"], ["Regel", (z) => marke(TREND[z.trend.urteil], z.trend.urteil)], ["Vorschlag", (z) => esc(z.vorschlag)]],
+    liste, (z) => `#/entwicklung/${z.uid}`, (z) => s && z.uid === s.uid)}
+    <p class="klein leise">Eigene Spieler bis ${regel.max_alter} Jahre, auch verliehene. Zeitraum ab ${datum(E.von)}, bei Neuzugängen ab dem ersten Stand. ${hilfe("entwicklung", "So wird bewertet")}</p></section>
+  ${s ? `<div class="stapel"><section class="karte"><div><h2>${esc(s.name)}</h2><p class="leise">${zahl(s.alter)} Jahre, ${esc(s.position)}, Vertrag bis ${datum(s.vertrag)}</p></div>${linie(s.verlauf)}
+    ${letzte ? `<p>Zuletzt ${zahl(letzte[1].index - letzte[0].index, 2, true)} zwischen ${datum(letzte[0].datum)} und ${datum(letzte[1].datum)}.</p>` : ""}
+    <p><b>Vorschlag:</b> ${esc(s.vorschlag)}.</p>${spielerLink(s.uid, "Alle Werte des Spielers", s.slot || "")}</section>
+    ${s.slot ? `<section class="karte"><h3>Was zur Rolle ${esc(s.slot)} fehlt</h3>${luecken(s.key, L.schwelle)}${s.vor_ihm ? `<p class="klein leise">Vor ihm: ${esc(s.vor_ihm.name)} (${zahl(s.vor_ihm.alter)})${s.vor_ihm.key ? ` mit ${s.vor_ihm.key.ok} von ${s.vor_ihm.key.n}` : ""}. Strich: Schwelle ${L.schwelle}.</p>` : ""}</section>`
+      : '<section class="karte"><p>Für seine Position gibt es in der aktuellen Formation keinen Platz.</p></section>'}
+    <section class="karte"><h3>So entscheidet die Regel</h3><p>Keine Leihe, solange das Training wirkt. Stagnation heißt: weniger als ${zahl(regel.stagnation_je_3_monate, 2)} Zuwachs in 3 Monaten.${s.trend.grenze ? ` Für ${zahl(s.trend.monate, 1)} Monate sind das ${zahl(s.trend.grenze, 2)}.` : ""}</p></section></div>` : ""}</div>`;
+}
+
+// ---------------------------------------------------------------- Kaderplan
+/** Gruppen mit zu wenigen Spielern, früheste Lücke zuerst */
+const luecke = (K) => { const ab = (g) => g.fehlt.findIndex((x) => x > 0); return K.gruppen.filter((g) => ab(g) >= 0).sort((a, b) => ab(a) - ab(b)); };
+async function seiteKaderplan() {
+  const K = await holen("kaderplan");
+  const wer = (s, k = "", i = 0) => `<div class="fest ${k}">${k === "neu" ? "+ " : ""}<a href="#/spieler/${s.uid}" style="color:inherit">${esc(s.name)}</a> <span class="leise">${zahl(s.alter == null ? null : s.alter + i)}${s.eigen === "leihe_ein" ? ", Leihe" : ""}</span></div>`;
+  const zelle = (i) => (g) => { const s = g.saisons[i]; return s.da.map((x) => wer(x, "", i)).join("") + s.neu.map((x) => wer(x, "neu", i)).join("") + s.weg.map((x) => wer(x, "weg", i)).join("") || '<span class="leise">niemand</span>'; };
+  const lage = (g) => { const i = g.fehlt.findIndex((x) => x > 0); return i < 0 ? marke("gut", "gedeckt") : marke(i < 2 ? "schlecht" : "mittel", `${Math.max(...g.fehlt)} fehlt ab ${K.saisons[i]}`); };
+  const offen = luecke(K);
+  return `<div><h1>${offen.length ? `Lücken in den nächsten Saisons: ${esc(offen.map((g) => g.gruppe).join(", "))}` : "Alle Positionen sind über drei Saisons gedeckt"}</h1>
+    <p>So sieht der Kader aus, wenn niemand verlängert, verkauft oder verpflichtet wird. Je Platz in der Elf sollen ${K.je_platz} Spieler da sein.</p></div>
+  <section class="karte">${tabelle([["Position", (g) => `<b>${esc(g.gruppe)}</b><div class="leise klein">${g.slots.length} ${g.slots.length > 1 ? "Plätze" : "Platz"}, Soll ${g.soll}</div>`, "oben"], ...K.saisons.map((s, i) => [`${s}${i ? "" : " (heute)"}`, zelle(i), "oben"]),
+    ["Lage", lage, "oben"], ["Wer könnte helfen", (g) => g.hilfe.map((h) => `<div class="fest">${spielerLink(h.uid, h.name, g.slots[0])} <span class="leise klein">${zahl(h.alter)}, ${zahl(h.eignung * 100)} % Key-Attribute</span></div>`).join("") || "–", "oben"]], K.gruppen)}
+    <p class="klein leise">Durchgestrichen: geht vor dieser Saison. Grün mit Plus: kommt von einer Leihe zurück. Zahl: Alter in der jeweiligen Saison. ${hilfe("kaderplan", "So wird gezählt")}</p></section>
+  <div class="raster zwei"><section class="karte"><h2>Fristen bis Sommer</h2>${tabelle([["Datum", (f) => datum(f.datum), "fest oben"], ["Wer", (f) => f.spieler.map((s) => `<div>${spielerLink(s.uid, s.name)}: ${esc(s.was)}</div>`).join(""), "oben"]], K.fristen)}</section>
+  <section class="karte"><h2>Erst eigene Spieler, dann Markt</h2>${offen.length ? `<p>Diese Positionen haben auf Dauer zu wenige Spieler. Prüfe zuerst die Spalte „Wer könnte helfen“.</p><div class="reihe">${offen.map((g) => `<a href="#/markt/${encodeURIComponent(g.slots[0])}">Markt für ${esc(g.gruppe)}</a>`).join("")}</div>` : "<p>Zurzeit besteht kein Bedarf am Markt.</p>"}
+    <p class="klein leise">Kaufoptionen der Leihspieler stehen nicht in den Daten.</p></section></div>`;
+}
+
+// ---------------------------------------------------------------- Markt
+const markt = { max_alter: 26, max_wert_mio: "", min_minuten: 900, key_max_fehlt: 2 };
+async function seiteMarkt(slot) {
+  const [L, K] = await Promise.all([holen("lage"), holen("kaderplan")]);
+  const bedarf = luecke(K)[0];
+  const s = L.feld.find((f) => f.slot === slot) || L.feld.find((f) => f.slot === bedarf?.slots[0]) || L.feld[0];
+  const wert = (v) => (v === "" || v == null ? null : +v);
+  const r = await api("/api/suche", { mit: s.mit, ohne: s.ohne, eigene: false, limit: 60, min_minuten: +markt.min_minuten || 0, max_alter: wert(markt.max_alter), max_wert_mio: wert(markt.max_wert_mio), key_max_fehlt: wert(markt.key_max_fehlt) });
+  setTimeout(() => $("#suche")?.addEventListener("submit", (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); const ziel = `#/markt/${encodeURIComponent(d.slot)}`; delete d.slot; Object.assign(markt, d); if (location.hash === ziel) zeigen(); else location.hash = ziel; }));
+  const eigener = s.spieler;
+  const gruppe = K.gruppen.find((g) => g.slots.includes(s.slot));
+  return `<div><h1>Markt: ${esc(s.slot)}</h1><p>${esc(s.mit)} mit Ball, ${esc(s.ohne)} ohne Ball. ${eigener ? `Stamm ist ${spielerLink(eigener.uid, eigener.name, s.slot)} mit Score ${zahl(eigener.score)}.` : ""}</p></div>
+  ${gruppe && !gruppe.fehlt.some((x) => x > 0) ? `<div class="karte"><p>${esc(gruppe.gruppe)} ist laut <a href="#/kaderplan">Kaderplan</a> über alle Saisons gedeckt. Ein Zugang wäre hier eine Verbesserung, kein Muss.</p></div>` : ""}
+  <form id="suche" class="karte reihe" style="flex-direction:row;align-items:end"><label>Position<select name="slot">${L.feld.map((f) => `<option ${f.slot === s.slot ? "selected" : ""}>${esc(f.slot)}</option>`).join("")}</select></label>
+    <label>Höchstalter<input name="max_alter" type="number" min="15" max="45" value="${esc(markt.max_alter)}"></label><label>Marktwert bis (Mio €)<input name="max_wert_mio" type="number" min="0" step="0.5" placeholder="egal" value="${esc(markt.max_wert_mio)}"></label>
+    <label>Mindestminuten<input name="min_minuten" type="number" min="0" step="90" value="${esc(markt.min_minuten)}"></label><label>Key-Attribute unter Schwelle, höchstens<input name="key_max_fehlt" type="number" min="0" placeholder="egal" value="${esc(markt.key_max_fehlt)}"></label><button class="primaer">Suchen</button></form>
+  <section class="karte"><p class="klein leise">${zahl(r.n_treffer)} Treffer, die besten ${r.treffer.length}. Attribute fremder Spieler sind nur als Stufen bekannt. Ablöse und Interesse stehen nicht in den Daten. ${hilfe("score", "Was der Score sagt")}</p>${tabelle([
+    ["Spieler", (z) => `${spielerLink(z.uid, z.name, s.slot)}<div class="leise klein">${esc(z.club)}, ${esc(z.league)}</div>`], ["Alter", (z) => zahl(z.age), "rechts"], ["Score", (z) => score(z.paar_gew)],
+    ["Zum Stamm", (z) => (eigener?.score == null ? "–" : zahl(z.paar_gew - eigener.score, 0, true)), "rechts"],
+    ["Key-Attribute", (z) => (z.key?.key_n ? `${z.key.key_unsicher ? "etwa " : ""}${z.key.key_n - z.key.key_fehlt} von ${z.key.key_n}${z.key.key_unsicher ? `<div class="leise klein">${z.key.key_unsicher} unsicher</div>` : ""}` : "–")],
+    ["Marktwert", (z) => geld(z.value), "rechts fest"], ["Gehalt je Jahr", (z) => geld(z.wage), "rechts fest"], ["Vertrag", (z) => datum(z.contract_end), "fest"], ["Minuten", (z) => esc(z.minuten_text), "klein"]], r.treffer)}</section>`;
+}
+
+// ---------------------------------------------------------------- Spieler
+async function seiteSpieler(uid, slot) {
+  const L = await holen("lage"), E = await holen("entwicklung");
+  const talent = E.spieler.find((x) => x.uid === uid);
+  const s = L.feld.find((f) => f.slot === slot) || L.feld.find((f) => f.spieler?.uid === uid || f.andere.some((a) => a.uid === uid)) || L.feld.find((f) => f.slot === talent?.slot) || L.feld[0];
+  const stamm = s.spieler && s.spieler.uid !== uid ? s.spieler.uid : null;
+  const q = new URLSearchParams({ mit: s.mit, ohne: s.ohne, ...(stamm ? { vergleich: stamm } : {}) });
+  const p = await api(`/api/spieler/${encodeURIComponent(uid)}?${q}`), a = p.spieler, v = p.vergleich, ka = p.key_attribute;
+  const keys = new Set([...(ka?.mit?.key || []), ...(ka?.ohne?.key || [])]);
+  setTimeout(() => {
+    $("#rolle")?.addEventListener("change", (e) => { location.hash = `#/spieler/${uid}/${encodeURIComponent(e.target.value)}`; });
+    const b = $(".gesicht"); if (b) b.onerror = () => { b.hidden = true; };
+  });
+  const attr = (x) => {
+    const hat = x.wert != null, m = hat ? x.wert : x.lo == null ? null : (x.lo + x.hi) / 2, key = keys.has(x.name);
+    return `<div class="attribut ${key ? "key" : ""}"><span>${esc(x.name)}${key ? " •" : ""}</span><b class="${m == null ? "" : m >= 15.5 ? "a16" : m >= 11 ? "a11" : m >= 6 ? "a6" : "a1"}">${hat ? zahl(x.wert) : m == null ? "–" : `${zahl(x.lo)}–${zahl(x.hi)}`}</b></div>`;
+  };
+  const perz = (c, i) => { const w = c.perzentil?.[i]; return w == null ? "–" : `<div class="mitbalken"><div class="balken"><b class="${w >= 66 ? "gut" : w >= 40 ? "mittel" : "schlecht"}" style="width:${w}%"></b></div><span>${zahl(w)}</span></div>`; };
+  const ks = ka?.spieler;
+  return `<div class="reihe zwischen"><div class="reihe"><img class="gesicht" src="/api/face/${esc(uid)}" alt=""><div><h1>${esc(a.name)}</h1><p class="leise">${esc(a.club)}, ${zahl(a.age)} Jahre, ${esc(a.position)}, Vertrag bis ${datum(a.contract_end)}${a.loan_end ? `, Leihe bis ${datum(a.loan_end)}` : ""}</p></div></div>
+    <label>Bewerten als<select id="rolle">${L.feld.map((f) => `<option ${f.slot === s.slot ? "selected" : ""}>${esc(f.slot)}</option>`).join("")}</select></label></div>
+  <div class="raster vier">${kennzahl(`Score als ${esc(s.slot)}`, zahl(a.paar_gew), v ? `${esc(v.name)}: ${zahl(v.paar_gew)}` : "Stamm auf dieser Position")}${kennzahl("Key-Attribute", ks?.key_n ? `${ks.key_unsicher && !ks.exakt ? "etwa " : ""}${ks.key_n - ks.key_fehlt} von ${ks.key_n}` : "–", ks?.key_unsicher && !ks.exakt ? `${ks.key_unsicher} unsicher (nur Stufe bekannt)` : `Schwelle ${zahl(ka?.schwelle)}`)}
+    ${kennzahl("Marktwert", geld(a.value), "live bis etwa ±35 % neben der Anzeige im Spiel")}${kennzahl("Gehalt je Jahr", geld(a.wage), `Minuten: ${esc(a.minuten_text || "–")}`)}</div>
+  <div class="raster zwei"><section class="karte"><h2>Leistung in der Rolle</h2><p class="klein leise">Anteil der ${zahl(p.pool?.n)} Vergleichsspieler, die er übertrifft. ${esc(s.mit)} / ${esc(s.ohne)}.</p>${tabelle([["Statistik", (c) => `${esc(c.label)}<div class="leise klein">${esc(c.baustein)}</div>`], ["Wert", (c) => zahl(c.wert?.[0], 2), "rechts"], [esc(a.name), (c) => perz(c, 0)], ...(v ? [[esc(v.name), (c) => perz(c, 1)]] : [])], p.chart || [])}</section>
+  <div class="stapel">${talent ? `<section class="karte"><h2>Entwicklung</h2>${linie(talent.verlauf)}<p>${marke(TREND[talent.trend.urteil], talent.trend.urteil)} ${esc(talent.vorschlag)}</p><a href="#/entwicklung/${uid}">Zur Entwicklung</a></section>` : ""}
+    <section class="karte"><h2>Attribute</h2><p class="klein leise">Punkt: Key-Attribut der Rolle. Stand ${datum(p.attribute?.quelle?.datum)}.${p.attribute?.n_spanne ? " Stufen und Spannen, weil fremde Werte nicht exakt gezeigt werden." : ""}</p>${(p.attribute?.gruppen || []).map((g) => `<h3>${esc(g.gruppe)}</h3><div class="spalten">${g.attribute.map(attr).join("")}</div>`).join("") || '<p class="leise">Keine Attribute in den Daten.</p>'}</section></div></div>`;
+}
+
+// ---------------------------------------------------------------- Rahmen
+const SEITEN = { lage: seiteLage, befund: seiteBefund, entwicklung: seiteEntwicklung, kaderplan: seiteKaderplan, markt: seiteMarkt, spieler: seiteSpieler, daten: seiteDaten, hilfe: seiteHilfe };
+let letzteSeite = null;
+async function zeigen() {
+  const [name = "lage", ...teile] = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent), nr = ++lauf;
+  const f = SEITEN[name] || seiteLage, ziel = $("#seite");
+  document.querySelectorAll(".reiter a").forEach((a) => a.getAttribute("href") === `#/${name === "befund" ? "lage" : name}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  const warten = setTimeout(() => { if (nr === lauf) ziel.innerHTML = '<p class="laden">Daten werden berechnet …</p>'; }, 250);
+  try {
+    const html = await f(...teile);
+    if (nr !== lauf) return;
+    ziel.innerHTML = html;
+    $("h1", ziel) && (document.title = `${$("h1", ziel).textContent} · Kaderplaner`);
+    if (name === "hilfe" && teile[0]) document.getElementById(`h-${teile[0]}`)?.scrollIntoView();
+    else if (letzteSeite !== null && letzteSeite !== name) { scrollTo(0, 0); ziel.focus({ preventScroll: true }); }
+    letzteSeite = name;
+  } catch (e) {
+    if (nr === lauf) ziel.innerHTML = `<div class="karte"><h2>Diese Seite konnte nicht geladen werden</h2><p>${esc(e.message)}</p></div>`;
+  } finally { clearTimeout(warten); }
+}
+async function kopf() {
+  const L = await holen("lage");
+  $("#verein").textContent = L.verein || "Kaderplaner"; $("#untertitel").textContent = `Stand im Spiel: ${datum(L.heute)}`;
+  $("#stand").textContent = `Kader ${datum(L.stand.kader)} · Tabelle ${datum(L.stand.tabelle)} · Spiele ${datum(L.stand.mitschnitte)}`;
+  if (L.farbe) {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(L.farbe.slice(i, i + 2), 16));
+    document.documentElement.style.setProperty("--verein", L.farbe);
+    document.documentElement.style.setProperty("--auf-verein", 0.299 * r + 0.587 * g + 0.114 * b > 140 ? "#15171b" : "#ffffff");
+  }
+}
+async function aktualisieren() {
+  const k = $("#aktualisieren"); k.disabled = true; const teile = []; let fehler = false;
+  try {
+    const L = await holen("lage").catch(() => ({}));
+    if (L.holen_moeglich) {
+      meldung("Kader und Spielerpool werden aus dem Spiel gelesen. Das kann einige Minuten dauern …");
+      try { await api("/api/stand_holen", {}); teile.push("Kader aus dem Spiel geholt."); } catch (e) { fehler = true; teile.push(`Kader nicht aktualisiert: ${e.message.replace(/[.\s]+$/, "")}.`); }
+    }
+    meldung("F3-Aufnahmen und Mitschnitte werden ausgewertet …");
+    const r = await api("/api/v2/spielstand", {});
+    teile.push(`${r.f3.tabellen} Tabellen und ${r.f3.spiele} Spielplan-Zeilen übernommen, ${r.spiele?.neu ?? 0} Spiele ausgewertet.`);
+    if (r.f3.zurueckgestellt) teile.push(`${r.f3.zurueckgestellt} F3-Aufnahmen zurückgestellt: Erst nach 3 importierten Spielen lässt sich prüfen, ob ein Spielplan zu diesem Spielstand gehört.`);
+    if (r.spiele?.fehlend.length) teile.push(`Mitschnitt-Datei fehlt für: ${r.spiele.fehlend.join(", ")}.`);
+  } catch (e) { fehler = true; teile.push(e.message); }
+  Object.keys(cache).forEach((x) => delete cache[x]); meldung(teile.join(" "), fehler); k.disabled = false;
+  await zeigen(); kopf().catch(() => {});
+}
+document.addEventListener("click", (e) => { const z = e.target.closest("tr[data-link]"); if (z && !e.target.closest("a")) location.hash = z.dataset.link; });
+$("#aktualisieren").addEventListener("click", aktualisieren);
+addEventListener("hashchange", () => { meldung(""); zeigen(); });
+document.addEventListener("DOMContentLoaded", () => { zeigen(); kopf().catch(() => {}); });

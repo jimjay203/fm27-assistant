@@ -37,10 +37,12 @@ import common
 import entwicklung
 import fmmt
 import gespraeche
+import lage
 import live
 import planer
 import spiele
 import spielerprofil
+import spielstand
 import taktik_quellen
 import taktiktafel
 
@@ -109,6 +111,16 @@ class GespraechIn(BaseModel):
     typ: str
     datum: str  # In-Game-Datum JJJJ-MM-TT
     name: str | None = None
+
+
+class LogIn(BaseModel):
+    """Entscheidung für saves/<save>/log.md (V2, Seite Befund)."""
+
+    datum: str
+    bereich: str = Field(max_length=60)
+    entscheidung: str = Field(max_length=600)
+    kriterium: str = Field(max_length=600)
+    pruefen: str = Field(max_length=200)
 
 
 class PunktIn(BaseModel):
@@ -355,6 +367,64 @@ def create_app(
     def taktik_szene(datum: str, gegner: str, ts: int):
         return _mitschnitt(datum, gegner, lambda s, w: taktik_quellen.szene(s, w, ts))
 
+    # ------------------------------------------------------------------ V2 (web/v2, scripts/lage.py)
+
+    v2_lock = threading.Lock()
+
+    def _v2(teil: str) -> dict:
+        """Lage, Entwicklung und Kaderplan hängen am selben Stand: einmal rechnen, bis neue Daten geladen werden."""
+        ctx = _db_ctx()
+        with v2_lock:
+            if state.get("v2_ctx") is not ctx:
+                conn = common.connect(ctx.db_path)
+                try:
+                    d = lage.daten(ctx, conn)
+                    state["v2"] = {
+                        "lage": lage.lage(ctx, conn, d), "entwicklung": lage.talente(ctx, conn, d),
+                        "kaderplan": lage.kaderplan(ctx, conn, d),
+                    }  # fmt: skip
+                    state["v2_ctx"] = ctx
+                except SystemExit as e:
+                    raise _fehler(e) from None
+                finally:
+                    conn.close()
+            return state["v2"][teil]
+
+    @app.get("/api/v2/lage")
+    def v2_lage():
+        return {**_v2("lage"), "entscheidungen": lage.entscheidungen(_db_ctx().save),
+                "holen_moeglich": holen is not None}  # fmt: skip
+
+    @app.get("/api/v2/entwicklung")
+    def v2_entwicklung():
+        return _v2("entwicklung")
+
+    @app.get("/api/v2/kaderplan")
+    def v2_kaderplan():
+        return _v2("kaderplan")
+
+    @app.post("/api/v2/spielstand")
+    def v2_spielstand():
+        """Neue F3-Aufnahmen und importierte Mitschnitte auswerten."""
+        ctx = _db_ctx()
+        with v2_lock:
+            conn = common.connect(ctx.db_path)
+            try:
+                res = spielstand.aktualisieren(conn, ctx.save, lage.eigener_verein(ctx))
+            except SystemExit as e:
+                raise _fehler(e) from None
+            finally:
+                conn.close()
+            state["v2_ctx"] = None
+        return res
+
+    @app.post("/api/v2/log")
+    def v2_log(body: LogIn):
+        try:
+            return lage.log_eintragen(_db_ctx().save, body.datum, body.model_dump(exclude={"datum"}))
+        except SystemExit as e:
+            raise _fehler(e) from None
+
     @app.get("/api/face/{uid}")
     def face(uid: str):
         # nur Ziffern: kein Pfad außerhalb des Faces-Ordners erreichbar
@@ -382,6 +452,10 @@ def create_app(
         @app.get("/")
         def index():
             return FileResponse(WEB / "index.html")
+
+        @app.get("/v2")
+        def index_v2():
+            return FileResponse(WEB / "v2" / "index.html")
 
     return app
 
@@ -415,6 +489,8 @@ def main(argv=None) -> None:
     ap.add_argument("--kein-fmmt", action="store_true", help="FMMT-27-Reader nicht mitstarten")
     a = ap.parse_args(argv)
     save = common.resolve_save(a.save)
+    print(f"Kaderplaner ({save}) startet. Das Laden dauert bis zu zwei Minuten, erst danach ist die Seite erreichbar.",
+          flush=True)  # fmt: skip
 
     reader = None
     if not a.kein_fmmt:
@@ -475,9 +551,9 @@ def main(argv=None) -> None:
     import uvicorn
 
     url = f"http://127.0.0.1:{a.port}/"
-    print(f"Kaderplaner ({save}) unter {url}")
+    print(f"Bereit: {url}v2 (bisherige Version: {url}). Dieses Fenster offen lassen, Strg+C beendet.", flush=True)
     if not a.kein_browser:
-        threading.Timer(1.0, webbrowser.open, args=(url,)).start()
+        threading.Timer(1.0, webbrowser.open, args=(url + "v2",)).start()
     uvicorn.run(app, host="127.0.0.1", port=a.port, log_level="warning")
 
 

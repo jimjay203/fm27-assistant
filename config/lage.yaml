@@ -1,0 +1,33 @@
+# Schwellen der Seite "Lage", "Entwicklung" und "Kaderplan" (scripts/lage.py). Alles eigene Annahmen, frei änderbar.
+
+note:                 # Farbstufen der Ø Note
+  gut: 7.0
+  mittel: 6.7
+
+eignung:              # Anteil der Key-Attribute einer Rolle ab der Liga-Schwelle
+  passt: 0.85         # Trennlinie der Matrix
+  nah: 0.6            # ab hier gilt ein Spieler als Option für die Position
+
+leistung_score: 50    # Trennlinie der Matrix (Rollen-Score, 50 = OK)
+
+befunde:
+  gegentore_ueber_xga: 3.0    # Gegentore minus xGA, ab dem ein Befund entsteht
+  torwart_xgp: -2.0           # verhinderte Tore (xGP), ab dem der Torwart als Verdacht gilt
+  konter_anteil: 0.35         # Anteil der Gegentore nach Kontern
+  konter_min: 5               # mindestens so viele Konter-Gegentore
+  wechsel_note: 0.4           # so viel besser muss die Alternative benotet sein
+  wechsel_minuten: 200        # Mindestminuten der Alternative
+  xg_rang_gut: 5              # bis zu diesem Ligarang ist das eigene xG eine Stärke
+  stark_note: 7.2             # Stammspieler ab dieser Note werden genannt
+  pruefen_nach_spielen: 4     # Prüftermin = so viele Pflichtspiele voraus
+
+entwicklung:
+  max_alter: 21
+  stagnation_je_3_monate: 0.15   # Regel aus saves/palermo/log.md, 08.04.2028
+  min_monate: 2.5                # kürzere Zeiträume bekommen kein Urteil
+  leihe_ab_alter: 18
+
+kaderplan:
+  saisons: 3
+  spieler_je_platz: 2
+  mindest_eignung: 0.68  # Spieler ohne Einsatz zählen erst ab diesem Anteil Key-Attribute mit

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Kaderplaner</title>
+<link rel="stylesheet" href="/static/v2/style.css">
+</head>
+<body>
+<header class="kopf">
+  <div class="kopf-titel"><strong id="verein">Kaderplaner</strong><span id="untertitel"></span></div>
+  <div class="kopf-rechts"><span id="stand"></span><button id="aktualisieren" class="primaer">Alles aktualisieren</button></div>
+</header>
+<nav class="reiter" aria-label="Bereiche">
+  <a href="#/lage">Lage</a><a href="#/entwicklung">Entwicklung</a><a href="#/kaderplan">Kaderplan</a>
+  <a href="#/markt">Markt</a><a href="#/daten">Daten</a><a href="#/hilfe">Hilfe</a>
+  <a class="alt" href="/">Bisherige Version</a>
+</nav>
+<div id="meldung" role="status" hidden></div>
+<main id="seite" tabindex="-1"></main>
+<script src="/static/v2/hilfe.js"></script>
+<script src="/static/v2/app.js"></script>
+
+</body>
+</html>
