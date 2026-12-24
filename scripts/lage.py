@@ -33,6 +33,9 @@ GRUPPEN = {"TW": "Torwart", "IV": "Innenverteidigung", "AV": "Außenverteidigung
            "AS": "Außenbahn", "FL": "Außenbahn", "ST": "Sturm"}  # fmt: skip
 
 
+AUSSEN = ("AV", "FV", "AS", "FL")
+
+
 def de(v: float | None, n: int = 2, vz: bool = False) -> str:
     if v is None or pd.isna(v):
         return "–"
@@ -508,6 +511,13 @@ def log_eintragen(save: str, datum: str, eintrag: dict) -> dict:
     return {"zeile": zeilen[letzte + 1]}
 
 
+def kader_auswahl(d: Daten) -> list[dict]:
+    """Eigene Spieler für die Vergleichsauswahl, je mit den Slots, die ihre Position zulässt."""
+    return [{"uid": u, "name": sp["name"], "position": sp["position"],
+             "slots": [sn for sn, s in d.slots.items() if d.starts[sn][u] or passt_position(s, sp["position"])]}
+            for u, sp in sorted(d.spieler.items(), key=lambda x: x[1]["name"] or "")]  # fmt: skip
+
+
 def lage(ctx, conn, d: Daten | None = None) -> dict:
     d = d or daten(ctx, conn)
     verein = eigener_verein(ctx)
@@ -518,12 +528,12 @@ def lage(ctx, conn, d: Daten | None = None) -> dict:
     for sn, s in d.slots.items():
         u = elf.get(sn)
         sp = d.spieler.get(u)
-        feld.append({"slot": sn, **s, "spieler": _spielerzeilen(d, sn, [u])[0] if sp else None,
+        feld.append({"slot": sn, **s, "seite": seite(s) if s["position"] in AUSSEN else None, "spieler": _spielerzeilen(d, sn, [u])[0] if sp else None,
                      "andere": [{"uid": x, "name": d.spieler[x]["name"], "starts": n} for x, n in d.starts[sn].most_common()
                                 if x != u and x in d.spieler]})  # fmt: skip
     return {
         "verein": verein, "farbe": vereinsfarbe(ctx.save), "heute": d.heute, "formation": d.formation, "taktik": (common.load_taktik(ctx.save) or {}).get("quelle"),
-        "liga": li, "naechste": naechste(d), "pflichtspiele": len(pflicht(d)), "feld": feld, "grenzen": d.cfg,
+        "liga": li, "naechste": naechste(d), "pflichtspiele": len(pflicht(d)), "feld": feld, "kader": kader_auswahl(d), "grenzen": d.cfg,
         "staerken": staerken(d, li, elf), "befunde": bef, "entscheidungen": entscheidungen(ctx.save), "schwelle": ctx.attr_schwelle,
         "stand": {"kader": ctx.stand.get("datum"), "saisonwerte": d.saisonwerte, "tabelle": li.get("stand"), "mitschnitte": max(d.spiele, default=None),
                   "spielplan": bool(d.plan), "quelle": ctx.stand.get("quelle")},
@@ -602,7 +612,7 @@ def talente(ctx, conn, d: Daten | None = None, config_dir=None) -> dict:
 
 def gruppe_von(slot: str, s: dict) -> str:
     name = GRUPPEN.get(s["position"], s["position"])
-    if s["position"] in ("AV", "FV", "AS", "FL"):
+    if s["position"] in AUSSEN:
         name += " rechts" if seite(s) == "R" else " links" if seite(s) == "L" else ""
     return name
 

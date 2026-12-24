@@ -96,6 +96,7 @@ class SucheIn(BaseModel):
     nur_suche: bool = False
     eigene: bool = True
     key_max_fehlt: int | None = Field(None, ge=0)
+    seite: str | None = Field(None, pattern="^[RL]$")  # Außenpositionen: nur Spieler dieser Seite
     limit: int = Field(150, ge=1, le=1000)
 
 

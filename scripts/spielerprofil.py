@@ -442,6 +442,7 @@ def profil(
         "chart": chart_daten(ctx, sub, aufschl),
         "statistiken": statistiken(ctx, row, gruppe),
         "attribute": attribute_und_info(ctx, row),
+        "vergleich_attribute": attribute_und_info(ctx, sub.iloc[[1]]) if len(sub) > 1 else None,
         "key_attribute": key,
         "einsaetze": einsatz_profil(ctx, str(row.iloc[0]["uid"])),
         "pool": {"gruppe": gruppe, "n": len(_pool(ctx, gruppe)), "min_stufe": ctx.pool_min_stufe},

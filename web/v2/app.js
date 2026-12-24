@@ -252,7 +252,7 @@ async function seiteMarkt(slot) {
   const bedarf = luecke(K)[0];
   const s = L.feld.find((f) => f.slot === slot) || L.feld.find((f) => f.slot === bedarf?.slots[0]) || L.feld[0];
   const wert = (v) => (v === "" || v == null ? null : +v);
-  const r = await api("/api/suche", { mit: s.mit, ohne: s.ohne, eigene: false, limit: 60, min_minuten: +markt.min_minuten || 0, max_alter: wert(markt.max_alter), max_wert_mio: wert(markt.max_wert_mio), key_max_fehlt: wert(markt.key_max_fehlt) });
+  const r = await api("/api/suche", { mit: s.mit, ohne: s.ohne, seite: s.seite, eigene: false, limit: 60, min_minuten: +markt.min_minuten || 0, max_alter: wert(markt.max_alter), max_wert_mio: wert(markt.max_wert_mio), key_max_fehlt: wert(markt.key_max_fehlt) });
   setTimeout(() => $("#suche")?.addEventListener("submit", (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); const ziel = `#/markt/${encodeURIComponent(d.slot)}`; delete d.slot; Object.assign(markt, d); if (location.hash === ziel) zeigen(); else location.hash = ziel; }));
   const eigener = s.spieler;
   const gruppe = K.gruppen.find((g) => g.slots.includes(s.slot));
@@ -269,31 +269,55 @@ async function seiteMarkt(slot) {
 }
 
 // ---------------------------------------------------------------- Spieler
+// Spalten, Blöcke und Reihenfolge wie im Attribut-Bildschirm von FM27; was hier fehlt, landet unter „Weitere“
+const ATTRIBUT_SPALTEN = [
+  [["Technisch", ["Abschluss", "Ballannahme", "Deckung", "Dribbling", "Flanken", "Kopfballtechnik", "Passen", "Tackling", "Technik", "Weitschüsse"]],
+    ["Standards", ["Ecken", "Elfmeter", "Freistöße", "Weite Einwürfe"]]],
+  [["Mental", ["Aggressivität", "Antizipation", "Einsatzfreude", "Entscheidungen", "Führungsqualitäten", "Konzentration", "Kreativität", "Mut", "Nervenstärke", "Ohne Ball", "Stellungsspiel", "Teamwork", "Übersicht", "Zielstrebigkeit"]]],
+  [["Athletik", ["Antritt", "Ausdauer", "Balance", "Beweglichkeit", "Grundfitness", "Kraft", "Schnelligkeit", "Sprunghöhe"]],
+    ["Torhüter", ["Abschlag", "Abwurf", "Eins gegen Eins", "Exzentrizität", "Fausten", "Halten", "Herauslaufen (Tendenz)", "Hohe Bälle", "Kommunikation", "Reflexe", "Strafraumkontrolle"]]],
+];
+const vergleichWahl = {}; // je Slot gewählter Vergleichsspieler ("keiner" = ohne); ohne Wahl der Stamm
 async function seiteSpieler(uid, slot) {
   const [L, E, V] = await Promise.all([holen("lage"), holen("entwicklung"), api("/api/v2/vermerke")]);
   const talent = E.spieler.find((x) => x.uid === uid);
   const s = L.feld.find((f) => f.slot === slot) || L.feld.find((f) => f.spieler?.uid === uid || f.andere.some((a) => a.uid === uid)) || L.feld.find((f) => f.slot === talent?.slot) || L.feld[0];
-  const stamm = s.spieler && s.spieler.uid !== uid ? s.spieler.uid : null;
-  const q = new URLSearchParams({ mit: s.mit, ohne: s.ohne, ...(stamm ? { vergleich: stamm } : {}) });
+  const stamm = s.spieler && s.spieler.uid !== uid ? s.spieler.uid : null, wahl = vergleichWahl[s.slot];
+  const gegen = wahl === "keiner" ? null : wahl && wahl !== uid ? wahl : stamm;
+  const q = new URLSearchParams({ mit: s.mit, ohne: s.ohne, ...(gegen ? { vergleich: gegen } : {}) });
   const p = await api(`/api/spieler/${encodeURIComponent(uid)}?${q}`), a = p.spieler, v = p.vergleich, ka = p.key_attribute;
-  const keys = new Set([...(ka?.mit?.key || []), ...(ka?.ohne?.key || [])]);
+  const keys = new Set([...(ka?.mit?.key || []), ...(ka?.ohne?.key || [])]), nuetzlich = new Set([...(ka?.mit?.preferred || []), ...(ka?.ohne?.preferred || [])]);
   setTimeout(() => {
     $("#rolle")?.addEventListener("change", (e) => { location.hash = `#/spieler/${uid}/${encodeURIComponent(e.target.value)}`; });
+    $("#gegen")?.addEventListener("change", (e) => { vergleichWahl[s.slot] = e.target.value; zeigen(); });
     const b = $(".gesicht"); if (b) b.onerror = () => { b.hidden = true; };
   });
-  const attr = (x) => {
-    const hat = x.wert != null, m = hat ? x.wert : x.lo == null ? null : (x.lo + x.hi) / 2, key = keys.has(x.name);
-    return `<div class="attribut ${key ? "key" : ""}"><span>${esc(x.name)}${key ? " •" : ""}</span><b class="${m == null ? "" : m >= 15.5 ? "a16" : m >= 11 ? "a11" : m >= 6 ? "a6" : "a1"}">${hat ? zahl(x.wert) : m == null ? "–" : `${zahl(x.lo)}–${zahl(x.hi)}`}</b></div>`;
-  };
+  const wertText = (x) => (x?.wert != null ? zahl(x.wert) : x?.lo != null ? `${zahl(x.lo)}–${zahl(x.hi)}` : "–");
+  // Farben und Grenzen wie in Jimmys Attributeinstellung im Spiel; bei Stufen und Spannen zählt wie dort der untere Wert
+  const farbe = (x) => { const m = x?.wert ?? x?.lo; return m == null ? "" : m >= 20 ? "a16 a20" : m >= 16 ? "a16" : m >= 13 ? "a13" : m >= 11 ? "a11" : m >= 7 ? "a7" : "a1"; };
+  const andere = new Map((p.vergleich_attribute?.gruppen || []).flatMap((g) => g.attribute.map((x) => [x.name, x])));
+  const attr = (x) => `<div class="attribut ${keys.has(x.name) ? "key" : nuetzlich.has(x.name) ? "nuetzlich" : ""}"><span>${esc(x.name)}</span><b class="${farbe(x)}">${wertText(x)}</b>${v ? `<b class="${farbe(andere.get(x.name))}">${wertText(andere.get(x.name))}</b>` : ""}</div>`;
+  const block = (titel, zeilen) => (zeilen.length ? `<section class="attrblock"><h3>${titel}</h3>${zeilen.join("")}</section>` : "");
+  const werte = new Map((p.attribute?.gruppen || []).flatMap((g) => g.attribute.map((x) => [x.name, x]))), bekannt = new Set(ATTRIBUT_SPALTEN.flat().flatMap(([, n]) => n));
+  const fuesse = ["fuss_links", "fuss_rechts"].map((f) => (p.attribute?.info || []).find((x) => x.feld === f)).filter(Boolean).map((x) => `<div class="attribut"><span>${esc(x.label)}</span><em>${esc(x.text)}</em></div>`);
+  const rest = [...werte.values()].filter((x) => !bekannt.has(x.name));
+  const attrSpalten = ATTRIBUT_SPALTEN.map((sp, i) => `<div>${sp.map(([t, n]) => block(t, n.filter((x) => werte.has(x)).map((x) => attr(werte.get(x))))).join("")}${i === 2 ? block("Füße", fuesse) + block("Weitere", rest.map(attr)) : ""}</div>`).join("");
+  const attrKarte = `<section class="karte"><div class="reihe zwischen"><h2>Attribute</h2>${a.eigen ? "" : scoutFeld(uid, a.name, V.gescoutet[uid])}</div>
+    <div class="reihe klein leise"><span class="legende key">Wichtigste</span><span class="legende nuetzlich">Nützliche</span><span>für ${esc(s.mit)} / ${esc(s.ohne)}. Stand ${datum(p.attribute?.quelle?.datum)}.${p.attribute?.n_spanne ? " Stufen und Spannen, weil du den Spieler nicht als voll gescoutet markiert hast." : ""}${v ? ` Erste Zahl: ${esc(a.name)}, zweite Zahl: ${esc(v.name)}.` : ""}</span></div>
+    ${werte.size ? `<div class="attribute">${attrSpalten}</div>` : '<p class="leise">Keine Attribute in den Daten.</p>'}</section>`;
   const perz = (c, i) => { const w = c.perzentil?.[i]; return w == null ? "–" : `<div class="mitbalken"><div class="balken"><b class="${w >= 66 ? "gut" : w >= 40 ? "mittel" : "schlecht"}" style="width:${w}%"></b></div><span>${zahl(w)}</span></div>`; };
   const ks = ka?.spieler;
+  const opt = (x) => `<option value="${esc(x.uid)}" ${x.uid === gegen ? "selected" : ""}>${esc(x.name)}${x.uid === stamm ? " (Stamm)" : ""}</option>`;
+  const gruppe = (titel, l) => (l.length ? `<optgroup label="${titel}">${l.map(opt).join("")}</optgroup>` : "");
+  const eigene = L.kader.filter((x) => x.uid !== uid), scouts = Object.entries(V.gescoutet).map(([u, x]) => ({ uid: u, name: x.name })).filter((x) => x.uid !== uid && !L.kader.some((k) => k.uid === x.uid));
+  const gegenFeld = `<label>Vergleichen mit<select id="gegen"><option value="keiner">niemandem</option>${gruppe(`Eigene für ${esc(s.slot)}`, eigene.filter((x) => x.slots.includes(s.slot)))}${gruppe("Voll gescoutete Kandidaten", scouts)}${gruppe("Übriger Kader", eigene.filter((x) => !x.slots.includes(s.slot)))}</select></label>`;
   return `<div class="reihe zwischen"><div class="reihe"><img class="gesicht" src="/api/face/${esc(uid)}" alt=""><div><h1>${esc(a.name)}</h1><p class="leise">${esc(a.club)}, ${zahl(a.age)} Jahre, ${esc(a.position)}, Vertrag bis ${datum(a.contract_end)}${a.loan_end ? `, Leihe bis ${datum(a.loan_end)}` : ""}</p></div></div>
-    <label>Bewerten als<select id="rolle">${L.feld.map((f) => `<option ${f.slot === s.slot ? "selected" : ""}>${esc(f.slot)}</option>`).join("")}</select></label></div>
-  <div class="raster vier">${kennzahl(`Score als ${esc(s.slot)}`, zahl(a.paar_gew), v ? `${esc(v.name)}: ${zahl(v.paar_gew)}` : "Stamm auf dieser Position")}${kennzahl("Key-Attribute", ks?.key_n ? `${ks.key_unsicher && !ks.exakt ? "etwa " : ""}${ks.key_n - ks.key_fehlt} von ${ks.key_n}` : "–", ks?.key_unsicher && !ks.exakt ? `${ks.key_unsicher} unsicher (nur Stufe bekannt)` : `Schwelle ${zahl(ka?.schwelle)}`)}
-    ${kennzahl("Marktwert", geld(a.value), "live bis etwa ±35 % neben der Anzeige im Spiel")}${kennzahl("Gehalt je Jahr", geld(a.wage), `Minuten: ${esc(a.minuten_text || "–")}`)}</div>
-  <div class="raster zwei"><section class="karte"><h2>Leistung in der Rolle</h2><p class="klein leise">Anteil der ${zahl(p.pool?.n)} Vergleichsspieler, die er übertrifft. ${esc(s.mit)} / ${esc(s.ohne)}.</p>${tabelle([["Statistik", (c) => `${esc(c.label)}<div class="leise klein">${esc(c.baustein)}</div>`], ["Wert", (c) => zahl(c.wert?.[0], 2), "rechts"], [esc(a.name), (c) => perz(c, 0)], ...(v ? [[esc(v.name), (c) => perz(c, 1)]] : [])], p.chart || [])}</section>
-  <div class="stapel">${a.eigen === "leihe_ein" ? `<section class="karte"><h2>Leihe bis ${datum(a.loan_end)}</h2>${leihForm({ uid, vermerk: V.leihen[uid] })}</section>` : ""}${talent ? `<section class="karte"><h2>Entwicklung</h2>${linie(talent.verlauf)}<p>${marke(TREND[talent.trend.urteil], talent.trend.urteil)} ${esc(talent.vorschlag)}</p><a href="#/entwicklung/${uid}">Zur Entwicklung</a></section>` : ""}
-    <section class="karte"><div class="reihe zwischen"><h2>Attribute</h2>${a.eigen ? "" : scoutFeld(uid, a.name, V.gescoutet[uid])}</div><p class="klein leise">Punkt: Key-Attribut der Rolle. Stand ${datum(p.attribute?.quelle?.datum)}.${p.attribute?.n_spanne ? " Stufen und Spannen, weil du den Spieler nicht als voll gescoutet markiert hast." : ""}</p>${(p.attribute?.gruppen || []).map((g) => `<h3>${esc(g.gruppe)}</h3><div class="spalten">${g.attribute.map(attr).join("")}</div>`).join("") || '<p class="leise">Keine Attribute in den Daten.</p>'}</section></div></div>`;
+    <div class="reihe"><label>Bewerten als<select id="rolle">${L.feld.map((f) => `<option ${f.slot === s.slot ? "selected" : ""}>${esc(f.slot)}</option>`).join("")}</select></label>${gegenFeld}</div></div>
+  <div class="raster vier">${kennzahl(`Score als ${esc(s.slot)}`, zahl(a.paar_gew), v ? `${esc(v.name)}: ${zahl(v.paar_gew)}` : stamm ? "ohne Vergleich" : "Stamm auf dieser Position")}${kennzahl("Key-Attribute", ks?.key_n ? `${ks.key_unsicher && !ks.exakt ? "etwa " : ""}${ks.key_n - ks.key_fehlt} von ${ks.key_n}` : "–", ks?.key_unsicher && !ks.exakt ? `${ks.key_unsicher} unsicher (nur Stufe bekannt)` : `Schwelle ${zahl(ka?.schwelle)}`)}
+    ${kennzahl("Marktwert", geld(a.value), "live bis etwa ±35 % neben der Anzeige im Spiel")}${kennzahl("Gehalt je Jahr", geld(a.wage), `Minuten: ${esc(a.minuten_text || "–")}${v ? `<br>${esc(v.name)}: ${esc(v.minuten_text || "–")}` : ""}`)}</div>
+  ${attrKarte}
+  <div class="raster zwei"><section class="karte"><h2>Leistung in der Rolle</h2><p class="klein leise">Anteil der ${zahl(p.pool?.n)} Vergleichsspieler, die er übertrifft. ${esc(s.mit)} / ${esc(s.ohne)}.</p>${tabelle([["Statistik", (c) => `${esc(c.label)}<div class="leise klein">${esc(c.baustein)}</div>`], ["Wert", (c) => `${zahl(c.wert?.[0], 2)}${v ? `<div class="leise klein">${zahl(c.wert?.[1], 2)}</div>` : ""}`, "rechts"], [esc(a.name), (c) => perz(c, 0)], ...(v ? [[esc(v.name), (c) => perz(c, 1)]] : [])], p.chart || [])}</section>
+  <div class="stapel">${a.eigen === "leihe_ein" ? `<section class="karte"><h2>Leihe bis ${datum(a.loan_end)}</h2>${leihForm({ uid, vermerk: V.leihen[uid] })}</section>` : ""}${talent ? `<section class="karte"><h2>Entwicklung</h2>${linie(talent.verlauf)}<p>${marke(TREND[talent.trend.urteil], talent.trend.urteil)} ${esc(talent.vorschlag)}</p><a href="#/entwicklung/${uid}">Zur Entwicklung</a></section>` : ""}</div></div>`;
 }
 
 // ---------------------------------------------------------------- Rahmen

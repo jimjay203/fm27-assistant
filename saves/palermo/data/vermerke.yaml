@@ -1,0 +1,24 @@
+# Vermerke zu Spielern (scripts/vermerke.py, Kaderplaner V2). Beträge in Mio €.
+gescoutet:
+  '2000113505':
+    name: Tobias Guddal
+    datum: '2028-10-30'
+leihen:
+  '2000221745':
+    name: Loun Srdanovic
+    option: option
+    betrag_mio: 2.5
+    tendenz: ziehen
+    datum: '2028-10-30'
+  '2000257675':
+    name: Salim Musah
+    option: option
+    betrag_mio: 3.0
+    tendenz: ziehen
+    datum: '2028-10-30'
+  '2000124150':
+    name: Yoel Lago
+    option: keine
+    betrag_mio: null
+    tendenz: offen
+    datum: '2028-10-30'

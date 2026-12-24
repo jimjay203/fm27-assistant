@@ -14,6 +14,7 @@
   --taktik: #036150; --taktik-rand: #188b78; --rasen: #0f4037; --rasen-linie: #7fa79c;
   --tw: #43437a; --iv: #02796f; --fv: #0d7741; --om: #6d1a94; --st: #9c1660;
   --primaer: linear-gradient(90deg, #c2128f, #d9205f);
+  --wichtig: #188b78; --nuetzlich: #2f6fd0; --a16: #c400c4; --a13: #0b7f0b; --a7: #6f6f6f; --a1: #9a9a9a;
   --schatten: 0 1px 2px rgb(13 16 30 / .1);
 }
 @media (prefers-color-scheme: dark) {
@@ -21,6 +22,7 @@
     --bg: #0d101e; --flaeche: #15171b; --zeile: #232528; --knopf: #36383b; --linie: #2f3236; --text: #ffffff; --leise: #abb0ba;
     --link: #63d6bd;
     --gut: #56cf85; --mittel: #e0c341; --schlecht: #ff8b7c; --auf-farbe: #0d101e;
+    --wichtig: #2fbf9f; --nuetzlich: #5b9bff; --a16: #ff00ff; --a13: #00ff00; --a7: #929292; --a1: #5e5e5e;
     --schatten: none;
   }
 }
@@ -55,6 +57,7 @@ label { display: flex; flex-direction: column; gap: .2rem; font-size: .88rem; co
 .raster { display: grid; gap: 1rem; align-items: start; } .zwei { grid-template-columns: repeat(2, minmax(0, 1fr)); } .drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .vier { grid-template-columns: repeat(4, minmax(0, 1fr)); } .lage { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } .breit { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
 @media (max-width: 1050px) { .zwei, .drei, .lage, .breit { grid-template-columns: minmax(0, 1fr); } .vier { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.zwei:has(> .stapel:empty) { grid-template-columns: minmax(0, 1fr); } .stapel:empty { display: none; }
 .stapel { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
 .reihe { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; } .zwischen { justify-content: space-between; align-items: flex-end; }
 .kennzahl { gap: .1rem; } .zahl { font-size: 2.3rem; }
@@ -98,8 +101,17 @@ tr.gewaehlt td:first-child { box-shadow: inset 4px 0 0 var(--taktik-rand); }
 .matrix .wert.erster i { background: var(--schlecht); } .matrix .wert span { position: absolute; top: -.65rem; white-space: nowrap; font-size: .85rem; font-weight: 600; }
 .weg { text-decoration: line-through; color: var(--leise); } .neu { color: var(--gut); font-weight: 600; }
 .formular { display: grid; gap: .7rem; } .spalten { columns: 2; column-gap: 1.5rem; } @media (max-width: 700px) { .spalten { columns: 1; } }
-.attribut { display: flex; justify-content: space-between; padding: .16rem .4rem; break-inside: avoid; border-bottom: 1px solid var(--linie); } .attribut.key span { font-weight: 600; }
-.a16 { color: var(--gut); } .a11 { color: var(--link); } .a6 { color: var(--mittel); } .a1 { color: var(--schlecht); }
+.attribute { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.5rem; align-items: start; } @media (max-width: 900px) { .attribute { grid-template-columns: minmax(0, 1fr); } }
+.attrblock { margin-bottom: 1rem; } .attrblock h3 { margin: 0; padding: .3rem .6rem; border-bottom: 2px solid var(--linie); }
+.attribut { display: flex; justify-content: space-between; padding: .22rem .6rem; border-left: 3px solid transparent; } .attribut:nth-of-type(odd) { background: var(--zeile); } .attribut em { font-style: normal; }
+.attribut.key, .legende.key { border-left: 3px solid var(--wichtig); background: color-mix(in srgb, var(--wichtig) 16%, transparent); }
+.attribut.nuetzlich, .legende.nuetzlich { border-left: 3px solid var(--nuetzlich); background: color-mix(in srgb, var(--nuetzlich) 16%, transparent); }
+.legende { padding: .1rem .5rem; color: var(--text); }
+/* Attributfarben aus Jimmys Einstellung im Spiel: ab 16 Magenta (20 mit Rahmen), ab 13 Grün, ab 11 Weiß, ab 7 Grau, darunter
+   Dunkelgrau. Hell: gleiche Töne, für weißen Grund abgedunkelt. */
+.attribut b { min-width: 3.2rem; text-align: right; } .attribut span { flex: 1; }
+.a16 { color: var(--a16); } .a13 { color: var(--a13); } .a11 { color: var(--text); } .a7 { color: var(--a7); } .a1 { color: var(--a1); }
+.attribut b.a20 { min-width: 0; padding: 0 .35rem; margin-right: -.35rem; border: 1px solid currentColor; border-radius: 4px; }
 .gesicht { width: 5rem; height: 5rem; border-radius: 6px; background: var(--knopf); object-fit: cover; }
 .diagramm { width: 100%; height: auto; display: block; } .diagramm text { fill: var(--text); font-size: 13px; } .diagramm .achse { fill: var(--leise); font-size: 12px; }
 .hilfe { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; align-items: start; } .hilfe > nav { position: sticky; top: 1rem; display: flex; flex-direction: column; gap: .4rem; } @media (max-width: 900px) { .hilfe { grid-template-columns: 1fr; } .hilfe > nav { position: static; } }

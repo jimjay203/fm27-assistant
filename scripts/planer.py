@@ -635,12 +635,19 @@ class Suche:
     eigene: bool = True  # eigene Spieler mit anzeigen
     # mehr fehlende Key-Attribute ausblenden (Spieler ohne Attribute bleiben drin)
     key_max_fehlt: int | None = None
+    seite: str | None = None  # R | L: nur Spieler, deren Position diese Seite abdeckt (Außenpositionen)
     limit: int = 150
 
 
 def _norm(s) -> str:
     s = unicodedata.normalize("NFKD", str(s) if isinstance(s, str) else "")
     return "".join(c for c in s if not unicodedata.combining(c)).casefold()
+
+
+def auf_seite(position, rules: list[dict], seite: str) -> bool:
+    """Spielt er eine der Positionen der Gruppe auf dieser Seite (R | L)? "D (RL)" passt zu beiden."""
+    kuerzel = {r["pos"] for r in rules}
+    return any(k in kuerzel and seite in w for k, w in b.parse_positions(position))
 
 
 def suche(ctx: Kontext, mit_name: str, ohne_name: str, s: Suche) -> dict:
@@ -679,6 +686,10 @@ def suche(ctx: Kontext, mit_name: str, ohne_name: str, s: Suche) -> dict:
             own = own[own["age"] <= s.max_alter]
         teile.insert(0, own)
     alle = pd.concat(teile).sort_values(["paar_gew", "paar"], ascending=False, na_position="last")
+    if s.seite:
+        rules = ctx.rk["positionsgruppen"][ctx.rk["rollen"][mit]["gruppe"]]
+        ok = alle["position"].map(lambda p: auf_seite(p, rules, s.seite)) | alle["uid"].astype(str).isin(zusatz)
+        alle = alle[ok.astype(bool)]
     key_info = {"max_fehlt": s.key_max_fehlt, "ausgeblendet": 0, "ohne_attribute": None}
     if s.key_max_fehlt is not None:
         kz = key_kennzahlen(ctx, mit_name, ohne_name, alle["uid"])

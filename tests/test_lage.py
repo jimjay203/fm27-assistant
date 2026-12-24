@@ -68,6 +68,11 @@ def test_namen_nur_aus_dem_eigenen_save():
     assert lage._namen(conn, "a", ["7"]) == {"7": "Florian Hellstern"}
 
 
+def test_kader_auswahl_nennt_passende_slots():
+    d = daten([spieler("a", "D (R), WB (R)"), spieler("b", "GK")], {"ST": {"a": 1}})
+    assert {z["uid"]: z["slots"] for z in lage.kader_auswahl(d)} == {"a": ["FVR", "ST"], "b": ["TW"]}
+
+
 def test_kaderplan_vertrag_und_leihen():
     sp = [
         spieler("bleibt"), spieler("endet", vertrag="2029-06-30"),
@@ -224,3 +229,27 @@ def test_v2_nach_stand_holen_neu_gerechnet(monkeypatch):
     assert c.get("/api/v2/lage").json() | {"datum": "2028-10-20", "verein": "Wir"} == c.get("/api/v2/lage").json()
     assert c.post("/api/stand_holen", json={}).status_code == 200
     assert c.get("/api/v2/lage").json()["datum"] == "2028-10-26"
+
+
+@pytest.mark.parametrize("position, rechts, links", [
+    ("D (R), WB (R)", True, False), ("WB (L)", False, True), ("D (RL)", True, True), ("D (LC), WB (L)", False, True),
+    ("V (R)", True, False), ("D (L), M (R)", False, True), ("DM", False, False),
+])  # fmt: skip
+def test_suche_seite(position, rechts, links):
+    import planer
+
+    regeln = [{"pos": "WB"}, {"pos": "D", "seiten": ["R", "L"]}]
+    assert (planer.auf_seite(position, regeln, "R"), planer.auf_seite(position, regeln, "L")) == (rechts, links)
+
+
+def test_suche_filtert_seite():
+    import ligen
+    import planer
+    from conftest import MINI_FORMATIONEN, mini_df, mini_rk
+
+    df = mini_df()
+    df["position"] = ["ST (R)" if i % 2 else "ST (L)" for i in range(len(df))]
+    ctx = planer.kontext_bauen(df, mini_rk(), ligen.Ligen.laden(), {"min_minuten": 900}, MINI_FORMATIONEN)
+    alle = planer.suche(ctx, "Mit", "Ohne", planer.Suche())["n_treffer"]
+    r = planer.suche(ctx, "Mit", "Ohne", planer.Suche(seite="R"))
+    assert 0 < r["n_treffer"] < alle and all(z["position"] == "ST (R)" for z in r["treffer"])
