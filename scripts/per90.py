@@ -144,6 +144,7 @@ def saison_cfg(config_dir=None) -> dict:
     return {
         "grenze": str(cfg.get("saison_grenze", "07-01")),
         "uebergang": float(cfg.get("saison_uebergang_minuten", 1200)),
+        "nur_live": cfg.get("nur_live") or {},
     }
 
 
@@ -188,7 +189,7 @@ def _minuten_text(m_vs: float, w: float, m_neu: float) -> str:
 
 def kombinieren(
     neu: pd.DataFrame, alt: pd.DataFrame | None, uebergang: float = 1200.0, key: str = "player_uid",
-    nur_neu: bool = False,
+    nur_neu: bool = False, nur_live: dict | None = None,
 ) -> pd.DataFrame:  # fmt: skip
     """Laufende Saison (`neu`) und Vorsaison (`alt`) je Spieler zu einer Per-90-Basis zusammenführen.
 
@@ -196,7 +197,8 @@ def kombinieren(
     hochgerechnet auf alle Minuten, wenn eine Saison die Statistik nicht hat (z. B. Liga ohne Laufdaten); Raten
     (_pct, _avg, _p90, Ballbesitz) minutengewichtet. Kernfelder (Verein, Liga, Marktwert, Gehalt, Vertrag, Alter,
     Snapshot) vom neuesten Stand: neue Saison, sonst Vorsaison. Spieler nur in der Vorsaison bleiben (außer
-    `nur_neu`, z. B. live: dort fehlt nur, wer nicht mehr im Spiel ist). Zusatzspalten: min_neu, min_vs, w_vs,
+    `nur_neu`, z. B. live: dort fehlt nur, wer nicht mehr im Spiel ist). `nur_live` (config/saison.yaml): Statistiken
+    ohne Vorsaison-Wert, die erst ab min_minuten der laufenden Saison zählen. Zusatzspalten: min_neu, min_vs, w_vs,
     min_vs_w, league_vs (Liga der Vorsaison, mit Land), club_vs und minuten_text, z. B. "2940 (VS, w=0,93) + 90"."""
     import ligen  # erst hier: ligen importiert common, per90 wird von vielen Modulen geladen
 
@@ -247,6 +249,8 @@ def kombinieren(
             ersatz = summe.where(xn.notna() | (xa.notna() & (w > 0)))
         # ohne Minutenbasis (keine Minuten in einer Saison mit der Statistik): nur ohne Minuten insgesamt übernehmen
         werte[c] = wert.where(g > 0, ersatz.where(gesamt <= 0))
+        if nur_live and c in nur_live["stats"]:
+            werte[c] = werte[c].where(xa.notna() | (m_neu >= nur_live["min_minuten"]))
     out = basis.drop(columns=[c for c in werte if c in basis])
     out = pd.concat([out, pd.DataFrame(werte, index=idx)], axis=1)
     out["minutes"] = gesamt.where(roh_neu.notna() | roh_vs.notna())
@@ -282,7 +286,7 @@ def load_saison(conn, save: str, views=SAISON_VIEWS, config_dir=None):
     ids_neu, ids_vs = snaps.get(aktuell, {}), snaps.get(vs, {})
     neu, attrs_neu = load_wide(conn, save, snapshot_ids=[i for i, _ in ids_neu.values()])
     alt, attrs_alt = load_wide(conn, save, snapshot_ids=[i for i, _ in ids_vs.values()])
-    df = kombinieren(neu, alt, sc["uebergang"])
+    df = kombinieren(neu, alt, sc["uebergang"], nur_live=sc["nur_live"])
     keys = df[["snapshot_id", "player_uid"]]
     attrs = pd.concat([attrs_neu, attrs_alt], ignore_index=True).merge(
         keys, on=["snapshot_id", "player_uid"]
@@ -407,7 +411,7 @@ def mit_vorsaison(conn, save: str, neu: pd.DataFrame, stichtag, views=SAISON_VIE
     ids_vs = saison_snapshots(conn, save, views, sc["grenze"]).get(vs, {})
     alt, _ = load_wide(conn, save, snapshot_ids=[i for i, _ in ids_vs.values()])
     alt = alt.rename(columns={"player_uid": key})
-    out = kombinieren(neu, alt, sc["uebergang"], key=key, nur_neu=True)
+    out = kombinieren(neu, alt, sc["uebergang"], key=key, nur_neu=True, nur_live=sc["nur_live"])
     info = saison_info(aktuell, vs, {"live": (None, stichtag)}, ids_vs, sc["uebergang"])
     out.attrs = {**attrs, "saison": info}
     return out

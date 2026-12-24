@@ -218,3 +218,11 @@ def test_live_mit_vorsaison_aus_der_db():
     assert df.loc["eigen", "tore"] == pytest.approx(4 * w + 1)
     assert df.loc["kand", "minutes"] == 2500 and df.loc["neu", "minutes"] == 90
     assert "weg" not in df.index  # live fehlt nur, wer nicht mehr im Spiel ist
+
+
+@pytest.mark.parametrize("minuten, vs_wert, zaehlt", [(5, None, False), (449, None, False), (450, None, True), (5, 200.0, True)])
+def test_nur_live_statistik_ohne_vorsaison(minuten, vs_wert, zaehlt):
+    neu = pd.DataFrame([{"player_uid": "1", "minutes": minuten, "ballverluste": 3.0, "xa": 1.0}])
+    alt = pd.DataFrame([{"player_uid": "1", "minutes": 2541, "ballverluste": vs_wert, "xa": 5.0}])
+    r = per90.kombinieren(neu, alt, 1200, nur_live=per90.saison_cfg()["nur_live"]).iloc[0]
+    assert pd.notna(r["ballverluste"]) == zaehlt and pd.notna(r["xa"])

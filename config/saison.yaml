@@ -9,6 +9,13 @@
 saison_grenze: "07-01"  # MM-TT: ab diesem Tag zählt ein Snapshot zur neuen Saison
 saison_uebergang_minuten: 1200
 
+# Statistiken, die nur der Live-Stand kennt (config/live_spalten.yaml), nicht die Exporte der Vorsaison: Ohne Vorsaison-Wert
+# zählen sie erst ab so vielen Minuten der laufenden Saison. Sonst werden 3 Ballverluste in 5 Minuten zu 54 je 90.
+# Entscheidung Jimmy, in-game 04.11.2028.
+nur_live:
+  stats: [ballverluste, ballgewinne]
+  min_minuten: 450
+
 # Mindestminuten je Ansehen-Stufe der Liga (scripts/ligen.py: min_minuten; benchmark.py --stufen-minuten).
 # Quelle: Video "Ultimate Moneyball Guide" (Kempi), für FM27 ungeprüft. Die Video-Tiers (Semi-Pro / etablierte
 # Profi-Ligen / Elite) sind hier ANNAHMSWEISE auf die Ansehen-Stufen abgebildet. Winter = Hinrunde mit kurzer Stichprobe.
