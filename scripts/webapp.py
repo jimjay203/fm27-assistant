@@ -18,10 +18,14 @@ from __future__ import annotations
 
 import argparse
 import atexit
+import http.client
+import json
 import os
 import re
+import socket
 import sys
 import threading
+import urllib.request
 import webbrowser
 from collections.abc import Callable
 from dataclasses import asdict, fields
@@ -566,6 +570,35 @@ def create_app(
     return app
 
 
+def am_port(port: int) -> str | None:
+    """Wer antwortet auf dem Port? "kaderplaner", "fremd" oder None = frei."""
+    try:
+        with socket.create_connection(("127.0.0.1", port), timeout=1):
+            pass
+    except OSError:
+        return None
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/meta", timeout=15) as r:
+            d = json.loads(r.read())
+        return "kaderplaner" if isinstance(d, dict) and "formationen" in d else "fremd"
+    except (OSError, ValueError, http.client.HTTPException):
+        return "fremd"
+
+
+def schon_gestartet(port: int, browser: bool) -> bool:
+    """True, wenn schon ein Kaderplaner läuft (dann nur die Seite öffnen); Abbruch, wenn der Port anders belegt ist."""
+    wer = am_port(port)
+    if wer == "fremd":
+        common.die(f"Port {port} ist belegt, dort antwortet kein Kaderplaner. Anderen Port wählen: --port {port + 1}")
+    if wer is None:
+        return False
+    url = f"http://127.0.0.1:{port}/v2"
+    print(f"Der Kaderplaner läuft schon: {url}. Für einen Neustart zuerst das andere Fenster schließen.", flush=True)
+    if browser:
+        webbrowser.open(url)
+    return True
+
+
 def main(argv=None) -> None:
     common.setup_stdout()
     ap = argparse.ArgumentParser(
@@ -595,6 +628,8 @@ def main(argv=None) -> None:
     ap.add_argument("--kein-fmmt", action="store_true", help="FMMT-27-Reader nicht mitstarten")
     a = ap.parse_args(argv)
     save = common.resolve_save(a.save)
+    if schon_gestartet(a.port, not a.kein_browser):
+        return
     print(f"Kaderplaner ({save}) startet. Das Laden dauert bis zu zwei Minuten, erst danach ist die Seite erreichbar.",
           flush=True)  # fmt: skip
 
@@ -661,6 +696,8 @@ def main(argv=None) -> None:
 
     import uvicorn
 
+    if schon_gestartet(a.port, not a.kein_browser):  # während des Ladens ein zweites Mal gestartet
+        return
     url = f"http://127.0.0.1:{a.port}/"
     print(f"Bereit: {url}v2 (bisherige Version: {url}). Dieses Fenster offen lassen, Strg+C beendet.", flush=True)
     if not a.kein_browser:

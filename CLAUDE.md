@@ -69,7 +69,8 @@ Unbekannte Ereignisnamen in `config/spiel_ereignisse.yaml` ergänzen.
   `scripts/live.py`, `config/live_spalten.yaml`. Exporte bleiben Fallback und sind nötig für: Verletzungen,
   Ablöseforderung, Zufriedenheitstexte, Filter „Interesse“, angezeigten Marktwert (live weicht bis etwa ±35 % ab).
   Versteckte Werte (CA/PA, Persönlichkeit) werden nicht abgerufen.
-- Kaderplaner (Web-App): `uv run python scripts/webapp.py --save <save>` → http://127.0.0.1:8700. Startet den
+- Kaderplaner (Web-App): `uv run python scripts/webapp.py --save <save>` → http://127.0.0.1:8700; Jimmy startet ihn per
+  Doppelklick (`Kaderplaner starten.bat`, Desktop-Verknüpfung), nicht als Hintergrundprozess von Claude, der endet mit der Sitzung. Startet den
   FMMT-27-Reader mit, wenn er nicht läuft (`scripts/fmmt.py`, Ordner `--fmmt`/`FM27_FMMT`, abschaltbar mit
   `--kein-fmmt`); Quelle `auto`: live, wenn FM27 lesbar ist, sonst DB.
   Formationen in `config/formationen.yaml`, Logik in `scripts/planer.py` (Rollen-Score aus `scripts/rollen.py`).

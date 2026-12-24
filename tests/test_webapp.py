@@ -215,3 +215,53 @@ def test_taktiktafel_endpoints(client):
     assert r.status_code == 200 and len(r.json()["zonen"]) == 15
     zu_viele = {"wir": form + form, "gegner": [], "ball_bei": "wir"}
     assert client.post("/api/taktiktafel/analyse", json=zu_viele).status_code == 422
+
+
+@pytest.fixture
+def server():
+    """Kleiner HTTP-Server, der auf jede Anfrage den gesetzten Text liefert. -> (Port, Antwort)"""
+    import http.server
+    import threading
+
+    antwort = {"text": b"{}"}
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(antwort["text"])
+
+        def log_message(self, *a):
+            pass
+
+    s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    yield s.server_address[1], antwort
+    s.shutdown()
+    s.server_close()
+
+
+def test_zweiter_start_oeffnet_nur_die_seite(server, monkeypatch):
+    port, antwort = server
+    offen = []
+    monkeypatch.setattr(webapp.webbrowser, "open", offen.append)
+    antwort["text"] = b'{"formationen": {}}'
+    assert webapp.schon_gestartet(port, True) and offen == [f"http://127.0.0.1:{port}/v2"]
+    assert webapp.schon_gestartet(port, False) and len(offen) == 1
+
+
+@pytest.mark.parametrize("text", [b"{}", b"<html>", b"[]"])
+def test_fremdes_programm_am_port(server, text):
+    port, antwort = server
+    antwort["text"] = text
+    with pytest.raises(SystemExit):
+        webapp.schon_gestartet(port, True)
+
+
+def test_port_frei():
+    import socket
+
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    assert webapp.schon_gestartet(port, True) is False

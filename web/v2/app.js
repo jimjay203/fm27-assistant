@@ -10,7 +10,8 @@ const cache = {};
 let lauf = 0; // verwirft Antworten, wenn inzwischen eine andere Seite offen ist
 
 async function api(pfad, body) {
-  const r = await fetch(pfad, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const r = await fetch(pfad, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    .catch(() => { throw Object.assign(new Error("Der Kaderplaner läuft nicht. Starte ihn über „Kaderplaner starten“ und lade die Seite neu."), { offline: true }); });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(typeof j.detail === "string" ? j.detail : `Der Server meldet Fehler ${r.status}.`);
   return j;
@@ -424,14 +425,17 @@ async function aktualisieren() {
     const L = await holen("lage").catch(() => ({}));
     if (L.holen_moeglich) {
       meldung("Kader und Spielerpool werden aus dem Spiel gelesen. Das kann einige Minuten dauern …");
-      try { await api("/api/stand_holen", {}); teile.push("Kader aus dem Spiel geholt."); } catch (e) { fehler = true; teile.push(`Kader nicht aktualisiert: ${e.message.replace(/[.\s]+$/, "")}.`); }
+      try { await api("/api/stand_holen", {}); teile.push("Kader aus dem Spiel geholt."); } catch (e) { if (e.offline) throw e; fehler = true; teile.push(`Kader nicht aktualisiert: ${e.message.replace(/[.\s]+$/, "")}.`); }
     }
     meldung("F3-Aufnahmen und Mitschnitte werden ausgewertet …");
     const r = await api("/api/v2/spielstand", {});
     teile.push(`${r.f3.tabellen} Tabellen und ${r.f3.spiele} Spielplan-Zeilen übernommen, ${r.spiele?.neu ?? 0} Spiele ausgewertet.`);
     if (r.f3.zurueckgestellt) teile.push(`${r.f3.zurueckgestellt} F3-Aufnahmen zurückgestellt: Erst nach 3 importierten Spielen lässt sich prüfen, ob ein Spielplan zu diesem Spielstand gehört.`);
     if (r.spiele?.fehlend.length) teile.push(`Mitschnitt-Datei fehlt für: ${r.spiele.fehlend.join(", ")}.`);
-  } catch (e) { fehler = true; teile.push(e.message); }
+  } catch (e) {
+    if (e.offline) { meldung(e.message, true); k.disabled = false; return; } // Seite stehen lassen, sie lässt sich nicht neu laden
+    fehler = true; teile.push(e.message);
+  }
   Object.keys(cache).forEach((x) => delete cache[x]); meldung(teile.join(" "), fehler); k.disabled = false;
   await zeigen(); kopf().catch(() => {});
 }

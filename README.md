@@ -45,7 +45,7 @@ uv run python scripts/benchmark.py --profil stuermer_torjaeger # absolute Maßst
 uv run python scripts/value.py --rolle gruppe_st --sort fv --nur-moneyball   # Fair Value
 uv run python scripts/sellkeep.py                              # Sell/Keep eigener Kader
 uv run python scripts/spiele.py [--zeige NAME]                 # Spiellisten erfassen / anzeigen
-uv run python scripts/webapp.py                                # Kaderplaner, http://127.0.0.1:8700 (V2: /v2)
+uv run python scripts/webapp.py                                # Kaderplaner, http://127.0.0.1:8700 (V2: /v2); oder Doppelklick auf "Kaderplaner starten.bat"
 uv run python scripts/spielstand.py                            # F3-Aufnahmen und Mitschnitte für V2 auswerten
 ```
 
