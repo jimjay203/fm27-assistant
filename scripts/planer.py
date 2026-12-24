@@ -503,10 +503,18 @@ def attribute_fuer(ctx: Kontext, uids) -> dict[str, dict | None]:
     aus dem Live-Snapshot, exakt)."""
     uids = [str(u) for u in uids]
     fehlen = [u for u in dict.fromkeys(uids) if u not in ctx.attrs]
+    neu_live = []
     for u in [u for u in fehlen if u in ctx.attr_roh and ctx.attr_namen]:  # live geladen: aktueller als die DB
         ctx.attrs[u] = live.attr_entpacken(ctx.attr_roh[u], ctx.attr_namen)
         ctx.attr_datum[u] = fmparse.parse_date(ctx.stand.get("datum"))
+        neu_live.append(u)
     fehlen = [u for u in fehlen if u not in ctx.attrs]
+    if neu_live and ctx.db:  # voll gescoutete Kandidaten: sichtbare Werte statt Stufen
+        conn = common.connect(ctx.db_path)
+        try:
+            rollen_attr._mit_scouting(conn, ctx.save, neu_live, ctx.attrs, ctx.attr_datum)
+        finally:
+            conn.close()
     if fehlen and ctx.db:
         bev = None
         if "snapshot_id" in ctx.df:

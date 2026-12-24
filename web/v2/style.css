@@ -103,4 +103,6 @@ tr.gewaehlt td:first-child { box-shadow: inset 4px 0 0 var(--taktik-rand); }
 .gesicht { width: 5rem; height: 5rem; border-radius: 6px; background: var(--knopf); object-fit: cover; }
 .diagramm { width: 100%; height: auto; display: block; } .diagramm text { fill: var(--text); font-size: 13px; } .diagramm .achse { fill: var(--leise); font-size: 12px; }
 .hilfe { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; align-items: start; } .hilfe > nav { position: sticky; top: 1rem; display: flex; flex-direction: column; gap: .4rem; } @media (max-width: 900px) { .hilfe { grid-template-columns: 1fr; } .hilfe > nav { position: static; } }
+.leihform { align-items: flex-end; gap: .5rem .8rem; } .leihform:is([data-option=unbekannt], [data-option=keine]) .betrag, .leihform:not([data-option=option]) .tendenz { display: none; }
+.haken { flex-direction: row; align-items: center; gap: .4rem; white-space: nowrap; cursor: pointer; } .haken input { min-height: 0; width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--taktik-rand); }
 .laden { padding: 3rem 0; color: var(--leise); }

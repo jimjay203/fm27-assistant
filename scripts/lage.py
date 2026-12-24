@@ -26,6 +26,7 @@ import entwicklung
 import planer
 import sellkeep
 import spielstand
+import vermerke
 
 GRUPPEN = {"TW": "Torwart", "IV": "Innenverteidigung", "AV": "Außenverteidigung", "FV": "Flügelverteidigung",
            "DM": "Defensives Mittelfeld", "ZM": "Zentrales Mittelfeld", "OM": "Offensives Mittelfeld",
@@ -133,18 +134,18 @@ def _w(v):
 
 
 def voller_name(name: str, live: str | None) -> str:
-    """Nur gekürzte Namen ("E. Akinsanmiro") durch den Live-Namen ersetzen, und nur bei gleichem Nachnamen:
-    Der Live-Name trägt bei manchen Spielern einen falschen Nachnamen."""
+    """Nur gekürzte Namen ("E. Akinsanmiro") durch den Live-Namen ersetzen, und nur bei gleichem Nachnamen
+    (Absicherung: bis 24.12.2026 lieferte ein lange laufender Reader teils fremde Nachnamen)."""
     if live and re.match(r"^\w\. ", name) and live[0] == name[0] and live.split()[-1] == name.split()[-1]:
         return live
     return name
 
 
-def _namen(conn, uids: list[str]) -> dict[str, str]:
+def _namen(conn, save: str, uids: list[str]) -> dict[str, str]:
     frage = ",".join("?" * len(uids))
     return dict(conn.execute(
-        f"SELECT player_uid, text FROM player_info WHERE field='name_live' AND player_uid IN ({frage}) "
-        "ORDER BY snapshot_id", uids))  # fmt: skip
+        "SELECT i.player_uid, i.text FROM player_info i JOIN snapshots s ON s.id = i.snapshot_id "
+        f"WHERE s.save=? AND i.field='name_live' AND i.player_uid IN ({frage}) ORDER BY i.snapshot_id", (save, *uids)))  # fmt: skip
 
 
 def _xgp_verlauf(conn, save: str, uid: str) -> list[dict]:
@@ -191,7 +192,7 @@ def daten(ctx, conn, config_dir=None) -> Daten:
     # nur eigene Spieler bewerten: Die Anker des Vergleichspools stehen schon im Kontext
     p = planer.plan(replace(ctx, df=ctx.df[ctx.df["own"].fillna(False).astype(bool)]), name, {}, f, "score")
     score, key = _werte(p["slots"], ctx, uids, slots)
-    voll = _namen(conn, uids)
+    voll = _namen(conn, ctx.save, uids)
     kader = conn.execute(
         "SELECT id, ingame_date FROM snapshots WHERE save=? AND view_type='kader' ORDER BY ingame_date DESC, id DESC",
         (ctx.save,)).fetchone()  # fmt: skip
@@ -606,10 +607,13 @@ def gruppe_von(slot: str, s: dict) -> str:
     return name
 
 
-def kaderplan(ctx, conn, d: Daten | None = None) -> dict:
-    """Je Positionsgruppe, wer in dieser und den nächsten Saisons laut Vertrag und Leihe da ist."""
+def kaderplan(ctx, conn, d: Daten | None = None, leihen: dict | None = None) -> dict:
+    """Je Positionsgruppe, wer in dieser und den nächsten Saisons laut Vertrag und Leihe da ist. Leihspieler bleiben über
+    das Leihende hinaus, wenn eine Kaufpflicht besteht oder die Option gezogen werden soll (`leihen`, vermerke.py)."""
     d = d or daten(ctx, conn)
     cfg = d.cfg["kaderplan"]
+    if leihen is None:
+        leihen = vermerke.laden(getattr(ctx, "save", None))["leihen"]
     gruppen: dict[str, list[str]] = {}
     for sn, s in sorted(d.slots.items(), key=lambda x: -x[1]["y"]):
         gruppen.setdefault(gruppe_von(sn, s), []).append(sn)
@@ -631,10 +635,13 @@ def kaderplan(ctx, conn, d: Daten | None = None) -> dict:
     def da(sp: dict, i: int) -> bool:
         if sp["eigen"] == "leihe_aus" and (i == 0 or (sp["leihe_bis"] or "9") > beginn[i]):
             return False
+        if sp["eigen"] == "leihe_ein" and vermerke.bleibt(leihen.get(sp["uid"])):
+            return True  # Vertrag nach dem Kauf unbekannt
         ende = sp["leihe_bis"] if sp["eigen"] == "leihe_ein" else sp["vertrag"]
         return i == 0 or (ende or "9") > beginn[i]
 
-    kurz = lambda sp: {k: sp[k] for k in ("uid", "name", "alter", "eigen", "starts", "vertrag", "leihe_bis")}
+    kurz = lambda sp: {k: sp[k] for k in ("uid", "name", "alter", "eigen", "starts", "vertrag", "leihe_bis")} | (
+        {"vermerk": leihen.get(sp["uid"]), "bleibt": vermerke.bleibt(leihen.get(sp["uid"]))} if sp["eigen"] == "leihe_ein" else {})  # fmt: skip
     out = []
     for g, slots in gruppen.items():
         leute = sorted(zuteilung[g], key=lambda s: (-s["starts"], -s["eignung"]))
@@ -665,5 +672,10 @@ def kaderplan(ctx, conn, d: Daten | None = None) -> dict:
                 fristen[ende].append({**s, "was": "Leihe endet" if s["eigen"] == "leihe_ein" else "Vertrag endet"})
         for s in g["saisons"][1]["neu"] if cfg["saisons"] > 1 else []:
             fristen[s["leihe_bis"]].append({**s, "was": "kommt von Leihe zurück"})
-    return {"saisons": [f"{start + i}/{(start + i + 1) % 100:02d}" for i in range(cfg["saisons"])], "gruppen": out,
+    gaeste = sorted((sp for sp in d.spieler.values() if sp["eigen"] == "leihe_ein"), key=lambda s: (s["leihe_bis"] or "9", s["name"]))
+    gaeste = [kurz({"starts": sum(c[sp["uid"]] for c in d.starts.values()), **sp})
+              | {k: sp.get(k) for k in ("position", "minuten", "note", "wert")} for sp in gaeste]  # fmt: skip
+    kosten = [g["vermerk"].get("betrag_mio") for g in gaeste if g["bleibt"]]
+    return {"leihen": gaeste, "kaufsumme_mio": sum(k for k in kosten if k), "kauf_ohne_betrag": sum(k is None for k in kosten),
+            "saisons": [f"{start + i}/{(start + i + 1) % 100:02d}" for i in range(cfg["saisons"])], "gruppen": out,
             "je_platz": cfg["spieler_je_platz"], "fristen": [{"datum": k, "spieler": v} for k, v in sorted(fristen.items())]}  # fmt: skip

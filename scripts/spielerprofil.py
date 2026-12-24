@@ -25,6 +25,7 @@ import per90
 import planer
 import rollen
 import spiele
+import vermerke
 
 # Anzeige der Statistiken: Gruppe -> [(interner Name, Bezeichnung)]. Nicht gelistete Statistiken: "Weitere".
 STAT_GRUPPEN: dict[str, list[tuple[str, str]]] = {
@@ -288,7 +289,7 @@ def attribute_und_info(ctx: planer.Kontext, row: pd.DataFrame) -> dict:
                 if feld in INFO_LABELS and text and feld not in da:
                     info.append({"feld": feld, "label": f"{INFO_LABELS[feld]} (Stand {stand})", "text": text})
         info.sort(key=lambda e: list(INFO_LABELS).index(e["feld"]))
-        if not snap and not roh:
+        if not snap and not roh and not vermerke.attribute_laden(conn, ctx.save, [r["uid"]]):
             return {
                 "grund": "Keine Attribute: Spieler steht in keinem gespeicherten Stand (scripts/live.py).",
                 "gruppen": [], "info": info,
@@ -299,6 +300,8 @@ def attribute_und_info(ctx: planer.Kontext, row: pd.DataFrame) -> dict:
                 for a, (v, lo, hi) in live.attr_entpacken(roh, ctx.attr_namen).items()
             }
             quelle = {"datum": fmparse.parse_date(ctx.stand.get("datum")), "ansicht": "live"}
+        elif not snap:
+            werte, quelle = {}, {}
         else:
             werte = {
                 a: {"wert": _w(v), "lo": _w(lo), "hi": _w(hi), "verdeckt": bool(m)}
@@ -309,6 +312,12 @@ def attribute_und_info(ctx: planer.Kontext, row: pd.DataFrame) -> dict:
                 )
             }
             quelle = {"datum": snap[1], "ansicht": snap[2]}
+        scout = vermerke.attribute_laden(conn, ctx.save, [r["uid"]]).get(str(r["uid"]))
+        if scout and (not werte or any(w["wert"] is None for w in werte.values())):
+            for a, v in scout[0].items():
+                if werte.get(a, {}).get("wert") is None:
+                    werte[a] = {"wert": v, "lo": v, "hi": v, "verdeckt": False}
+            quelle = {"datum": scout[1], "ansicht": "gescoutet"}
     finally:
         conn.close()
     ist_tw = any(t == "GK" for t, _ in b.parse_positions(r["position"]))

@@ -45,6 +45,7 @@ import spielerprofil
 import spielstand
 import taktik_quellen
 import taktiktafel
+import vermerke
 
 WEB = common.ROOT / "web"
 FACES_STANDARD = (
@@ -123,6 +124,18 @@ class LogIn(BaseModel):
     pruefen: str = Field(max_length=200)
 
 
+class LeiheIn(BaseModel):
+    uid: str = Field(pattern=r"^\d+$")
+    option: str = Field(pattern="^(unbekannt|keine|option|pflicht)$")
+    betrag_mio: float | None = Field(None, ge=0, le=1000)
+    tendenz: str = Field("offen", pattern="^(offen|ziehen|nicht_ziehen)$")
+
+
+class GescoutetIn(BaseModel):
+    uid: str = Field(pattern=r"^\d+$")
+    an: bool
+
+
 class PunktIn(BaseModel):
     x: float = Field(ge=0, le=100)
     y: float = Field(ge=0, le=100)
@@ -149,13 +162,15 @@ def create_app(
     laden: Callable[[dict], planer.Kontext], start: dict, faces: Path | None = None,
     erfassen: Callable[[bool], dict] | None = None, live_url: str | None = None,
     bildschirm_ordner: Path | None = None, holen: Callable[[], dict] | None = None,
+    scouten: Callable[..., bool] | None = None,
 ) -> FastAPI:  # fmt: skip
     """`laden(einstellungen) -> Kontext`; `start` = Einstellungen der ersten Ladung (quelle, pool_min_stufe, ...).
 
     `faces`: Ordner mit face_<uid>.png (None = keine Bilder, die Oberfläche zeigt Initialen).
     `erfassen(schnell) -> Ergebnis`: Spiellisten aus FM27 lesen und speichern (scripts/spiele.py); None = aus.
     `live_url`: FMMT-27-Server für Kader und Moral live im Tab Gespräche (None = nur DB).
-    `holen() -> Ergebnis`: Stand aus FM27 lesen und speichern (live.stand_holen); None = aus."""
+    `holen() -> Ergebnis`: Stand aus FM27 lesen und speichern (live.stand_holen); None = aus.
+    `scouten(conn, save, uid) -> bool`: sichtbare Attribute eines markierten Kandidaten lesen (live.scout_lesen)."""
     app = FastAPI(title="FM27 Kaderplaner")
     state = {"ctx": laden(start), "einstellungen": dict(start)}
     lock = threading.Lock()
@@ -381,7 +396,7 @@ def create_app(
                     d = lage.daten(ctx, conn)
                     state["v2"] = {
                         "lage": lage.lage(ctx, conn, d), "entwicklung": lage.talente(ctx, conn, d),
-                        "kaderplan": lage.kaderplan(ctx, conn, d),
+                        "daten": d,
                     }  # fmt: skip
                     state["v2_ctx"] = ctx
                 except SystemExit as e:
@@ -401,7 +416,48 @@ def create_app(
 
     @app.get("/api/v2/kaderplan")
     def v2_kaderplan():
-        return _v2("kaderplan")
+        return lage.kaderplan(_db_ctx(), None, _v2("daten"))  # frisch: Kaufoptionen sind änderbar
+
+    def _spieler_zeile(ctx, uid: str) -> dict:
+        z = ctx.df[ctx.df["uid"].astype(str) == uid]
+        if z.empty:
+            raise HTTPException(status_code=404, detail="Spieler nicht im geladenen Stand.")
+        return z.iloc[0].to_dict()
+
+    @app.get("/api/v2/vermerke")
+    def v2_vermerke():
+        return vermerke.laden(_db_ctx().save)
+
+    @app.post("/api/v2/leihe")
+    def v2_leihe(body: LeiheIn):
+        ctx = _db_ctx()
+        z = _spieler_zeile(ctx, body.uid)
+        if z.get("eigen") != "leihe_ein":
+            raise HTTPException(status_code=400, detail="Kaufoptionen gibt es nur für Spieler, die ihr ausgeliehen habt.")
+        return vermerke.leihe_setzen(ctx.save, body.uid, z["name"], body.option, body.betrag_mio, body.tendenz,
+                                     str(ctx.stand.get("datum") or "")[:10])  # fmt: skip
+
+    @app.post("/api/v2/gescoutet")
+    def v2_gescoutet(body: GescoutetIn):
+        """Markierung setzen; mit laufendem FM27 gleich die sichtbaren Attribute lesen."""
+        ctx = _db_ctx()
+        z = _spieler_zeile(ctx, body.uid)
+        if z.get("own") is True or z.get("eigen") in ("kader", "leihe_ein", "leihe_aus"):
+            raise HTTPException(status_code=400, detail="Eigene Spieler haben immer genaue Attribute.")
+        conn = common.connect(ctx.db_path)
+        werte, hinweis = False, None
+        try:
+            vermerke.scout_setzen(conn, ctx.save, body.uid, z["name"], str(ctx.stand.get("datum") or "")[:10], body.an)
+            if body.an:
+                try:
+                    werte = scouten(conn, ctx.save, body.uid) if scouten else False
+                except SystemExit as e:
+                    hinweis = _fehler(e).detail
+        finally:
+            conn.close()
+        ctx.attrs.pop(body.uid, None)  # Attribut-Cache des Kontexts
+        ctx.attr_datum.pop(body.uid, None)
+        return {"gescoutet": body.an, "werte": werte, "hinweis": hinweis}
 
     @app.post("/api/v2/spielstand")
     def v2_spielstand():
@@ -531,6 +587,11 @@ def main(argv=None) -> None:
             conn.close()
         return {**res, "hinweise": hinweise}
 
+    def scouten(conn, save_: str, uid: str) -> bool:
+        if reader:
+            reader.sicherstellen()
+        return live.scout_lesen(conn, save_, uid, a.url, a.config_dir)
+
     quelle = a.quelle
     if quelle == "auto":
         quelle = "live" if fmmt.spiel_bereit(a.url) else "db"
@@ -539,13 +600,13 @@ def main(argv=None) -> None:
     if faces is None:
         print("Hinweis: kein Faces-Ordner gefunden, Spielerbilder werden durch Initialen ersetzt.")
     try:
-        app = create_app(laden, start, faces, erfassen, a.url, holen=holen)
+        app = create_app(laden, start, faces, erfassen, a.url, holen=holen, scouten=scouten)
     except SystemExit as e:
         if quelle != "live" or a.quelle == "live":
             raise
         print(f"Live-Daten nicht ladbar ({getattr(e, 'meldung', e)}), weiter mit der DB.")
         start["quelle"] = "db"
-        app = create_app(laden, start, faces, erfassen, a.url, holen=holen)
+        app = create_app(laden, start, faces, erfassen, a.url, holen=holen, scouten=scouten)
     print(f"Quelle: {start['quelle']}")
 
     import uvicorn

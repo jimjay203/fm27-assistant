@@ -24,7 +24,7 @@ Vorsaison-Gewicht w = max(0, 1 − Min. neu/1200), config/saison.yaml); Minuten 
 |---|---|---|
 | Taktik | `spielanalyse.py` (Tore, Szenen, Team, Spieler, Halbzeit aus dem Mitschnitt, mit Grafiken), `gegenball.py [--seit DATUM] [--gegner NAME] [--reihen 4-2-3-1]` (alle Mitschnitte: Form ohne Ball, Reihenabstände, Anspiele zwischen den Linien, Herkunft der Gegenschüsse/Gegentore, Gegnertyp), `spielimport.py` (Mitschnitt → DB, Spielbericht aus F3), `team.py` (Team-KPIs, Vorher/Nachher), `spiel_erfassen.py` (nur ohne Mitschnitt: Screenshot-Werte → YAML → DB), `spiele.py --zeige NAME` (Einsätze: Position, Rolle, Minuten, Note, xG), `rollen.py --alle` (Rollen-Score der Slots), `planer.py`/Web-App (beste Elf), `formation.py` (gegnerbereinigte xG-Differenz je Formation; braucht Liga-Teamtabelle als CSV, `--import`), `diagnose.py` (Taktik- oder Personalproblem; Schwellen aus Video) | wissen/rollen.md, rollen-kpis.md, FM-Arena-Links in wissen/README.md |
 | Entwicklung | `entwicklung.py [--zeige NAME]` / Kaderplaner „Entwicklung“ (Attribut-Verlauf aus Kader-Exporten + Live-Ständen, Per-90 je Zeitraum, Saisonvergleich, Noten), `rollen.py --detail NAME`, `benchmark.py --profil … --detail NAME`, `sellkeep.py`, `war.py` (Tore/Punkte über Replacement, nur Offensivbeitrag bzw. xGP; Faktoren aus Video), `spiele.py --zeige NAME`, Snapshot-Vergleich (analyst), Attribute aus „Stand holen“ (eigene exakt) | rollen-kpis.md, attribut-gewichte.md |
-| Verpflichtung | `rollen.py --slot … --max-alter`, `value.py --rolle … --sort fv [--nur-moneyball]` (Kosten, Value-Score, xG-Delta, Fair Value), `benchmark.py` (Gegenprobe), Liga-Stufe (config/ligen.yaml), Budget + Kaufoptionen (kontext.md) | benchmarks-fm24/26.md |
+| Verpflichtung | `rollen.py --slot … --max-alter`, `value.py --rolle … --sort fv [--nur-moneyball]` (Kosten, Value-Score, xG-Delta, Fair Value), `benchmark.py` (Gegenprobe), Liga-Stufe (config/ligen.yaml), Budget (kontext.md), Kaufoptionen + Tendenz der Leihspieler (`saves/<save>/data/vermerke.yaml`, eingetragen im Kaderplan) | benchmarks-fm24/26.md |
 
 Videoannahmen (Schwellen/Faktoren in config/war.yaml, diagnose.yaml, saison.yaml `tier_minuten`, Konzepte in wissen/quellen/konzepte-video/) gelten als „(aus Video, für FM27 ungeprüft)“.
 
@@ -32,7 +32,8 @@ Rangfolge der Bewertungen: Rollen-Fit = `rollen.py` (FM27-Anker, Rollenpaar mit/
 `benchmark.py` = Gegenprobe gegen absolute Maßstäbe (aus FM24, für FM27 ungeprüft); `value.py` (Rollen aus
 config/rollen.yaml) nur für Kosten, Value-Score, xG-Delta, Fair Value. Fremde Attribute sind nur Spannen (lo–hi): aus
 „Stand holen“ feste Stufen 1–5 / 6–10 / 11–15 / 16–20, aus Exporten Scouting-Spannen. Nie exakte Fremdwerte ermitteln,
-speichern oder nennen. Bei Stufen heißt „unsicher“ wenig: Schwelle 12 macht jede 11–15 unsicher.
+speichern oder nennen. Einzige Ausnahme (Jimmy, 24.12.2026): Spieler, die Jimmy als „voll gescoutet“ markiert hat
+(`saves/<save>/data/vermerke.yaml`, `scripts/vermerke.py`); Markierung nur durch Jimmy, versteckte Werte nie. Bei Stufen heißt „unsicher“ wenig: Schwelle 12 macht jede 11–15 unsicher.
 Jede Antwort zu diesen Themen endet mit einer Zeile „Quellen: … · Fehlt/veraltet: …“.
 
 ## Spiele (SpielLogger)

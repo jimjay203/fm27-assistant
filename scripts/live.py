@@ -37,6 +37,7 @@ import fmparse
 import ligen
 import namen
 import per90
+import vermerke
 
 _spec = importlib.util.spec_from_file_location(
     "fm_import", Path(__file__).resolve().parent / "import.py"
@@ -78,6 +79,16 @@ def stufe(v: int, breite: int) -> tuple[int, int]:
     breite = max(STUFE_MIN, int(breite))
     lo = (v - 1) // breite * breite + 1
     return lo, min(lo + breite - 1, 20)
+
+
+def attribute_sichtbar(row: dict, cfg: dict) -> dict[str, int]:
+    """Im Spiel sichtbare Attribute einer FMMT-Zeile (1-20). Für fremde Spieler nur nutzen, wenn sie in
+    vermerke.yaml als voll gescoutet markiert sind (vermerke.attribute_schreiben prüft das)."""
+    names, roh = list((cfg.get("attribute") or {}).values()), row.get("Attrs")
+    if not roh or len(roh) != len(names):
+        return {}
+    skala = cfg.get("attribut_skala", 5)
+    return {n: max(1, round(v / skala)) for n, v in zip(names, roh)}
 
 
 def attr_packen(c: dict, cfg: dict) -> bytes | None:
@@ -156,11 +167,8 @@ def convert_row(row: dict, cfg: dict, own: set[str], derived: dict | None = None
 
     mine = is_own(row, own)
     attrs = spannen = None
-    names = list((cfg.get("attribute") or {}).values())
-    raw_attrs = row.get("Attrs")
-    if raw_attrs and len(raw_attrs) == len(names):
-        scale = cfg.get("attribut_skala", 5)
-        werte = {n: max(1, round(v / scale)) for n, v in zip(names, raw_attrs)}
+    werte = attribute_sichtbar(row, cfg)
+    if werte:
         if mine:
             attrs = werte
         else:
@@ -335,7 +343,8 @@ def import_live(
     countries = club_countries(conn, save)
     export, alias = namen.export_namen(conn, save), namen.alias_laden(config_dir)
     lg = ligen.Ligen.laden(config_dir, save)
-    bekannt = bekannte_uids(conn, save)
+    gescoutet, scout = vermerke.gescoutet(save), {}
+    bekannt = bekannte_uids(conn, save) | gescoutet
     kader, pool, abweichend = [], [], []
     seen: set[str] = set()
     for row in resp.get("rows") or []:
@@ -345,6 +354,8 @@ def import_live(
             continue
         seen.add(uid)
         p = c["core"]
+        if uid in gescoutet and not c["own"]:
+            scout[uid] = attribute_sichtbar(row, cfg)
         if not c["own"]:  # Pool: Profis aus Ranking-Ligen, sonst nur früher exportierte Spieler
             if uid not in bekannt and not (c["info"]["team"] == "Senior Team" and lg.aufloesen(p["league"])):
                 continue
@@ -385,6 +396,7 @@ def import_live(
                 _spieler_schreiben(conn, sid_kader, c)
     verlauf = {c["uid"]: c["attrs"] for c in kader if c["attrs"]}
     attribute_mitschreiben(conn, save, verlauf, date)  # Verlauf wie beim Laden im Kaderplaner
+    vermerke.attribute_schreiben(conn, save, scout, date)
     n_no_country = sum(1 for c in kader + pool if c["core"]["club"] and not c["core"]["club_country"])
     if n_no_country:
         warn(
@@ -425,6 +437,22 @@ def stand_holen(conn, save: str, url: str, warn, config_dir=None) -> dict:
     cfg = common.load_yaml("live_spalten.yaml", config_dir)
     derived = common.load_yaml("spalten.yaml", config_dir).get("abgeleitet") or {}
     return import_live(conn, save, lesen(url, warn), cfg, warn, derived, config_dir)
+
+
+def scout_lesen(conn, save: str, uid: str, url: str, config_dir=None) -> bool:
+    """Sichtbare Attribute eines als voll gescoutet markierten Spielers jetzt lesen und speichern."""
+    if str(uid) not in vermerke.gescoutet(save):
+        common.die("Der Spieler ist nicht als voll gescoutet markiert.")
+    resp = api_get(url, f"/api/players?scope=competitive&all=1&uids={uid}", timeout=120)
+    if not resp.get("ok"):
+        common.die(f"FMMT-27: {resp.get('error', 'Fehler beim Lesen')}")
+    alt, clubs = letzter_verein(conn, save), {c.get("name") for c in resp.get("my_clubs") or []}
+    if alt and alt not in clubs:
+        common.die(f"In FM27 ist ein anderer Spielstand geladen als '{save}'.")
+    cfg = common.load_yaml("live_spalten.yaml", config_dir)
+    row = next((r for r in resp.get("rows") or [] if str(r.get("UID")) == str(uid)), None)
+    werte = attribute_sichtbar(row, cfg) if row else {}
+    return bool(vermerke.attribute_schreiben(conn, save, {str(uid): werte}, _ingame_date(resp)))
 
 
 def namen_pruefen(conn, save: str, resp: dict, config_dir=None) -> list[dict]:

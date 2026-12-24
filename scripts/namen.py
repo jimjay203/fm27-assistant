@@ -1,7 +1,8 @@
 """Spielernamen abgleichen: Live-Namen (FMMT-27, Speicher) gegen die Namen der Exporte und taktik.md.
 
 Der Speicher liefert für manche Spieler einen anderen Namen als das Spiel anzeigt (Lizenz-/Ersatzname, z. B.
-"Marco Benke" statt "Marco Grüll"). Maßgeblich ist die player_uid: live und Export teilen sie. Reihenfolge:
+"Marco Benke" statt "Marco Grüll"). Fremde Nachnamen bei sehr vielen Spielern waren dagegen ein Fehler des Readers
+(Textspeicher nach Adresse, im Fork behoben am 24.12.2026). Maßgeblich ist die player_uid: live und Export teilen sie. Reihenfolge:
   1. config/namen_alias.yaml, Abschnitt `uid` (uid -> Anzeigename), für Spieler ohne Export
   2. Name im neuesten Export (Kader vor Suche) mit derselben uid
   3. config/namen_alias.yaml, Abschnitt `name` (Live-Name -> Anzeigename), nur wenn keine uid passt

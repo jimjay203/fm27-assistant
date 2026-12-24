@@ -60,6 +60,14 @@ def test_trend(delta, bis, urteil):
     assert lage.trend(v[:1], CFG["entwicklung"])["urteil"] == "neu"
 
 
+def test_namen_nur_aus_dem_eigenen_save():
+    conn = sqlite3.connect(":memory:")
+    conn.executescript("""CREATE TABLE snapshots(id, save); CREATE TABLE player_info(snapshot_id, player_uid, field, text);
+        INSERT INTO snapshots VALUES(1, 'a'), (2, 'b');
+        INSERT INTO player_info VALUES(1, '7', 'name_live', 'Florian Hellstern'), (2, '7', 'name_live', 'Florian Jasim');""")
+    assert lage._namen(conn, "a", ["7"]) == {"7": "Florian Hellstern"}
+
+
 def test_kaderplan_vertrag_und_leihen():
     sp = [
         spieler("bleibt"), spieler("endet", vertrag="2029-06-30"),

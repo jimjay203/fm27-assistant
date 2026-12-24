@@ -30,6 +30,7 @@ attribut_skala: 5
 
 # Fremde Spieler: Breite der festen Attributstufen (5 -> 1-5, 6-10, 11-15, 16-20; Minimum 3). Die Stufe ist
 # nicht um den wahren Wert zentriert.
+# Ausnahme: in vermerke.yaml als voll gescoutet markierte Spieler (scripts/vermerke.py).
 attribut_stufe_fremd: 5
 
 # Nur Spieler dieser Teams liefern Stats/Minuten. Der Scope `competitive` des Readers zählt auch Jugend-/

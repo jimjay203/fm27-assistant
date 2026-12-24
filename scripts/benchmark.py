@@ -32,6 +32,7 @@ import ligen
 import live
 import namen
 import per90
+import vermerke
 
 SIDE_ALIAS = {"Z": "C"}  # deutsche Exporte: Z = zentral
 FULL_DIST_KM = (
@@ -137,17 +138,20 @@ def datenbasis_spalte(df: pd.DataFrame) -> pd.Series:
     )  # fmt: skip
 
 
-def load_live(url: str, cfg: dict, derived: dict, attribute: bool = False) -> pd.DataFrame:
-    """`attribute`: Spalte `attr_live` (live.attr_packen: eigene exakt, fremde nur Stufen) für den Kaderplaner."""
+def load_live(url: str, cfg: dict, derived: dict, attribute: bool = False, gescoutet=frozenset()) -> pd.DataFrame:
+    """`attribute`: Spalte `attr_live` (live.attr_packen: eigene exakt, fremde nur Stufen) für den Kaderplaner.
+    `gescoutet`: uids mit Markierung „voll gescoutet“, deren sichtbare Werte in attrs["scout_attribute"] kommen."""
     resp = live.api_get(url, "/api/players?scope=competitive&all=1")
     own = live.own_club_uids(resp)
-    recs = []
+    recs, scout = [], {}
     eigene_attribute = {}  # uid -> {Attribut: Wert}, nur eigene Spieler (für den Attribut-Verlauf)
     for r in resp.get("rows") or []:
         c = live.convert_row(r, cfg, own, derived)
         k, st = c["core"], c["stats"]
         if c["own"] and c["attrs"]:
             eigene_attribute[c["uid"]] = c["attrs"]
+        elif c["uid"] in gescoutet:
+            scout[c["uid"]] = live.attribute_sichtbar(r, cfg)
         recs.append(
             {"uid": c["uid"], "own": c["own"], "eigen": c["info"].get("eigen"), "team": c["info"]["team"],
              "datenbasis": datenbasis(k["position"], k["minutes"], st), **k, **st}
@@ -157,6 +161,7 @@ def load_live(url: str, cfg: dict, derived: dict, attribute: bool = False) -> pd
     df = pd.DataFrame(recs)
     df.attrs["date"] = resp.get("date")
     df.attrs["eigene_attribute"] = eigene_attribute
+    df.attrs["scout_attribute"] = scout
     return df
 
 
@@ -203,7 +208,11 @@ def load_live_saison(
     url: str, cfg: dict, derived: dict, conn, save: str, config_dir=None, attribute: bool = False
 ) -> pd.DataFrame:
     """load_live() mit Saisonbasis: Vorsaison aus der DB dazu (per90.mit_vorsaison), datenbasis neu berechnet."""
-    df = ligen.nur_save_geschlecht(load_live(url, cfg, derived, attribute), conn, save, config_dir=config_dir)
+    roh = load_live(url, cfg, derived, attribute, vermerke.gescoutet(save))
+    scout = roh.attrs.get("scout_attribute")
+    if scout:
+        vermerke.attribute_schreiben(conn, save, scout, fmparse.parse_date(roh.attrs.get("date")))
+    df = ligen.nur_save_geschlecht(roh, conn, save, config_dir=config_dir)
     if df.empty:
         return df
     datum = fmparse.parse_date(df.attrs.get("date"))

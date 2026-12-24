@@ -184,12 +184,50 @@ async function seiteEntwicklung(uid) {
     <section class="karte"><h3>So entscheidet die Regel</h3><p>Keine Leihe, solange das Training wirkt. Stagnation heißt: weniger als ${zahl(regel.stagnation_je_3_monate, 2)} Zuwachs in 3 Monaten.${s.trend.grenze ? ` Für ${zahl(s.trend.monate, 1)} Monate sind das ${zahl(s.trend.grenze, 2)}.` : ""}</p></section></div>` : ""}</div>`;
 }
 
+// ---------------------------------------------------------------- Vermerke: Kaufoption und „voll gescoutet“
+const OPTION = { unbekannt: "nicht eingetragen", keine: "keine Kaufoption", option: "Kaufoption", pflicht: "Kaufpflicht" };
+const TENDENZ = { offen: "offen", ziehen: "ziehen", nicht_ziehen: "nicht ziehen" };
+const optionText = (v) => (!v || v.option === "unbekannt" ? "" : v.option === "keine" ? OPTION.keine
+  : `${OPTION[v.option]}${v.betrag_mio == null ? "" : ` ${zahl(v.betrag_mio, 1)} Mio €`}${v.option === "option" ? `, Tendenz: ${TENDENZ[v.tendenz]}` : ""}`);
+const auswahl = (name, werte, w, titel) => `<label>${titel}<select name="${name}">${Object.entries(werte).map(([k, t]) => `<option value="${k}" ${k === w ? "selected" : ""}>${t}</option>`).join("")}</select></label>`;
+function leihForm(s) {
+  const v = s.vermerk || { option: "unbekannt", tendenz: "offen" };
+  return `<form class="reihe leihform" data-uid="${esc(s.uid)}" data-option="${esc(v.option)}">${auswahl("option", OPTION, v.option, "Vereinbarung")}
+    <label class="betrag">Betrag (Mio €)<input name="betrag" inputmode="decimal" size="6" placeholder="unbekannt" value="${v.betrag_mio == null ? "" : esc(String(v.betrag_mio).replace(".", ","))}"></label>
+    <span class="tendenz">${auswahl("tendenz", TENDENZ, v.tendenz, "Tendenz")}</span><button>Speichern</button></form>`;
+}
+async function leiheSpeichern(f) {
+  const d = Object.fromEntries(new FormData(f)), roh = d.betrag.trim(), betrag = roh ? Number(roh.replace(",", ".")) : null;
+  if (roh && !(betrag >= 0)) return meldung("Der Betrag muss eine Zahl in Mio € sein, zum Beispiel 4,5.", true);
+  const knopf = $("button", f); knopf.disabled = true;
+  try {
+    const e = await api("/api/v2/leihe", { uid: f.dataset.uid, option: d.option, betrag_mio: betrag, tendenz: d.tendenz });
+    delete cache.kaderplan; await zeigen(); meldung(`Gespeichert für ${e.name}: ${optionText(e) || OPTION.unbekannt}.`);
+  } catch (err) { knopf.disabled = false; meldung(err.message, true); }
+}
+const scoutFeld = (uid, name, an) => `<label class="haken"><input type="checkbox" class="gescoutet" data-uid="${esc(uid)}" data-name="${esc(name)}" ${an ? "checked" : ""}><span>voll gescoutet</span></label>`;
+async function scoutSetzen(k) {
+  const an = k.checked, name = k.dataset.name; k.disabled = true;
+  if (an) meldung(`Attribute von ${name} werden aus dem Spiel gelesen …`);
+  try {
+    const r = await api("/api/v2/gescoutet", { uid: k.dataset.uid, an });
+    await zeigen();
+    meldung(!an ? `Markierung bei ${name} entfernt. Es gelten wieder die Stufen.` : r.werte ? `${name} ist als voll gescoutet markiert, die Attribute sind jetzt genau.`
+      : `${name} ist markiert. Die genauen Attribute folgen beim nächsten „Alles aktualisieren“ mit laufendem FM27.${r.hinweis ? ` (${r.hinweis})` : ""}`, an && !r.werte);
+  } catch (err) { k.checked = !an; k.disabled = false; meldung(err.message, true); }
+}
+document.addEventListener("submit", (e) => { if (e.target.matches(".leihform")) { e.preventDefault(); leiheSpeichern(e.target); } });
+document.addEventListener("change", (e) => {
+  if (e.target.matches(".gescoutet")) scoutSetzen(e.target);
+  else if (e.target.matches(".leihform [name=option]")) e.target.form.dataset.option = e.target.value;
+});
+
 // ---------------------------------------------------------------- Kaderplan
 /** Gruppen mit zu wenigen Spielern, früheste Lücke zuerst */
 const luecke = (K) => { const ab = (g) => g.fehlt.findIndex((x) => x > 0); return K.gruppen.filter((g) => ab(g) >= 0).sort((a, b) => ab(a) - ab(b)); };
 async function seiteKaderplan() {
   const K = await holen("kaderplan");
-  const wer = (s, k = "", i = 0) => `<div class="fest ${k}">${k === "neu" ? "+ " : ""}<a href="#/spieler/${s.uid}" style="color:inherit">${esc(s.name)}</a> <span class="leise">${zahl(s.alter == null ? null : s.alter + i)}${s.eigen === "leihe_ein" ? ", Leihe" : ""}</span></div>`;
+  const wer = (s, k = "", i = 0) => `<div class="fest ${k}">${k === "neu" ? "+ " : ""}<a href="#/spieler/${s.uid}" style="color:inherit">${esc(s.name)}</a> <span class="leise">${zahl(s.alter == null ? null : s.alter + i)}${s.eigen === "leihe_ein" ? (s.bleibt && i ? ", Kauf" : ", Leihe") : ""}</span></div>`;
   const zelle = (i) => (g) => { const s = g.saisons[i]; return s.da.map((x) => wer(x, "", i)).join("") + s.neu.map((x) => wer(x, "neu", i)).join("") + s.weg.map((x) => wer(x, "weg", i)).join("") || '<span class="leise">niemand</span>'; };
   const lage = (g) => { const i = g.fehlt.findIndex((x) => x > 0); return i < 0 ? marke("gut", "gedeckt") : marke(i < 2 ? "schlecht" : "mittel", `${Math.max(...g.fehlt)} fehlt ab ${K.saisons[i]}`); };
   const offen = luecke(K);
@@ -197,16 +235,20 @@ async function seiteKaderplan() {
     <p>So sieht der Kader aus, wenn niemand verlängert, verkauft oder verpflichtet wird. Je Platz in der Elf sollen ${K.je_platz} Spieler da sein.</p></div>
   <section class="karte">${tabelle([["Position", (g) => `<b>${esc(g.gruppe)}</b><div class="leise klein">${g.slots.length} ${g.slots.length > 1 ? "Plätze" : "Platz"}, Soll ${g.soll}</div>`, "oben"], ...K.saisons.map((s, i) => [`${s}${i ? "" : " (heute)"}`, zelle(i), "oben"]),
     ["Lage", lage, "oben"], ["Wer könnte helfen", (g) => g.hilfe.map((h) => `<div class="fest">${spielerLink(h.uid, h.name, g.slots[0])} <span class="leise klein">${zahl(h.alter)}, ${zahl(h.eignung * 100)} % Key-Attribute</span></div>`).join("") || "–", "oben"]], K.gruppen)}
-    <p class="klein leise">Durchgestrichen: geht vor dieser Saison. Grün mit Plus: kommt von einer Leihe zurück. Zahl: Alter in der jeweiligen Saison. ${hilfe("kaderplan", "So wird gezählt")}</p></section>
-  <div class="raster zwei"><section class="karte"><h2>Fristen bis Sommer</h2>${tabelle([["Datum", (f) => datum(f.datum), "fest oben"], ["Wer", (f) => f.spieler.map((s) => `<div>${spielerLink(s.uid, s.name)}: ${esc(s.was)}</div>`).join(""), "oben"]], K.fristen)}</section>
+    <p class="klein leise">Durchgestrichen: geht vor dieser Saison. Grün mit Plus: kommt von einer Leihe zurück. Zahl: Alter in der jeweiligen Saison. „Kauf“: bleibt nach der Leihe, weil ihr die Option ziehen wollt oder kaufen müsst. ${hilfe("kaderplan", "So wird gezählt")}</p></section>
+  ${K.leihen.length ? `<section class="karte"><h2>Leihspieler und Kaufoptionen</h2><p>Trage ein, was im Leihvertrag steht und wozu du neigst. Bei „ziehen“ und bei einer Kaufpflicht rechnet der Plan mit dem Spieler weiter.</p>${tabelle([
+    ["Spieler", (s) => `${spielerLink(s.uid, s.name)} <span class="leise">${zahl(s.alter)}</span><div class="leise klein">Leihe bis ${datum(s.leihe_bis)}</div>`],
+    ["Starts", (s) => zahl(s.starts), "rechts"], ["Minuten", (s) => zahl(s.minuten), "rechts"], ["Ø Note", (s) => zahl(s.note, 2), "rechts"], ["Marktwert", (s) => geld(s.wert), "rechts fest"], ["Vereinbarung und Tendenz", leihForm]], K.leihen)}
+    ${K.leihen.some((s) => s.bleibt) ? `<p><b>Geplante Käufe:</b> ${zahl(K.kaufsumme_mio, 1)} Mio €${K.kauf_ohne_betrag ? `, dazu ${K.kauf_ohne_betrag} ohne eingetragenen Betrag` : ""}.</p>` : ""}</section>` : ""}
+  <div class="raster zwei"><section class="karte"><h2>Fristen bis Sommer</h2>${tabelle([["Datum", (f) => datum(f.datum), "fest oben"], ["Wer", (f) => f.spieler.map((s) => `<div>${spielerLink(s.uid, s.name)}: ${esc(s.was)}${optionText(s.vermerk) ? ` (${esc(optionText(s.vermerk))})` : ""}</div>`).join(""), "oben"]], K.fristen)}</section>
   <section class="karte"><h2>Erst eigene Spieler, dann Markt</h2>${offen.length ? `<p>Diese Positionen haben auf Dauer zu wenige Spieler. Prüfe zuerst die Spalte „Wer könnte helfen“.</p><div class="reihe">${offen.map((g) => `<a href="#/markt/${encodeURIComponent(g.slots[0])}">Markt für ${esc(g.gruppe)}</a>`).join("")}</div>` : "<p>Zurzeit besteht kein Bedarf am Markt.</p>"}
-    <p class="klein leise">Kaufoptionen der Leihspieler stehen nicht in den Daten.</p></section></div>`;
+</section></div>`;
 }
 
 // ---------------------------------------------------------------- Markt
 const markt = { max_alter: 26, max_wert_mio: "", min_minuten: 900, key_max_fehlt: 2 };
 async function seiteMarkt(slot) {
-  const [L, K] = await Promise.all([holen("lage"), holen("kaderplan")]);
+  const [L, K, V] = await Promise.all([holen("lage"), holen("kaderplan"), api("/api/v2/vermerke")]);
   const bedarf = luecke(K)[0];
   const s = L.feld.find((f) => f.slot === slot) || L.feld.find((f) => f.slot === bedarf?.slots[0]) || L.feld[0];
   const wert = (v) => (v === "" || v == null ? null : +v);
@@ -219,16 +261,16 @@ async function seiteMarkt(slot) {
   <form id="suche" class="karte reihe" style="flex-direction:row;align-items:end"><label>Position<select name="slot">${L.feld.map((f) => `<option ${f.slot === s.slot ? "selected" : ""}>${esc(f.slot)}</option>`).join("")}</select></label>
     <label>Höchstalter<input name="max_alter" type="number" min="15" max="45" value="${esc(markt.max_alter)}"></label><label>Marktwert bis (Mio €)<input name="max_wert_mio" type="number" min="0" step="0.5" placeholder="egal" value="${esc(markt.max_wert_mio)}"></label>
     <label>Mindestminuten<input name="min_minuten" type="number" min="0" step="90" value="${esc(markt.min_minuten)}"></label><label>Key-Attribute unter Schwelle, höchstens<input name="key_max_fehlt" type="number" min="0" placeholder="egal" value="${esc(markt.key_max_fehlt)}"></label><button class="primaer">Suchen</button></form>
-  <section class="karte"><p class="klein leise">${zahl(r.n_treffer)} Treffer, die besten ${r.treffer.length}. Attribute fremder Spieler sind nur als Stufen bekannt. Ablöse und Interesse stehen nicht in den Daten. ${hilfe("score", "Was der Score sagt")}</p>${tabelle([
+  <section class="karte"><p class="klein leise">${zahl(r.n_treffer)} Treffer, die besten ${r.treffer.length}. Attribute fremder Spieler sind nur als Stufen bekannt, bis du sie als voll gescoutet markierst. Ablöse und Interesse stehen nicht in den Daten. ${hilfe("score", "Was der Score sagt")}</p>${tabelle([
     ["Spieler", (z) => `${spielerLink(z.uid, z.name, s.slot)}<div class="leise klein">${esc(z.club)}, ${esc(z.league)}</div>`], ["Alter", (z) => zahl(z.age), "rechts"], ["Score", (z) => score(z.paar_gew)],
     ["Zum Stamm", (z) => (eigener?.score == null ? "–" : zahl(z.paar_gew - eigener.score, 0, true)), "rechts"],
     ["Key-Attribute", (z) => (z.key?.key_n ? `${z.key.key_unsicher ? "etwa " : ""}${z.key.key_n - z.key.key_fehlt} von ${z.key.key_n}${z.key.key_unsicher ? `<div class="leise klein">${z.key.key_unsicher} unsicher</div>` : ""}` : "–")],
-    ["Marktwert", (z) => geld(z.value), "rechts fest"], ["Gehalt je Jahr", (z) => geld(z.wage), "rechts fest"], ["Vertrag", (z) => datum(z.contract_end), "fest"], ["Minuten", (z) => esc(z.minuten_text), "klein"]], r.treffer)}</section>`;
+    ["Marktwert", (z) => geld(z.value), "rechts fest"], ["Gehalt je Jahr", (z) => geld(z.wage), "rechts fest"], ["Vertrag", (z) => datum(z.contract_end), "fest"], ["Minuten", (z) => esc(z.minuten_text), "klein"], ["Im Spiel", (z) => scoutFeld(z.uid, z.name, V.gescoutet[z.uid])]], r.treffer)}</section>`;
 }
 
 // ---------------------------------------------------------------- Spieler
 async function seiteSpieler(uid, slot) {
-  const L = await holen("lage"), E = await holen("entwicklung");
+  const [L, E, V] = await Promise.all([holen("lage"), holen("entwicklung"), api("/api/v2/vermerke")]);
   const talent = E.spieler.find((x) => x.uid === uid);
   const s = L.feld.find((f) => f.slot === slot) || L.feld.find((f) => f.spieler?.uid === uid || f.andere.some((a) => a.uid === uid)) || L.feld.find((f) => f.slot === talent?.slot) || L.feld[0];
   const stamm = s.spieler && s.spieler.uid !== uid ? s.spieler.uid : null;
@@ -250,8 +292,8 @@ async function seiteSpieler(uid, slot) {
   <div class="raster vier">${kennzahl(`Score als ${esc(s.slot)}`, zahl(a.paar_gew), v ? `${esc(v.name)}: ${zahl(v.paar_gew)}` : "Stamm auf dieser Position")}${kennzahl("Key-Attribute", ks?.key_n ? `${ks.key_unsicher && !ks.exakt ? "etwa " : ""}${ks.key_n - ks.key_fehlt} von ${ks.key_n}` : "–", ks?.key_unsicher && !ks.exakt ? `${ks.key_unsicher} unsicher (nur Stufe bekannt)` : `Schwelle ${zahl(ka?.schwelle)}`)}
     ${kennzahl("Marktwert", geld(a.value), "live bis etwa ±35 % neben der Anzeige im Spiel")}${kennzahl("Gehalt je Jahr", geld(a.wage), `Minuten: ${esc(a.minuten_text || "–")}`)}</div>
   <div class="raster zwei"><section class="karte"><h2>Leistung in der Rolle</h2><p class="klein leise">Anteil der ${zahl(p.pool?.n)} Vergleichsspieler, die er übertrifft. ${esc(s.mit)} / ${esc(s.ohne)}.</p>${tabelle([["Statistik", (c) => `${esc(c.label)}<div class="leise klein">${esc(c.baustein)}</div>`], ["Wert", (c) => zahl(c.wert?.[0], 2), "rechts"], [esc(a.name), (c) => perz(c, 0)], ...(v ? [[esc(v.name), (c) => perz(c, 1)]] : [])], p.chart || [])}</section>
-  <div class="stapel">${talent ? `<section class="karte"><h2>Entwicklung</h2>${linie(talent.verlauf)}<p>${marke(TREND[talent.trend.urteil], talent.trend.urteil)} ${esc(talent.vorschlag)}</p><a href="#/entwicklung/${uid}">Zur Entwicklung</a></section>` : ""}
-    <section class="karte"><h2>Attribute</h2><p class="klein leise">Punkt: Key-Attribut der Rolle. Stand ${datum(p.attribute?.quelle?.datum)}.${p.attribute?.n_spanne ? " Stufen und Spannen, weil fremde Werte nicht exakt gezeigt werden." : ""}</p>${(p.attribute?.gruppen || []).map((g) => `<h3>${esc(g.gruppe)}</h3><div class="spalten">${g.attribute.map(attr).join("")}</div>`).join("") || '<p class="leise">Keine Attribute in den Daten.</p>'}</section></div></div>`;
+  <div class="stapel">${a.eigen === "leihe_ein" ? `<section class="karte"><h2>Leihe bis ${datum(a.loan_end)}</h2>${leihForm({ uid, vermerk: V.leihen[uid] })}</section>` : ""}${talent ? `<section class="karte"><h2>Entwicklung</h2>${linie(talent.verlauf)}<p>${marke(TREND[talent.trend.urteil], talent.trend.urteil)} ${esc(talent.vorschlag)}</p><a href="#/entwicklung/${uid}">Zur Entwicklung</a></section>` : ""}
+    <section class="karte"><div class="reihe zwischen"><h2>Attribute</h2>${a.eigen ? "" : scoutFeld(uid, a.name, V.gescoutet[uid])}</div><p class="klein leise">Punkt: Key-Attribut der Rolle. Stand ${datum(p.attribute?.quelle?.datum)}.${p.attribute?.n_spanne ? " Stufen und Spannen, weil du den Spieler nicht als voll gescoutet markiert hast." : ""}</p>${(p.attribute?.gruppen || []).map((g) => `<h3>${esc(g.gruppe)}</h3><div class="spalten">${g.attribute.map(attr).join("")}</div>`).join("") || '<p class="leise">Keine Attribute in den Daten.</p>'}</section></div></div>`;
 }
 
 // ---------------------------------------------------------------- Rahmen

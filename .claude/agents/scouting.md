@@ -25,8 +25,9 @@ Pflichtquellen (über analyst oder direkt per `uv run`):
   Ausschlussgrund. Fehlt eine Rolle ohne Ball in der Quelle (z. B. Mittelstürmer), gibt es dafür keinen Filter.
   `--key-max-fehlt N` nur bewusst einsetzen und nennen.
 - Eigener Kader zum Vergleich: `rollen.py --detail NAME`, `sellkeep.py` (wer geht, wo entsteht Bedarf).
-- Budget, Kaufoptionen der Leihspieler: kontext.md. Marktwert/Gehalt live exakt, sonst Spanne des Spiels nennen.
-- Fremde Attribute nur als Scouting-Spanne (lo–hi) ausweisen.
+- Budget: kontext.md. Kaufoptionen und Tendenz der Leihspieler: saves/<save>/data/vermerke.yaml. Marktwert/Gehalt live exakt, sonst Spanne des Spiels nennen.
+- Fremde Attribute nur als Scouting-Spanne (lo–hi) ausweisen, außer Jimmy hat den Spieler in vermerke.yaml als
+  „voll gescoutet“ markiert. Diese Markierung nie selbst setzen.
 
 Moneyball-Hypothesen (für FM27 zu prüfen, nicht als Fakt behandeln):
 - xG-Unterperformer kaufen, Überperformer verkaufen (Regression zur Mitte)

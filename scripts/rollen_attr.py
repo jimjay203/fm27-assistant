@@ -22,6 +22,7 @@ from collections.abc import Iterable
 
 import common
 import pandas as pd
+import vermerke
 
 PHASEN = ("mit", "ohne")
 
@@ -209,7 +210,7 @@ def attribute_laden(
             [save, *chunk],
         ).fetchall()
     if not rows:
-        return {}, {}
+        return _mit_scouting(conn, save, uids, {}, {})
     t = pd.DataFrame(rows, columns=["uid", "sid", "datum", "attr", "wert", "lo", "hi"])
     snaps = t[["uid", "sid", "datum"]].drop_duplicates()
     snaps["pref"] = [bevorzugt.get(u) == s for u, s in zip(snaps["uid"], snaps["sid"], strict=True)]
@@ -218,7 +219,16 @@ def attribute_laden(
     out: dict[str, dict[str, tuple]] = {}
     for u, a, w, lo, hi in zip(t["uid"], t["attr"], t["wert"], t["lo"], t["hi"], strict=True):
         out.setdefault(u, {})[a] = (w, lo, hi)
-    return out, dict(zip(wahl["uid"], wahl["datum"], strict=True))
+    return _mit_scouting(conn, save, uids, out, dict(zip(wahl["uid"], wahl["datum"], strict=True)))
+
+
+def _mit_scouting(conn, save: str, uids, attrs: dict, datum: dict) -> tuple[dict, dict]:
+    """Stufen voll gescouteter Spieler durch die sichtbaren Werte ersetzen (vermerke.py)."""
+    for u, (werte, tag) in vermerke.attribute_laden(conn, save, uids).items():
+        if not attrs.get(u) or any(v[0] is None or not _ok(v[0]) for v in attrs[u].values()):
+            attrs[u] = vermerke.ueberlagern({a: (v[0] if _ok(v[0]) else None, *v[1:]) for a, v in (attrs.get(u) or {}).items()}, werte)
+            datum[u] = tag
+    return attrs, datum
 
 
 SPALTEN = ["key_mit", "key_ohne", "pref_mit", "key_fehlt", "key_n", "key_unsicher", "ausfaelle"]
