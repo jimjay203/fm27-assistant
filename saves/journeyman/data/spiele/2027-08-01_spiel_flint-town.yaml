@@ -1,0 +1,85 @@
+# Automatisch aus F3-Export 20261205_123106_914.json
+datum: 2027-08-01
+gegner: Flint Town
+ort: H
+wettbewerb: Testspiel
+taktik_slot: null
+werte:
+  tore:
+  - '3'
+  - '0'
+  ballbesitz:
+  - '64'
+  - '36'
+  schuesse:
+  - '9'
+  - '5'
+  schuesse_aufs_tor:
+  - '4'
+  - '2'
+  xg:
+  - 1,27
+  - 0,26
+  ppda:
+  - 10,08
+  - 18,11
+  grosschancen:
+  - '3'
+  - '0'
+  ecken:
+  - '2'
+  - '0'
+  prog_paesse:
+  - '56'
+  - '20'
+  passquote:
+  - '88'
+  - '78'
+  flankenquote:
+  - '25'
+  - '0'
+  fouls:
+  - '10'
+  - '7'
+  gelb:
+  - '1'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '106'
+  - '104'
+  notenschnitt:
+  - 7,0
+  - 6,3
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: IV l
+  spieler: Jarrett
+  uid: '2000337007'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: OM

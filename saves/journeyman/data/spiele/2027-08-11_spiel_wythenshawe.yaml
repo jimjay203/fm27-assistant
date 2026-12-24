@@ -1,0 +1,85 @@
+# Automatisch aus F3-Export 20261205_123119_761.json
+datum: 2027-08-11
+gegner: Wythenshawe
+ort: A
+wettbewerb: Testspiel
+taktik_slot: null
+werte:
+  tore:
+  - '4'
+  - '0'
+  ballbesitz:
+  - '58'
+  - '42'
+  schuesse:
+  - '18'
+  - '3'
+  schuesse_aufs_tor:
+  - '9'
+  - '0'
+  xg:
+  - 2,58
+  - 0,29
+  ppda:
+  - 14,06
+  - 21,05
+  grosschancen:
+  - '3'
+  - '0'
+  ecken:
+  - '7'
+  - '1'
+  prog_paesse:
+  - '52'
+  - '26'
+  passquote:
+  - '89'
+  - '83'
+  flankenquote:
+  - '10'
+  - '14'
+  fouls:
+  - '7'
+  - '5'
+  gelb:
+  - '0'
+  - '0'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '109'
+  - '103'
+  notenschnitt:
+  - 7,1
+  - 6,2
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: IV l
+  spieler: Jarrett
+  uid: '2000337007'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: OM

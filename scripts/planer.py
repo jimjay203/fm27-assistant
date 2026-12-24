@@ -9,7 +9,7 @@ Key-Attribute je Rollenpaar (scripts/rollen_attr.py, config/rollen_attribute.yam
 Datenquellen:
 - db (Standard): letzter Kader-Snapshot = eigene Spieler, letzter Suche-Snapshot = Kandidaten. Der Vergleichspool
   der Anker ist die Vereinigung beider, also so breit wie die letzte Spielersuche.
-- live: FMMT-27-Server (alle Spieler des Saves). `in_suche` markiert Spieler aus dem letzten Suche-Snapshot.
+- live: FMMT-27-Server (alle Spieler des Saves). `in_suche` markiert Spieler aus dem letzten Suche-Snapshot. Fremde Attribute nur als feste Stufen.
 """
 
 from __future__ import annotations
@@ -28,6 +28,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import benchmark as b
 import common
+import fmparse
 import ligen
 import live
 import per90
@@ -55,28 +56,35 @@ def daten_db(conn, save: str, verein: str | None = None) -> pd.DataFrame:
     Kader der Vorsaison (abgegeben) fallen heraus; Spieler nur in der Suche der Vorsaison bleiben Kandidaten."""
     kader = per90.letzter_snapshot(conn, save, "kader")
     suche = per90.letzter_snapshot(conn, save, "suche")
+    pool = per90.letzter_snapshot(conn, save, "live")
     if not kader:
         common.die(
-            f"Kein Kader-Snapshot für Save '{save}'. Kader-Export importieren (scripts/import.py)."
+            f"Kein Kader-Stand für Save '{save}'. Stand holen (scripts/live.py) oder Kader-Export importieren."
         )
-    players, _ = per90.load_saison(conn, save, views=("kader", "suche"))
+    players, _ = per90.load_saison(conn, save, views=("kader", "suche", "live"))
     saison = players.attrs.get("saison")
-    ist_kader = players["snapshot_id"] == kader[0]
-    players = players[ist_kader | (players["view_type"] == "suche")].reset_index(drop=True)
-    ist_kader = players["snapshot_id"] == kader[0]
+    # Kader über die uid, nicht über snapshot_id: eine neuere Suche ersetzt die Zeile des Kader-Exports
+    export = sellkeep.snapshot_kader(conn, kader[0])
+    ist_kader = players["player_uid"].astype(str).isin(export["player_uid"])
+    players = players[ist_kader | players["view_type"].isin(["suche", "live"])].reset_index(drop=True)
+    ist_kader = players["player_uid"].astype(str).isin(export["player_uid"])
     if verein is None:
-        verein = sellkeep.verein_aus_kader(players, kader[0])
-    datum = max(d for d in (kader[1], suche[1] if suche else None) if d)
+        verein = sellkeep.verein_aus_kader(export, kader[0])
+    datum = max(d for d in (kader[1], suche[1] if suche else None, pool[1] if pool else None) if d)
     status = sellkeep.squad_status(players, conn, verein, datum)  # Leihende gegen das neueste In-Game-Datum
     # Eigene Spieler nur aus dem Kader-Snapshot; dort stehen auch Verliehene (Status leihe_aus, nicht verfügbar).
     players["eigen"] = status.where(ist_kader)
     players["own"] = players["eigen"].notna()
     # Ein Spieler im Kader und in der Suche: die Kader-Zeile gilt (load_wide behält eine Zeile je uid).
-    players["in_suche"] = ~ist_kader
-    players["quelle"] = np.where(ist_kader, "kader", "suche")
+    # "Spielersuche" nur für Spieler des letzten Such-Exports, nicht für den ganzen Live-Pool
+    such_uids = set()
+    if suche:
+        such_uids = {str(r[0]) for r in conn.execute("SELECT player_uid FROM players WHERE snapshot_id = ?", (suche[0],))}
+    players["in_suche"] = ~ist_kader & players["player_uid"].astype(str).isin(such_uids)
+    players["quelle"] = np.where(ist_kader, "kader", players["view_type"])
     players["team"] = (
         "Senior Team"  # Exporte haben kein Team-Feld; Jugend fällt über die Mindestminuten heraus
-    )
+    )  # (Live-Stände liefern für Jugend/Reserve keine Minuten und Statistiken)
     players["datenbasis"] = b.datenbasis_spalte(players)
     players["league"] = ligen.mit_land(players)  # "Bundesliga (Österreich)" statt "Bundesliga"
     players = players.rename(columns={"player_uid": "uid"})
@@ -94,11 +102,12 @@ def daten_db(conn, save: str, verein: str | None = None) -> pd.DataFrame:
 
 def daten_live(url: str, conn, save: str, config_dir=None) -> pd.DataFrame:
     """Alle Spieler live vom FMMT-27-Server; `in_suche` = im letzten Suche-Snapshot der DB."""
+    cfg = common.load_yaml("live_spalten.yaml", config_dir)
     df = b.load_live_saison(
         url,
-        common.load_yaml("live_spalten.yaml", config_dir),
+        cfg,
         common.load_yaml("spalten.yaml", config_dir).get("abgeleitet") or {},
-        conn, save, config_dir,
+        conn, save, config_dir, attribute=True,
     )  # fmt: skip
     if df.empty:
         common.die("Keine Spielerdaten vom FMMT-27-Server (Save geladen? Reader läuft?).")
@@ -116,6 +125,7 @@ def daten_live(url: str, conn, save: str, config_dir=None) -> pd.DataFrame:
             )
         }
     df["in_suche"] = df["uid"].astype(str).isin(uids)
+    df.attrs["attr_namen"] = list((cfg.get("attribute") or {}).values())
     df["quelle"] = np.where(df["own"], "kader", "live")
     # Live kennt kein Leihende (der Reader liefert nur aktive Leihen): aus dem letzten Kader-Export ergänzen
     kader = per90.letzter_snapshot(conn, save, "kader")
@@ -169,6 +179,9 @@ class Kontext:
     attr_schwelle: int = 8
     attrs: dict = field(default_factory=dict)
     attr_datum: dict = field(default_factory=dict)
+    # Quelle live: Attribute je uid kompakt (live.attr_packen) und ihre Namen
+    attr_roh: dict = field(default_factory=dict)
+    attr_namen: list = field(default_factory=list)
 
 
 def kontext_bauen(
@@ -186,6 +199,12 @@ def kontext_bauen(
     """Anker und Topclub-Referenz für alle Rollen einmal je Datenladung berechnen.
 
     `ra` = config/rollen_attribute.yaml (Key-Attribute je Rolle, Liga-Schwellen); None = keine Key-Attribute."""
+    # Live-Attribute (kompakt, fremde nur als Stufen) aus der Tabelle in den Kontext nehmen
+    attr_roh = {}
+    if "attr_live" in df:
+        attr_roh = {str(u): a for u, a in zip(df["uid"], df["attr_live"]) if isinstance(a, bytes)}
+        df = df.drop(columns="attr_live")
+    attr_namen = df.attrs.get("attr_namen") or []
     specs = rollen.statistik_specs(rk, list(rk["rollen"]))
     anker = rollen.anker_je_gruppe(df, rk, specs, lg, defaults, pool_min_stufe, min_n=anker_min_n)
     clubs = b.topclub_liste(df, topclubs)
@@ -219,7 +238,7 @@ def kontext_bauen(
         df=df, rk=rk, lg=lg, defaults=defaults, formationen=formationen,
         slots_taktik=slots_taktik or {}, specs=specs, anker=anker, ref=ref, clubs=clubs,
         stand=stand, luecken=luecken, pool_min_stufe=pool_min_stufe,
-        ra=ra, attr_stufe=attr_stufe, attr_schwelle=attr_schwelle,
+        ra=ra, attr_stufe=attr_stufe, attr_schwelle=attr_schwelle, attr_roh=attr_roh, attr_namen=attr_namen,
     )  # fmt: skip
 
 
@@ -238,7 +257,7 @@ def kontext_laden(
         )
     finally:
         conn.close()
-    lg = ligen.Ligen.laden(config_dir)
+    lg = ligen.Ligen.laden(config_dir, save)
     if pool_min_stufe not in lg.stufen:
         common.die(f"Unbekannte Liga-Stufe '{pool_min_stufe}'. Möglich: {', '.join(lg.stufen)}")
     ctx = kontext_bauen(
@@ -246,8 +265,8 @@ def kontext_laden(
         common.load_yaml("rollen_kpis.yaml", config_dir),
         lg,
         common.load_yaml("profile.yaml", config_dir).get("defaults", {}),
-        common.load_yaml("formationen.yaml", config_dir),
-        common.load_yaml("taktik_slots.yaml", config_dir).get("slots") or {},
+        formationen_des_saves(common.load_yaml("formationen.yaml", config_dir), common.load_taktik(save)),
+        common.load_taktik(save).get("slots") or {},
         pool_min_stufe=pool_min_stufe,
         anker_min_n=anker_min_n,
         ra=rollen_attr.laden(config_dir),
@@ -259,6 +278,16 @@ def kontext_laden(
 
 
 # --------------------------------------------------------------------------- Formationen und Rollen
+
+
+def formationen_des_saves(formationen: dict, taktik: dict) -> dict:
+    """Nennt taktik_slots.yaml eine `formation`, ist sie Standard und nur sie übernimmt die Slots des Saves."""
+    name = taktik.get("formation")
+    if name not in (formationen.get("formationen") or {}):
+        return formationen
+    alle = {n: {k: v for k, v in f.items() if k != "vorbelegung_aus"} for n, f in formationen["formationen"].items()}
+    alle[name]["vorbelegung_aus"] = "taktik_slots.yaml"
+    return {**formationen, "standard": name, "formationen": alle}
 
 
 def rollen_optionen(rk: dict, gruppen: list[str]) -> dict[str, list[str]]:
@@ -310,20 +339,19 @@ def slot_optionen(rk: dict, positionen: dict, slot: dict, regeln: set[str] | Non
     `regeln` (aus slot_kontext): Rollen unter `bedingt` nur, wenn ihre Regel erfüllt ist; None = ungefiltert."""
     if "position" not in slot:
         return rollen_optionen(rk, slot["gruppen"])
-    pos = positionen.get(slot["position"])
-    if not pos:
-        common.die(f"Position '{slot['position']}' fehlt in config/rollen_positionen.yaml.")
+    out = {}
     for phase in ("mit", "ohne"):
+        # position_ohne: andere Position gegen den Ball, z. B. OM außen (mit) -> M außen (ohne)
+        name = slot.get("position_ohne", slot["position"]) if phase == "ohne" else slot["position"]
+        pos = positionen.get(name)
+        if not pos:
+            common.die(f"Position '{name}' fehlt in config/rollen_positionen.yaml.")
         for n in pos[phase]:
             if rollen.aufloesen(n, rk) not in rk["rollen"]:
                 common.die(
-                    f"Rolle '{n}' (Position {slot['position']}) fehlt in config/rollen_kpis.yaml "
-                    "(auch nicht als alias_rollen)."
+                    f"Rolle '{n}' (Position {name}) fehlt in config/rollen_kpis.yaml (auch nicht als alias_rollen)."
                 )
-    bedingt = pos.get("bedingt") or {}
-    out = {}
-    for phase in ("mit", "ohne"):
-        b = bedingt.get(phase) or {}
+        b = (pos.get("bedingt") or {}).get(phase) or {}
         out[phase] = [n for n in pos[phase] if regeln is None or n not in b or b[n] in regeln]
     return out
 
@@ -366,7 +394,7 @@ class Filter:
     min_stufe: str | None = None  # Kandidaten nur aus Ligen ab dieser Stufe
     gewichtung: str | None = None  # Schema aus ligen.yaml oder 'aus'; None = je Positionsgruppe
     nur_volle_daten: bool = False
-    nur_suche: bool = True  # live: nur Spieler aus der letzten Spielersuche
+    nur_suche: bool = False  # live: nur Spieler aus der letzten Spielersuche (ohne Exporte veraltet)
     top_eigene: int = 8
     top_kandidaten: int = 15
 
@@ -475,6 +503,10 @@ def attribute_fuer(ctx: Kontext, uids) -> dict[str, dict | None]:
     aus dem Live-Snapshot, exakt)."""
     uids = [str(u) for u in uids]
     fehlen = [u for u in dict.fromkeys(uids) if u not in ctx.attrs]
+    for u in [u for u in fehlen if u in ctx.attr_roh and ctx.attr_namen]:  # live geladen: aktueller als die DB
+        ctx.attrs[u] = live.attr_entpacken(ctx.attr_roh[u], ctx.attr_namen)
+        ctx.attr_datum[u] = fmparse.parse_date(ctx.stand.get("datum"))
+    fehlen = [u for u in fehlen if u not in ctx.attrs]
     if fehlen and ctx.db:
         bev = None
         if "snapshot_id" in ctx.df:

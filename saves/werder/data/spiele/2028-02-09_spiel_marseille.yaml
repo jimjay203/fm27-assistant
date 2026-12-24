@@ -1,0 +1,100 @@
+# Automatisch aus F9-Export 20261127_012507_577.json und SpielLogger-Mitschnitt 2028-02-09_marseille.jsonl.gz
+datum: 2028-02-09
+gegner: Marseille
+ort: A
+wettbewerb: UEFA Europa League
+taktik_slot: Standard 2027/28
+werte:
+  tore:
+  - '1'
+  - '3'
+  ballbesitz:
+  - '51'
+  - '49'
+  schuesse:
+  - '5'
+  - '19'
+  schuesse_aufs_tor:
+  - '3'
+  - '10'
+  xg:
+  - 1,20
+  - 2,56
+  ppda:
+  - 14,69
+  - 12,49
+  grosschancen:
+  - '2'
+  - '5'
+  ecken:
+  - '4'
+  - '4'
+  prog_paesse:
+  - '38'
+  - '44'
+  passquote:
+  - '88'
+  - '88'
+  flankenquote:
+  - '15'
+  - '14'
+  fouls:
+  - '12'
+  - '4'
+  gelb:
+  - '5'
+  - '0'
+  rot:
+  - '1'
+  - '0'
+  laufleistung:
+  - '123'
+  - '125'
+  notenschnitt:
+  - 6,8
+  - 7,2
+aufstellung:
+- slot: TW
+  spieler: Hein
+  uid: 28121290
+- slot: RV
+  spieler: Keidel
+  uid: 2000069240
+  rolle: IFV
+- slot: IV r
+  spieler: Gechter
+  uid: 2000071246
+  rolle: IV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+- slot: LV
+  spieler: N'Diaye
+  uid: 12083698
+  rolle: FV
+- slot: DM r
+  spieler: Svanberg
+  uid: 93065023
+  rolle: B2B
+- slot: DM l
+  spieler: Lynen
+  uid: 18096574
+  rolle: DM
+- slot: M r
+  spieler: Gulliksen
+  uid: 53167331
+  rolle: FL
+- slot: M l
+  spieler: Grüll
+  uid: 16195163
+  vorlagen: 1
+- slot: OM z
+  spieler: Yamamoto
+  uid: 45112992
+  rolle: VSm
+- slot: ST
+  spieler: Ilenikhena
+  uid: 2000214136
+  rolle: HRS
+  tore: 1

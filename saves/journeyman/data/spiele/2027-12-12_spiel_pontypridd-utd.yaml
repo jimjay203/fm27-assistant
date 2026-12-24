@@ -1,0 +1,93 @@
+# Automatisch aus F3-Export 20261205_123344_048.json und SpielLogger-Mitschnitt 2027-12-12_pontypridd-utd.jsonl.gz
+datum: 2027-12-12
+gegner: Pontypridd Utd
+ort: A
+wettbewerb: FAW Women's Cup
+taktik_slot: null
+werte:
+  tore:
+  - '3'
+  - '0'
+  ballbesitz:
+  - '60'
+  - '40'
+  schuesse:
+  - '19'
+  - '1'
+  schuesse_aufs_tor:
+  - '8'
+  - '0'
+  xg:
+  - 1,42
+  - 0,02
+  ppda:
+  - 13,80
+  - 27,78
+  grosschancen:
+  - '1'
+  - '0'
+  ecken:
+  - '12'
+  - '1'
+  prog_paesse:
+  - '50'
+  - '25'
+  passquote:
+  - '90'
+  - '87'
+  flankenquote:
+  - '11'
+  - '0'
+  fouls:
+  - '5'
+  - '2'
+  gelb:
+  - '0'
+  - '0'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '116'
+  - '112'
+  notenschnitt:
+  - 7,5
+  - 6,4
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: SpIV
+- slot: IV l
+  spieler: Morphet
+  uid: '2000169036'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+  vorlagen: 1
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+  rolle: B2B
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+  vorlagen: 1
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: VSm
+  tore: 1
+- slot: ST
+  spieler: Deacon
+  uid: '2000311146'
+  tore: 1

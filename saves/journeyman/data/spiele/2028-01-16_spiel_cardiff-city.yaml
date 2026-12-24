@@ -1,0 +1,88 @@
+# Automatisch aus F3-Export 20261205_123407_422.json und SpielLogger-Mitschnitt 2028-01-16_cardiff-city.jsonl.gz
+datum: 2028-01-16
+gegner: Cardiff City
+ort: A
+wettbewerb: Adran Premier
+taktik_slot: null
+werte:
+  tore:
+  - '0'
+  - '1'
+  ballbesitz:
+  - '65'
+  - '35'
+  schuesse:
+  - '16'
+  - '14'
+  schuesse_aufs_tor:
+  - '6'
+  - '9'
+  xg:
+  - 1,41
+  - 1,42
+  ppda:
+  - 13,21
+  - 22,18
+  grosschancen:
+  - '2'
+  - '0'
+  ecken:
+  - '14'
+  - '5'
+  prog_paesse:
+  - '41'
+  - '27'
+  passquote:
+  - '87'
+  - '81'
+  flankenquote:
+  - '15'
+  - '11'
+  fouls:
+  - '8'
+  - '5'
+  gelb:
+  - '0'
+  - '2'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '112'
+  - '109'
+  notenschnitt:
+  - 6,6
+  - 6,9
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Jarrett
+  uid: '2000337007'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: SpIV
+- slot: IV l
+  spieler: Morphet
+  uid: '2000169036'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: OM
+- slot: ST
+  spieler: Deacon
+  uid: '2000311146'

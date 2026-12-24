@@ -1,0 +1,98 @@
+# Automatisch aus F9-Export 20261126_142547_615.json und SpielLogger-Mitschnitt 2028-01-19_aston-villa.jsonl.gz
+datum: 2028-01-19
+gegner: Aston Villa
+ort: A
+wettbewerb: UEFA Europa League
+taktik_slot: Standard 2027/28
+werte:
+  tore:
+  - '0'
+  - '1'
+  ballbesitz:
+  - '33'
+  - '67'
+  schuesse:
+  - '1'
+  - '17'
+  schuesse_aufs_tor:
+  - '1'
+  - '10'
+  xg:
+  - 0,05
+  - 1,30
+  ppda:
+  - 18,52
+  - 11,33
+  grosschancen:
+  - '1'
+  - '1'
+  ecken:
+  - '4'
+  - '9'
+  prog_paesse:
+  - '25'
+  - '63'
+  passquote:
+  - '84'
+  - '90'
+  flankenquote:
+  - '8'
+  - '21'
+  fouls:
+  - '10'
+  - '9'
+  gelb:
+  - '2'
+  - '3'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '127'
+  - '128'
+  notenschnitt:
+  - 6,6
+  - 7,1
+aufstellung:
+- slot: TW
+  spieler: Hein
+  uid: 28121290
+- slot: RV
+  spieler: Keidel
+  uid: 2000069240
+  rolle: IFV
+- slot: IV r
+  spieler: Pfeiffer
+  uid: 91184447
+  rolle: IV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+- slot: LV
+  spieler: Oppie
+  uid: 91204749
+  rolle: FV
+- slot: DM r
+  spieler: Stage
+  uid: 27104982
+  rolle: B2B
+- slot: DM l
+  spieler: Lynen
+  uid: 18096574
+  rolle: DM
+- slot: OM r
+  spieler: Medina
+  uid: 14241925
+  rolle: FL
+- slot: OM z
+  spieler: Chuki
+  uid: 2000139344
+  rolle: VSm
+- slot: OM l
+  spieler: Erevbenagie
+  uid: 2000327141
+- slot: ST
+  spieler: Manneh
+  uid: 2000195393
+  rolle: HRS

@@ -1,0 +1,352 @@
+# Automatisch erzeugt, nicht von Hand ändern (neu erzeugen: benchmark.py --anker-berechnen).
+meta:
+  erstellt_aus: FMMT-27 live, Spielstand 2028-03-19
+  pool: Senior Team, ab 900 Min., volle Daten, Position des Profils, Ligen ab Stufe
+    Gut
+  perzentile:
+    schlecht: 25
+    ok: 55
+    gut: 90
+  hinweis: Erzeugt von scripts/benchmark.py --anker-berechnen. Schlecht/OK/Gut = diese
+    Perzentile der Pool-Werte (bei 'niedriger ist besser' gespiegelt). Setzung, kein
+    Messwert.
+profile:
+  torwart:
+    n_pool: 102
+    stats:
+      xgp:
+        schlecht: -0.187
+        ok: -0.0048
+        gut: 0.2742
+        n: 102
+      gegentore_n:
+        schlecht: 1.4951
+        ok: 1.2519
+        gut: 0.903
+        n: 102
+      passquote_pct:
+        schlecht: 79.0381
+        ok: 82.9957
+        gut: 87.2933
+        n: 102
+    verworfen:
+      abgefangen: Anker nicht trennscharf (0.00 / 0.00 / 0.00)
+  iv_stopper:
+    n_pool: 310
+    stats:
+      tacklings_gewonnen:
+        schlecht: 0.4232
+        ok: 0.5796
+        gut: 1.2444
+        n: 310
+      kopfballduelle_gewonnen_pct:
+        schlecht: 60.866
+        ok: 67.255
+        gut: 76.7458
+        n: 310
+      klaerungen:
+        schlecht: 1.1992
+        ok: 1.5062
+        gut: 1.931
+        n: 310
+      abgefangen:
+        schlecht: 2.9073
+        ok: 3.2876
+        gut: 3.8436
+        n: 310
+      schuesse_geblockt:
+        schlecht: 0.3812
+        ok: 0.6274
+        gut: 1.1175
+        n: 310
+    verworfen: {}
+  iv_spielaufbau:
+    n_pool: 310
+    stats:
+      tacklings_gewonnen:
+        schlecht: 0.4232
+        ok: 0.5796
+        gut: 1.2444
+        n: 310
+      klaerungen:
+        schlecht: 1.1992
+        ok: 1.5062
+        gut: 1.931
+        n: 310
+      abgefangen:
+        schlecht: 2.9073
+        ok: 3.2876
+        gut: 3.8436
+        n: 310
+      schuesse_geblockt:
+        schlecht: 0.3812
+        ok: 0.6274
+        gut: 1.1175
+        n: 310
+      progressive_paesse:
+        schlecht: 3.3832
+        ok: 3.9992
+        gut: 6.7506
+        n: 310
+    verworfen: {}
+  aussenverteidiger:
+    n_pool: 291
+    stats:
+      tacklings_gewonnen:
+        schlecht: 0.7419
+        ok: 1.2381
+        gut: 1.6737
+        n: 291
+      abgefangen:
+        schlecht: 3.029
+        ok: 3.5133
+        gut: 4.3532
+        n: 291
+      pressing_erfolgreich:
+        schlecht: 0.7596
+        ok: 1.0642
+        gut: 1.4096
+        n: 291
+      flanken_spiel_angekommen:
+        schlecht: 0.0635
+        ok: 0.1879
+        gut: 0.6926
+        n: 291
+      progressive_paesse:
+        schlecht: 4.6093
+        ok: 6.8109
+        gut: 8.8
+        n: 291
+    verworfen: {}
+  wingback:
+    n_pool: 199
+    stats:
+      tacklings_gewonnen:
+        schlecht: 1.0684
+        ok: 1.3405
+        gut: 1.7798
+        n: 199
+      abgefangen:
+        schlecht: 2.8946
+        ok: 3.5002
+        gut: 4.3752
+        n: 199
+      pressing_erfolgreich:
+        schlecht: 0.9368
+        ok: 1.1994
+        gut: 1.5295
+        n: 199
+      flanken_spiel_angekommen:
+        schlecht: 0.1286
+        ok: 0.3511
+        gut: 1.0282
+        n: 199
+      dribblings:
+        schlecht: 0.4493
+        ok: 0.778
+        gut: 2.2517
+        n: 199
+    verworfen: {}
+  mittelfeld_zerstoerer:
+    n_pool: 364
+    stats:
+      tacklings_gewonnen:
+        schlecht: 0.671
+        ok: 0.9339
+        gut: 1.3001
+        n: 364
+      abgefangen:
+        schlecht: 2.0072
+        ok: 2.8043
+        gut: 3.628
+        n: 364
+      geblockt:
+        schlecht: 0.6569
+        ok: 0.8578
+        gut: 1.1676
+        n: 364
+      pressing_erfolgreich:
+        schlecht: 0.9748
+        ok: 1.2314
+        gut: 1.5783
+        n: 364
+      passquote_pct:
+        schlecht: 86.6482
+        ok: 89.0072
+        gut: 91.8292
+        n: 364
+    verworfen: {}
+  mittelfeld_spielmacher:
+    n_pool: 364
+    stats:
+      entscheidende_paesse_spiel_p90:
+        schlecht: 0.8353
+        ok: 1.2103
+        gut: 1.7898
+        n: 364
+      progressive_paesse:
+        schlecht: 3.5588
+        ok: 4.5824
+        gut: 6.6057
+        n: 364
+      xa:
+        schlecht: 0.0959
+        ok: 0.1577
+        gut: 0.28
+        n: 364
+      dribblings:
+        schlecht: 0.2082
+        ok: 0.3821
+        gut: 1.4478
+        n: 364
+      passquote_pct:
+        schlecht: 86.6482
+        ok: 89.0072
+        gut: 91.8292
+        n: 364
+    verworfen: {}
+  offensives_mittelfeld:
+    n_pool: 195
+    stats:
+      entscheidende_paesse_spiel_p90:
+        schlecht: 1.1774
+        ok: 1.5088
+        gut: 2.1112
+        n: 195
+      xa:
+        schlecht: 0.1105
+        ok: 0.1725
+        gut: 0.2827
+        n: 195
+      dribblings:
+        schlecht: 0.5435
+        ok: 1.0439
+        gut: 2.92
+        n: 195
+      passquote_pct:
+        schlecht: 84.7121
+        ok: 86.4549
+        gut: 89.2262
+        n: 195
+      schuesse_aufs_tor:
+        schlecht: 0.3922
+        ok: 0.8525
+        gut: 1.7286
+        n: 195
+    verworfen: {}
+  fluegel_vorlagengeber:
+    n_pool: 359
+    stats:
+      dribblings:
+        schlecht: 0.7911
+        ok: 2.0197
+        gut: 3.7372
+        n: 359
+      flanken_spiel_angekommen:
+        schlecht: 0.1802
+        ok: 0.5527
+        gut: 1.202
+        n: 359
+      sprints_p90:
+        schlecht: 7.2985
+        ok: 9.8798
+        gut: 12.5925
+        n: 359
+      entscheidende_paesse_spiel_p90:
+        schlecht: 1.1103
+        ok: 1.5083
+        gut: 2.0652
+        n: 359
+      xa:
+        schlecht: 0.0945
+        ok: 0.146
+        gut: 0.2647
+        n: 359
+    verworfen: {}
+  fluegel_stuermer:
+    n_pool: 359
+    stats:
+      dribblings:
+        schlecht: 0.7911
+        ok: 2.0197
+        gut: 3.7372
+        n: 359
+      schuesse_aufs_tor:
+        schlecht: 0.3499
+        ok: 0.8897
+        gut: 1.79
+        n: 359
+      sprints_p90:
+        schlecht: 7.2985
+        ok: 9.8798
+        gut: 12.5925
+        n: 359
+      npxg:
+        schlecht: 0.0988
+        ok: 0.2133
+        gut: 0.3777
+        n: 359
+      konversionsrate_pct:
+        schlecht: 7.5712
+        ok: 12.5
+        gut: 20.3307
+        n: 356
+    verworfen: {}
+  stuermer_vorlagengeber:
+    n_pool: 250
+    stats:
+      kopfbaelle_gewonnen:
+        schlecht: 0.9804
+        ok: 1.6128
+        gut: 2.9953
+        n: 250
+      xa:
+        schlecht: 0.0634
+        ok: 0.1248
+        gut: 0.2088
+        n: 250
+      npxg:
+        schlecht: 0.2126
+        ok: 0.3101
+        gut: 0.4685
+        n: 250
+      schuesse_aufs_tor:
+        schlecht: 1.0638
+        ok: 1.5224
+        gut: 2.2732
+        n: 250
+      konversionsrate_pct:
+        schlecht: 10.93
+        ok: 15.0651
+        gut: 22.2222
+        n: 250
+    verworfen: {}
+  stuermer_torjaeger:
+    n_pool: 250
+    stats:
+      kopfbaelle_gewonnen:
+        schlecht: 0.9804
+        ok: 1.6128
+        gut: 2.9953
+        n: 250
+      dribblings:
+        schlecht: 0.5911
+        ok: 0.8657
+        gut: 3.2238
+        n: 250
+      npxg:
+        schlecht: 0.2126
+        ok: 0.3101
+        gut: 0.4685
+        n: 250
+      schuesse_aufs_tor:
+        schlecht: 1.0638
+        ok: 1.5224
+        gut: 2.2732
+        n: 250
+      konversionsrate_pct:
+        schlecht: 10.93
+        ok: 15.0651
+        gut: 22.2222
+        n: 250
+    verworfen: {}

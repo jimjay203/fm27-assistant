@@ -1,0 +1,90 @@
+# Automatisch aus F3-Export 20261205_123421_804.json und SpielLogger-Mitschnitt 2028-02-06_barry-town-united.jsonl.gz
+datum: 2028-02-06
+gegner: Barry Town United
+ort: H
+wettbewerb: Testspiel
+taktik_slot: null
+werte:
+  tore:
+  - '2'
+  - '0'
+  ballbesitz:
+  - '67'
+  - '33'
+  schuesse:
+  - '7'
+  - '7'
+  schuesse_aufs_tor:
+  - '3'
+  - '4'
+  xg:
+  - 0,35
+  - 0,27
+  ppda:
+  - 12,37
+  - 29,35
+  grosschancen:
+  - '0'
+  - '0'
+  ecken:
+  - '3'
+  - '0'
+  prog_paesse:
+  - '37'
+  - '19'
+  passquote:
+  - '89'
+  - '83'
+  flankenquote:
+  - '4'
+  - '9'
+  fouls:
+  - '7'
+  - '9'
+  gelb:
+  - '1'
+  - '0'
+  rot:
+  - '0'
+  - '1'
+  laufleistung:
+  - '116'
+  - '111'
+  notenschnitt:
+  - 7,0
+  - 6,5
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+- slot: RV
+  spieler: Lake
+  uid: '2000312497'
+  rolle: AV
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+  rolle: IV
+- slot: IV l
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: LV
+  spieler: Morphet
+  uid: '2000169036'
+  rolle: AV
+  tore: 1
+- slot: M zr
+  spieler: Richards
+  uid: '2000396224'
+- slot: M z
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: OM
+  tore: 1
+- slot: ST r
+  spieler: Deacon
+  uid: '2000311146'
+- slot: ST l
+  spieler: Klammer
+  uid: '2000532137'

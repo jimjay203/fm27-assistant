@@ -3,8 +3,9 @@
 # 2026-11-21). Was nicht hier steht, wird nicht gespeichert (kein Rohdump).
 #
 # Bewusst NICHT abgerufen/gespeichert: CA/PA, Persönlichkeit, versteckte Attribute, Positionswerte
-# (Pos Ratings). Attribute (Attrs) gibt es nur für eigene Spieler (Club ID bzw. Loaned From ID aus
-# my_clubs), weil das Spiel sie bei fremden nur als Scouting-Spanne zeigt.
+# (Pos Ratings). Attribute (Attrs) eigener Spieler (Club ID bzw. Loaned From ID aus my_clubs) exakt;
+# fremde Spieler nur als feste Stufen, weil das Spiel sie nur als Scouting-Spanne zeigt (Entscheidung
+# Jimmy 24.12.2026: "exakt lesen, aber vergröbert" speichern und anzeigen).
 
 # Gehalt: Wage ist ein roher Integer ohne Einheit (export.py: "Wage": r["wage"]).
 # Kalibriert am 2026-12-05 gegen den Kader-Export 04.12. (59 Spieler per UID): Export-Jahresgehalt in EUR
@@ -26,6 +27,10 @@ wert:
 # geprüft: 45 von 47 Spalten 98-100 % identisch, Zielstrebigkeit/Grundfitness waren vertauscht).
 # Gespeichert wird der gerundete, im Spiel sichtbare Wert (min. 1), keine Zwischenwerte wie 12,8.
 attribut_skala: 5
+
+# Fremde Spieler: Breite der festen Attributstufen (5 -> 1-5, 6-10, 11-15, 16-20; Minimum 3). Die Stufe ist
+# nicht um den wahren Wert zentriert.
+attribut_stufe_fremd: 5
 
 # Nur Spieler dieser Teams liefern Stats/Minuten. Der Scope `competitive` des Readers zählt auch Jugend-/
 # Reserveligen; diese Spieler laufen unter der Division ihres Vereins (am 2026-12-05 gefunden: Team leer,
@@ -53,6 +58,8 @@ kern:
 #      p90    = Wert pro 90 -> Zählwert (v * Mins / 90), damit per90.py unverändert greift
 #      direkt = Wert unverändert (_pct, _avg, _p90)
 stats:
+  Starts: {name: einsaetze_start_n, typ: summe}    # nur Fork
+  Subs: {name: einsaetze_ein_n, typ: summe}        # nur Fork
   Gls: {name: tore, typ: summe}
   Ast: {name: assists, typ: summe}
   xG: {name: xg, typ: summe}
@@ -97,6 +104,7 @@ stats:
   Hdrs W/90: {name: kopfbaelle_gewonnen, typ: p90}
   Dist/90: {name: distanz_km, typ: p90}           # km pro 90 (Reader: distance10/10)
   Con/90: {name: gegentore_n, typ: p90}
+  Cln/90: {name: zu_null_n, typ: p90}
   xGP/90: {name: xgp, typ: p90}
 
 # Versuche aus Quote + gewonnenen/angekommenen: versucht = zaehler / (quote / 100)

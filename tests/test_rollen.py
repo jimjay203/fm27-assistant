@@ -9,7 +9,7 @@ import pytest
 import rollen
 
 RK = common.load_yaml("rollen_kpis.yaml")
-SLOTS = common.load_yaml("taktik_slots.yaml")["slots"]
+SLOTS = common.load_taktik("werder")["slots"]
 LG = ligen.Ligen.laden()
 
 
@@ -123,7 +123,8 @@ def test_taktik_slots_reference_existing_roles_with_matching_phases():
         )
         gm, go = RK["rollen"][mit]["gruppe"], RK["rollen"][ohne]["gruppe"]
         # AV-Slot: FM27 erlaubt Flügelverteidiger-Rolle mit Ball und Außenverteidiger-Rolle ohne Ball
-        assert gm == go or {gm, go} == {"av", "fv"}, name
+        # Mittlerer ZM-Slot der 4-1-3-2: OM-Rolle mit Ball, ZM-Rolle ohne Ball (F9-Taktikansicht 30.07.2028)
+        assert gm == go or {gm, go} in ({"av", "fv"}, {"om", "zm"}), name
 
 
 def test_fm27_role_alias_points_to_an_existing_source_role():
@@ -142,3 +143,15 @@ def test_group_weighting_schemes_exist_in_ligen_yaml_and_split_attack_defence():
     mild = {g for g, v in RK["gewichtung_je_gruppe"].items() if v == "mild"}
     assert mild == {"tw", "iv", "av", "fv"}
     assert b.position_ok("ST (C)", RK["positionsgruppen"]["st"])
+
+
+@pytest.mark.parametrize("pfad", sorted(common.ROOT.glob("saves/*/taktik_slots.yaml")), ids=lambda p: p.parent.name)
+def test_slots_jedes_saves_nutzen_vorhandene_rollen(pfad):
+    for name, s in common.load_taktik(pfad.parent.name)["slots"].items():
+        for phase in ("mit", "ohne"):
+            rolle = rollen.aufloesen(s[phase], RK)
+            assert RK["rollen"][rolle]["phase"] in (phase, "std"), f"{name}: {rolle}"
+
+
+def test_slots_ohne_datei_bleiben_leer():
+    assert common.load_taktik("gibtsnicht") == {}

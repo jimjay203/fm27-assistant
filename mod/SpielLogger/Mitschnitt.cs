@@ -3,7 +3,7 @@
 //
 // Nichts darf das Spiel ruckeln lassen. Einzelne rückwirkende Ballabfragen (GetBallPosition) dauern bis über
 // 100 ms – egal wie klein die Portionen sind. Automatisch während des Spiels hat das immer geruckelt (0.2–0.5).
-// Deshalb nur noch auf Wunsch: nach F8, solange die Spielzeit stillsteht (Halbzeit, Abpfiff).
+// Deshalb nur noch auf Wunsch: nach F2, solange die Spielzeit stillsteht (Halbzeit, Abpfiff).
 
 using System;
 using System.Collections.Generic;
@@ -28,7 +28,7 @@ namespace SpielLogger
         private static int s_maxTs, s_ballBis = -1;
         private static readonly List<float[]> s_ballPuffer = new();
         private const double BallBudgetMs = 15.0;     // Zeit je Bild für die Ballspur
-        private static bool s_ballGewuenscht;         // durch F8, endet bei Rückstand 0 oder wenn das Spiel läuft
+        private static bool s_ballGewuenscht;         // durch F2, endet bei Rückstand 0 oder wenn das Spiel läuft
         private static string s_modus = "";
         private static readonly Dictionary<string, int> s_rucklerModus = new();
         private const float Stillstand = 2f;      // Sekunden ohne neue Zeitscheibe (Halbzeit, Pause, Abpfiff)

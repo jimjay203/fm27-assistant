@@ -1,0 +1,24 @@
+# Rollen der aktuellen Palermo-Taktik je Slot (mit Ball / ohne Ball), für rollen.py --slot / --alle und Kaderplaner.
+#
+# Quelle: saves/palermo/taktik.md, Slot 1 "3-4-3 Pressing Eng Palermo", ausgelesen per F3 am 22.10.2028 (In-Game).
+# Diese Datei ist eine KOPIE für die Auswertung; maßgeblich bleibt taktik.md (nur der Agent `taktik` ändert sie).
+#   Bei Änderungen der Taktik hier nachziehen.
+# formation: Schlüssel aus config/formationen.yaml. "3-4-3" passt nicht: dort sind ZM/FL statt DM/OM hinterlegt.
+# Seiten der DM und OM: mittlere Positionen in 11 Pflichtspielen 13.08.-20.10.2028 (tieferer Sechser rechts).
+# stamm: nach Startelfeinsätzen in diesen Spielen (eigene Ableitung aus Mitschnitten), KEINE beschlossene Stammelf.
+
+quelle: "taktik.md, Slot 1 3-4-3 Pressing Eng Palermo (Standard, F3 22.10.2028)"
+formation: "3-4-3 (DM/OM)"
+
+slots:
+  "TW": {mit: "Ballspielender Torhüter", ohne: "Libero-Torhüter", stamm: ["Florian Hellstern", "Oliver Whatmuff"]}
+  "IV r": {mit: "Halbraumverteidiger", ohne: "Stoppender Halbraumverteidiger", stamm: ["Ilario Monterisi", "Yoel Lago"]}
+  "IV z": {mit: "Innenverteidiger", ohne: "Absichernder Innenverteidiger", stamm: ["Yoel Lago", "Elias Arden"]}
+  "IV l": {mit: "Innenverteidiger", ohne: "Innenverteidiger", stamm: ["Pietro Ceccaroni", "Alex Murphy"]}
+  "FVR": {mit: "Vorgeschobener Flügelverteidiger", ohne: "Pressender Flügelverteidiger", stamm: ["Niccolò Pierozzi", "Loun Srdanovic"]}
+  "FVL": {mit: "Vorgeschobener Flügelverteidiger", ohne: "Pressender Flügelverteidiger", stamm: ["Antonino Gallo", "Christopher Bonsu Baah"]}
+  "DM r": {mit: "Defensiver Mittelfeldspieler", ohne: "Abschirmender Sechser", stamm: ["Rabby Nzingoula", "Jacopo Segre"]}
+  "DM l": {mit: "Tiefer Spielmacher", ohne: "Pressender Sechser", stamm: ["E. Akinsanmiro", "Maximilian Arnold"]}
+  "OM r": {mit: "Offensiver Mittelfeldspieler", ohne: "Mitarbeitender Zehner", stamm: ["Martín Tejón", "Filippo Ranocchia"]}
+  "OM l": {mit: "Zweiter Stürmer", ohne: "Mitarbeitender Zehner", stamm: ["Abdoulie Manneh", "Julian Rijkhoff"]}
+  "ST": {mit: "Hängende Spitze", ohne: "Zentraler Umschaltstürmer", stamm: ["Laciné Megnan", "Salim Musah"]}

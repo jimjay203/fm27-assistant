@@ -19,6 +19,7 @@ spalten:
   # --- Kern ---
   "Unique ID": uid
   "Spieler": name
+  "Spielerin": name   # Frauen-Saves
   "Geb.": birthdate
   "Alter": age
   "Verein": club

@@ -3,34 +3,258 @@
 ## Formation je Slot
 | Slot | Formation |
 |---|---|
-| Standard | 4-2-3-1 (neuer Standard ab Vorbereitung 2027/28, Entscheidung Jimmy 03.07.2027; siehe Rollentabelle und Team-Instruktionen). Test seit 07.01.2028 (Entscheidung Jimmy): ohne Ball 4-4-1-1 (OM l/OM r auf M l/M r), mit Ball unverändert 4-2-3-1; siehe "Test: 4-4-1-1 ohne Ball" |
-| Heim | Noch keine eigene Taktik: wie Standard, Abweichungen siehe Gegner-Schalter. Mentalität Kontrolliert-offensiv nicht pauschal, sondern bei Bedarf im Spiel (Entscheidung Jimmy 09.10.2027; siehe Mentalität und Spickzettel "Im Spiel") |
-| Auswärts | Noch keine eigene Taktik: wie Standard, Abweichungen siehe Gegner-Schalter |
+| Standard | 4-1-3-2 BTN Konter light, Mentalität Ausgewogen (Entscheidung Jimmy 30.07.2028: "light ist neuer standard, trag die variante in taktik.md ein"); siehe "Standard ab 30.07.2028: 4-1-3-2 BTN Konter light". ÜBERHOLT (30.07.2028): Wieder 4-4-1-1, Rollen und Teamanweisungen wie Stand letzte Saison (Entscheidung Jimmy 17.07.2028; Besetzung 2028/29 noch offen). ÜBERHOLT (beendet 17.07.2028 ohne Kriterium-Auswertung): Test ab 15.07.2028: 3-4-1-2 mit Ball / 5-3-2 ohne Ball (Entscheidung Jimmy 15.07.2028, Vorbereitung 2028/29; siehe "Test 2028/29: 3-4-1-2"; Messkriterium und Prüftermin: log.md, Eintrag 2028-07-15 (Taktik)). WIEDER GÜLTIG seit 17.07.2028 (Vermerk "überholt" vom 15.07.2028 aufgehoben): 4-4-1-1 (Entscheidung Jimmy 19.02.2028: ersetzt das 4-2-3-1 als Standard ohne Ball; mit Ball laut log.md seit 26.01.2028 ebenfalls 4-4-1-1, siehe "Stand 4-4-1-1"). ÜBERHOLT: 4-2-3-1 (Standard ab Vorbereitung 2027/28, Entscheidung Jimmy 03.07.2027; siehe Rollentabelle und Team-Instruktionen). Test seit 07.01.2028 (Entscheidung Jimmy): ohne Ball 4-4-1-1 (OM l/OM r auf M l/M r), mit Ball unverändert 4-2-3-1; siehe "Test: 4-4-1-1 ohne Ball" |
+| 4-1-3-2 BTN Konter (UI-Slot 2) | 4-1-3-2, Mentalität Ausgewogen. Zweite Taktik, bleibt und wird künftig immer wieder genutzt (Entscheidung Jimmy 19.02.2028); löst den Standard nicht ab. Einsatz gegen starke Gegner mit viel Ballbesitz, z. B. Bayern, Leverkusen, Dortmund (Entscheidung Jimmy 08.04.2028); 4-4-1-1 bleibt Standard. Siehe "Slot 2: 4-1-3-2 BTN Konter". ÜBERHOLT (17.07.2028, Test beendet): Hinweis 15.07.2028: Plan B und Rückfall-Standard, wenn der Test 3-4-1-2 das Kriterium verfehlt (log.md, Eintrag 2028-07-15). 30.07.2028: "4-4-1-1 bleibt Standard" ist ÜBERHOLT (neuer Standard: 4-1-3-2 BTN Konter light). Entschieden 30.07.2028: Slot 2 wird weiter gegen ballstarke Topgegner eingesetzt (z. B. Bayern, Leverkusen, Dortmund; Entscheidung Jimmy). ÜBERHOLT (30.07.2028): Einsatzzweck offen |
+| Heim | 4-1-3-2 BTN Konter light, gegen ballstarke Topgegner Slot 2 (Entscheidung Jimmy 30.07.2028). Messkriterium: 5-Pflichtspiele-Kriterium der Variante, siehe "Evidenz und Messkriterium (light)". Das Heim-Messkriterium vom 17.07.2028 ist beendet (ohne Auswertung). Stand davor: Noch keine eigene Taktik: wie Standard, Abweichungen siehe Gegner-Schalter. Mentalität Kontrolliert-offensiv nicht pauschal, sondern bei Bedarf im Spiel (Entscheidung Jimmy 09.10.2027; siehe Mentalität und Spickzettel "Im Spiel"). 17.07.2028: Standard unverändert (Messkriterium: log.md, Eintrag 2028-07-17). ÜBERHOLT (30.07.2028): Messkriterium vom 17.07.2028; Geltung für Heim offen |
+| Auswärts | 4-1-3-2 BTN Konter light, gegen ballstarke Topgegner Slot 2 (Entscheidung Jimmy 30.07.2028). Messkriterium: 5-Pflichtspiele-Kriterium der Variante. ÜBERHOLT / BEENDET (30.07.2028, ohne Auswertung): Test seit 17.07.2028 (Entscheidung Jimmy): 4-4-1-1 mit drei Hebeln, siehe "Auswärtstest 4-4-1-1"; sonst wie Standard, Abweichungen siehe Gegner-Schalter. 4-1-3-2 gegen ballstarke Topgegner unberührt. ÜBERHOLT (17.07.2028): Noch keine eigene Taktik: wie Standard. |
 
 Historisch – Form (bis 2026/27; für die Rollen ab 2027/28 im UI neu ablesen): Mit Ball 4-2-3-1. Ohne Ball zeigt das UI 4-3-2-1 (Lynen, Hack, Svanberg/Reis in einer Reihe; davor Grüll und Dinkçi; vorne Füllkrug). Korrigiert nach UI-Screenshot, Slot 3 "4-2-3-1 Standard", 24.10.2026.
 
+## Standard ab 30.07.2028: 4-1-3-2 BTN Konter light
+Entscheidung Jimmy 30.07.2028 ("light ist neuer standard, trag die variante in taktik.md ein"). Ersetzt das 4-4-1-1 (Standard seit 17.07.2028). Quelle: F9-Taktikansichten vom 30.07.2028, 20261128_225545_817.json (mit Ball) und 20261128_225548_716.json (ohne Ball). Protokoll: log.md, Einträge 2028-07-29 (Taktik) und 2028-07-30 (Taktik).
+
+### Mentalität (light)
+| Einstellung | Wert |
+|---|---|
+| Mentalität | Ausgewogen |
+
+### Besetzung und Rollen (light)
+Besetzung = Stand der Taktikansicht 30.07.2028, keine ausdrücklich beschlossene Stammelf. Abkürzungen wie im UI; ausgeschrieben, wo die Zuordnung zum Langnamen im Projekt belegt oder von Jimmy bestätigt ist (Spm = Spielmacher, MaMS = Mitarbeitender Mittelstürmer, bestätigt 30.07.2028). Nicht ausgeschrieben: ZM (wie in Slot 2).
+
+| Position | Spieler (Ansicht 30.07.) | Mit Ball | Ohne Ball |
+|---|---|---|---|
+| TW | Reichert | Torwart (TW) | Libero-Torhüter (LbTW) |
+| RV | Arthur | Flügelverteidiger (FV) | Außenverteidiger (AV) |
+| IV r | Gechter | Spielaufbauender Innenverteidiger (SpIV) | Innenverteidiger (IV) |
+| IV l | Córdoba | Innenverteidiger (IV) | Innenverteidiger (IV) |
+| LV | N'Diaye | Flügelverteidiger (FV) | Außenverteidiger (AV) |
+| DM | Román | Abkippender Sechser (Ak6) | Defensiver Mittelfeldspieler (DM) |
+| Mitte rechts | Escobar | ZM | Pressender Achter (Pr8) |
+| Mitte zentral | Chuki | Offensiver Mittelfeldspieler (OM) | ZM |
+| Mitte links | Amatucci | Spielmacher (Spm) | Pressender Achter (Pr8) |
+| ST l | Manneh | Halbraumstürmer (HRS) | Ausweichender Umschaltstürmer (AUS) |
+| ST r | Kaars | Halbraumstürmer (HRS) | Mitarbeitender Mittelstürmer (MaMS) |
+
+### Teamanweisungen (light gegen Slot 2)
+Alle Werte der beiden F9-Exporte vom 30.07.2028. Spalte Slot 2 aus "Teamanweisungen (Slot 2 gegen Standard)" unten.
+
+| Phase / Bereich | Einstellung | light | Slot 2 | Unterschied |
+|---|---|---|---|---|
+| – | Mentalität | Ausgewogen | Ausgewogen | nein |
+| Mit Ball, Übersicht | Passspiel | Standard | Standard | nein |
+| Mit Ball, Übersicht | Tempo | Geringer | Standard | ja |
+| Mit Ball, Übersicht | Angriffsbreite | Standard | Standard | nein |
+| Mit Ball, Übersicht | Offensives Umschalten | Konter | Konter | nein |
+| Mit Ball, Übersicht | Kreative Freiheit | Ausgewogen | Ausgewogen | nein |
+| Mit Ball, Übersicht | Zeitspiel | Seltener | Seltener | nein |
+| Mit Ball, Übersicht | Standards rausholen / Ball im Spiel halten | Ball im Spiel halten | Ball im Spiel halten | nein |
+| Angriffsdrittel | Geduld | Standard | Standard | nein |
+| Angriffsdrittel | Fernschüsse | Vermeiden | Vermeiden | nein |
+| Angriffsdrittel | Flankenstil | Ausgewogen | Ausgewogen | nein |
+| Angriffsdrittel | Dribbling | Ausgewogen | Ausgewogen | nein |
+| Übergangsdrittel | Unterstützende Läufe | Ausgewogen | Ausgewogen | nein |
+| Übergangsdrittel | Dribbling | Ausgewogen | Ausgewogen | nein |
+| Übergangsdrittel | Aufbauspiel | Ausgewogen | Ausgewogen | nein |
+| Übergangsdrittel | Pass-Aufnahme | Pass in die Tiefe | Ausgewogen | ja |
+| Aufbaudrittel | Spielaufbau-Strategie | Durch Pressing spielen | Durch Pressing spielen | nein |
+| Aufbaudrittel | Abstöße | Kurz | Gemischt | ja |
+| Aufbaudrittel | Spielaufbau TW (Geschwindigkeit) | Ausgewogen | Ausgewogen | nein |
+| Aufbaudrittel | Spielaufbau TW (Ziel) | Ausgewogen | Innenverteidiger | ja |
+| Ohne Ball, Übersicht | Pressinglinie | Mittlerer Block | Mittlerer Block | nein |
+| Ohne Ball, Übersicht | Defensivlinie | Höher; gegen Angreifer mit Tempo >= 17 Standard | Höher; gegen Angreifer mit Tempo >= 17 Standard | nein |
+| Ohne Ball, Übersicht | Verhalten Defensivlinie | Weiter zurückziehen | Weiter zurückziehen | nein |
+| Ohne Ball, Übersicht | Pressingauslösung | Seltener | Seltener | nein |
+| Ohne Ball, Übersicht | Defensives Umschalten | Gegenpressing | Gegenpressing | nein |
+| Ohne Ball, Übersicht | Tackling | Standard | Standard | nein |
+| Hohes Pressing | Torwart – Spielaufbau kurz | Nein | Ja | ja |
+| Hohes Pressing | Pressingfalle | Ausgewogen | Ausgewogen | nein |
+| Mittlerer Block | Pressingfalle | Ausgewogen | Ausgewogen | nein |
+| Tiefer Block | Gegnerische Flanken | Ausgewogen | Ausgewogen | nein |
+
+Die Regel "Defensivlinie Standard gegen Angreifer mit Tempo >= 17" gilt auch für light (Entscheidung Jimmy 30.07.2028; Wortlaut der Regel siehe "Gegner-Schalter").
+
+OFFEN: Die übrigen Beobachtungs-Schalter, Gegner-Schalter, Ausweichpläne und Spielkontroll-Optionen stammen aus Zeiten früherer Standards und sind für light nicht neu beschlossen.
+
+### Evidenz und Messkriterium (light)
+| Testspiel (Spielbericht) | Tore | xG für : gegen |
+|---|---|---|
+| 15.07.2028 Hertha BSC (H) | 3:0 | 2,72 : 0,41 |
+| 19.07.2028 Como (H) | 1:2 | 0,95 : 1,77 |
+| 22.07.2028 Karlsruher SC (H) | 1:1 | 0,45 : 1,02 |
+| Schnitt (3 Spiele) | Summe 5:3 | 1,37 : 1,07 |
+
+| Punkt | Inhalt |
+|---|---|
+| Einschränkung | Annahme: Die Ansicht vom 30.07. entspricht dem Stand dieser 3 Spiele. Die Rollen mit Ball laut Spielberichten passen weitgehend (am 15.07. ST r HS statt HRS); Rollen ohne Ball und Teamanweisungen sind darüber nicht belegt. Besetzung wich ab. Nur Testspiele, n=3 |
+| Nicht enthalten | 29.07.2028 Atlético lief mit Slot 2 |
+| Messkriterium (Vorschlag Assistenz, log.md 2028-07-29) | Nach 5 Pflichtspielen mit der Variante: xG für Ø >= 1,31 und xG gegen Ø <= 1,10 (Spielbericht) |
+| Prüftermin | Nach 5 Pflichtspielen mit der Variante |
+| Geltung | Daheim und auswärts. Auswärtstest 4-4-1-1 und Heim-Messkriterium vom 17.07.2028 sind beendet (ohne Auswertung); es gilt dieses Kriterium (Entscheidung Jimmy 30.07.2028) |
+| Slot 2 | Weiter gegen ballstarke Topgegner, z. B. Bayern, Leverkusen, Dortmund (Entscheidung Jimmy 30.07.2028) |
+
 ## Rollen (In / Out of Possession)
+ÜBERHOLT als Standard (30.07.2028): Die folgenden Rollen und Besetzungen zum bisherigen Standard (4-4-1-1 bzw. früher) sind nicht mehr der Standard; neuer Standard siehe "Standard ab 30.07.2028: 4-1-3-2 BTN Konter light".
+
 FM27: keine Aufgaben mehr, jeder Spieler hat eine Rolle mit Ball und eine ohne Ball. Rollennamen laut Zweierkette-Rollenliste (Stand 17.11.2026; dort FM26-System, FM27 nicht ausdrücklich genannt) -> im Spiel gegenprüfen.
 
 Slot Standard, NEUER STANDARD ab Saisonvorbereitung 2027/28 (Entscheidung Jimmy 03.07.2027; alle Änderungen gleichzeitig, volle Vorbereitung mit Testspielen, kein Phasenplan). Evidenz: Rollenlogik + UI-Texte, nicht getestet. Rollennamen ausgeschrieben, wie Jimmy sie gesetzt hat. Kaderstand 01.07.2027 (Kader-Export 2027-07-01_kader.csv, DB Snapshot 246). Besetzung aktualisiert 04.09.2027 nach 3 BL-Spielen (Entscheidungen Jimmy, Kader-Snapshot 250; Rollen unverändert, siehe "Besetzung 04.09.2027").
 
+Vermerk 17.07.2028: Die Rollen dieser Tabelle gelten wieder. Die Besetzung 2028/29 für das 4-4-1-1 ist noch offen (die frühere Besetzung enthält abgegebene Spieler); die Spielernamen unten sind nicht neu beschlossen.
+
 | Position | Spieler (Alternativen) | Mit Ball | Ohne Ball |
 |---|---|---|---|
-| TW | Hein (Schlager) | Torwart (Standard) | Linientorhüter |
-| RV | Keidel (Gechter; mit Abstrichen Agu, Pieper verletzt, Schmetgens, Reis) | Inverser Flügelverteidiger (rückt neben den DM Lynen; Inverser Außenverteidiger, der neben den IV schiebt, nicht gewählt) | Pressender Außenverteidiger (Entscheidung Jimmy 06.07.2027: Keidel vor Gechter entgegen Rollen-Score, siehe "Besetzung RV/OM r") |
-| IV r | Pfeiffer (Gechter, Stark; Pieper verletzt) | Innenverteidiger | Innenverteidiger (Standardrolle; Entscheidung Jimmy, bestätigt 12.12.2027: die absichernde Rolle war ihm zu passiv, er spielt sie "schon lange nicht mehr", Umstellungsdatum nicht genannt; Beleg: F9-Export Taktikansicht 12.12.2027 und Halbzeit Leverkusen 28.11.2027. ÜBERHOLT: Absichernder Innenverteidiger) |
-| IV l | Córdoba (Linksfuß; Andrade 1. Backup seit 04.09.2027, dann Ndiaye) | Innenverteidiger | Innenverteidiger (Standardrolle; Entscheidung, Begründung und Beleg wie IV r. ÜBERHOLT: Absichernder Innenverteidiger, damals statt Stoppendem gewählt, weil laut Jimmy der Stoppende IV ständig Lücken riss; subjektive Beobachtung, nicht gemessen) |
+| TW | Hein (Schlager) | Ballspielender Torhüter (UI BTW; Absicht, Langname von Jimmy bestätigt; Umstellungsdatum nicht genannt; Beleg: F9-Export Taktikansicht 12.01.2028. ÜBERHOLT: Torwart (Standard)) | Libero-Torhüter (UI LbTW; Absicht, Langname von Jimmy bestätigt; Umstellungsdatum nicht genannt; Beleg: F9-Export Taktikansicht 12.01.2028, BL Augsburg A, 24:26, auch schon in der Ansicht vom 10.01.2028. ÜBERHOLT: Linientorhüter) |
+| RV | Arthur (dauerhaft Stamm, Entscheidung Jimmy 23.02.2028; Keidel Backup; bleibt RV, Entscheidung Jimmy 22.04.2028, obwohl die Prüfung rechte Seite mit Ø 2,6 statt <= 2,4 knapp verfehlt wurde). ÜBERHOLT: Keidel Stamm (Gechter; mit Abstrichen Agu, Pieper verletzt, Schmetgens, Reis) | Außenverteidiger (Wahl Jimmy 23.02.2028; im F9 um 10:12 stand noch "IFV" = Inverser Flügelverteidiger, Jimmy stellt um; noch nicht per Screenshot bestätigt). ÜBERHOLT: Inverser Flügelverteidiger (rückt neben den DM Lynen; Inverser Außenverteidiger, der neben den IV schiebt, nicht gewählt) | Pressender Außenverteidiger (historisch: Entscheidung Jimmy 06.07.2027, Keidel vor Gechter entgegen Rollen-Score, siehe "Besetzung RV/OM r"; Besetzung seit 23.02.2028 siehe "Besetzung 23.02.2028") |
+| IV r | Gechter (Stamm, Entscheidung Jimmy 19.02.2028, siehe "Test: Gechter auf IV r"; bestätigt 01.05.2028, Pfeiffer-Option siehe "Gegner-Schalter"; Pfeiffer, Stark; Pieper verletzt (Stand dieser Angabe nicht neu geprüft)) | Spielaufbauender Innenverteidiger (SpIV; Entscheidung Jimmy 26.02.2028, dauerhaft seit 22.04.2028, siehe "Test: Gechter als SpIV"). ÜBERHOLT: Innenverteidiger | Innenverteidiger (Standardrolle; Entscheidung Jimmy, bestätigt 12.12.2027: die absichernde Rolle war ihm zu passiv, er spielt sie "schon lange nicht mehr", Umstellungsdatum nicht genannt; Beleg: F9-Export Taktikansicht 12.12.2027 und Halbzeit Leverkusen 28.11.2027. ÜBERHOLT: Absichernder Innenverteidiger) |
+| IV l | Córdoba (Linksfuß; Andrade 1. Backup seit 04.09.2027, dann Ndiaye. Córdoba bleibt Stamm (Entscheidung Jimmy 23.02.2028); Andrade auf Platz 1 in der Planungsansicht war ein Versehen) | Innenverteidiger | Innenverteidiger (Standardrolle; Entscheidung, Begründung und Beleg wie IV r. ÜBERHOLT: Absichernder Innenverteidiger, damals statt Stoppendem gewählt, weil laut Jimmy der Stoppende IV ständig Lücken riss; subjektive Beobachtung, nicht gemessen) |
 | LV | Ndiaye (Oppie 1. Backup seit 04.09.2027, dann Agu; Deman nicht mehr im Kader. EL-Rotation: Oppie spielte LV gegen Rapid Wien H 20.10.2027, Note 6,8, Ndiaye geschont) | Flügelverteidiger | Pressender Außenverteidiger |
 | DM l | Lynen (Stamm; Backups: 1. Amatucci, dann Keidel/Stark. Amatucci seit 09.10.2027 erste Wechseloption für Lynen allgemein, mit Ball Tiefer Spielmacher (Entscheidung Jimmy; vorher seit 04.09.2027 nur Spielkontroll-Option bei Gegner tief/in Unterzahl). Doppelrolle Keidel seit 06.07.2027: Stamm-RV, als DM-Backup nur wenn RV anders besetzt, sonst Stark) | Defensiver Mittelfeldspieler | Abschirmender Sechser |
 | DM r | Stage (Svanberg, Reis) | Box-to-Box-Spieler | Pressender Sechser |
-| OM r | Arthur (Backups Guliashvili, dann Chuki als Plan E) | Flügelspieler | Mitarbeitender Flügelspieler (Entscheidung Jimmy 06.07.2027: Arthur von RV auf OM r, im Spiel auf OM R "passabel", laut Jimmy bald "gut"; kein Transfer OM r nötig. Stand 17.07.2027: Erevbenagie verliehen bis 29.06.2028, Mbangula nicht mehr im Kader-Export 17.07.2027; Backup OM r damit Chuki (Plan E, Medina auf die Zehn) oder Grüll. Stand 04.09.2027 (Entscheidung Jimmy): Backups Guliashvili (neu, OM (RL)/ST), dann Chuki (Plan E). Stand 03.11.2027: Arthur fit seit 03.11.2027 (EL Tromsø H, Startelf, 9,2), wieder Stamm OM r; vom 16.10. (Freiburg A) bis 03.11.2027 verletzt, vertreten von Guliashvili (erster Backup, unverändert). Agu als OM r getestet (EL Rapid Wien H 20.10.2027, 1:1, Note 6,5): Test/zusätzliche offensive Wechseloption neben Guliashvili, keine beschlossene Backup-Reihenfolge). Test seit 07.01.2028: M r, Mitarbeitender Außenspieler (siehe "Test: 4-4-1-1 ohne Ball") |
-| OM z | Chuki (Medina, Svanberg) | Vorgeschobener Spielmacher | Mitarbeitender Zehner (Medina seit 17.07.2027 Rotation/Backup hinter Chuki, Entscheidung Jimmy; nicht als Option auf der Sechs. "Medina verletzt seit 23.08.2027, Knöchel" ÜBERHOLT, Datenstand 31.10.2027: Start OM z in Meppen 27.10.2027; Genesungsdatum nicht erfasst) |
-| OM l | Grüll (Backups Guliashvili, Erevbenagie; Solange Arthur fehlt und Guliashvili OM r spielt, ist Erevbenagie erster Backup OM l (Entscheidung Jimmy, Datenstand 31.10.2027). ÜBERHOLT (Datenstand 31.10.2027): "verletzt seit 14.08.2027, Muskelanriss Oberschenkelrückseite" – Grüll steht in den 6 Spielen 09.10.–30.10.2027 wieder auf OM l; Genesungsdatum nicht erfasst) | Inverser Außenstürmer | Mitarbeitender Flügelspieler. Test seit 07.01.2028: M l, Mitarbeitender Außenspieler (siehe "Test: 4-4-1-1 ohne Ball") |
-| ST | Manneh (Kaars Backup/Joker; seit 04.09.2027, Entscheidung Jimmy. EL: Kaars nicht für die UEFA Europa League registriert (Stand 20.10.2027) → dort kein Kaars-Joker; ST-Option hinter Manneh ist Topp, für die EL registriert) | Halbraumstürmer | Mittelstürmer (Standard) |
+| OM r | Gulliksen (2. Erevbenagie laut Planungsansicht 23.02.2028). ÜBERHOLT: Arthur (Backups Guliashvili, dann Chuki als Plan E) | Flügelspieler (UI FL) | Mitarbeitender Außenspieler (M r im 4-4-1-1, Standard seit 19.02.2028). ÜBERHOLT (4-2-3-1): Mitarbeitender Flügelspieler (Entscheidung Jimmy 06.07.2027: Arthur von RV auf OM r, im Spiel auf OM R "passabel", laut Jimmy bald "gut"; kein Transfer OM r nötig. Stand 17.07.2027: Erevbenagie verliehen bis 29.06.2028, Mbangula nicht mehr im Kader-Export 17.07.2027; Backup OM r damit Chuki (Plan E, Medina auf die Zehn) oder Grüll. Stand 04.09.2027 (Entscheidung Jimmy): Backups Guliashvili (neu, OM (RL)/ST), dann Chuki (Plan E). Stand 03.11.2027: Arthur fit seit 03.11.2027 (EL Tromsø H, Startelf, 9,2), wieder Stamm OM r; vom 16.10. (Freiburg A) bis 03.11.2027 verletzt, vertreten von Guliashvili (erster Backup, unverändert). Agu als OM r getestet (EL Rapid Wien H 20.10.2027, 1:1, Note 6,5): Test/zusätzliche offensive Wechseloption neben Guliashvili, keine beschlossene Backup-Reihenfolge). Verlauf siehe "Stand 4-4-1-1" |
+| OM z | Chuki (2. Yamamoto laut Planungsansicht 23.02.2028). ÜBERHOLT als Backups: Medina, Svanberg | Vorgeschobener Spielmacher | Mitarbeitender Zehner (historisch: Medina seit 17.07.2027 Rotation/Backup hinter Chuki, Entscheidung Jimmy; nicht als Option auf der Sechs. "Medina verletzt seit 23.08.2027, Knöchel" ÜBERHOLT, Datenstand 31.10.2027: Start OM z in Meppen 27.10.2027; Genesungsdatum nicht erfasst) |
+| OM l | Grüll (2. Medina laut Planungsansicht 23.02.2028). ÜBERHOLT als Backups: (Guliashvili, Erevbenagie; Solange Arthur fehlt und Guliashvili OM r spielt, ist Erevbenagie erster Backup OM l (Entscheidung Jimmy, Datenstand 31.10.2027). ÜBERHOLT (Datenstand 31.10.2027): "verletzt seit 14.08.2027, Muskelanriss Oberschenkelrückseite" – Grüll steht in den 6 Spielen 09.10.–30.10.2027 wieder auf OM l; Genesungsdatum nicht erfasst) | Halbraumflügel (UI HFl; Langname ist unsere Lesart, Jimmy hat der Eintragung als Halbraumflügel am 23.02.2028 zugestimmt). ÜBERHOLT: Inverser Außenstürmer | Mitarbeitender Außenspieler (M l im 4-4-1-1, Standard seit 19.02.2028). ÜBERHOLT (4-2-3-1): Mitarbeitender Flügelspieler. Verlauf siehe "Stand 4-4-1-1" |
+| ST | Ilenikhena (2. Manneh, 3. Kaars laut Planungsansicht 23.02.2028 und F9). ÜBERHOLT: Manneh Stamm (Kaars Backup/Joker; seit 04.09.2027, Entscheidung Jimmy. EL: Kaars nicht für die UEFA Europa League registriert (Stand 20.10.2027) → dort kein Kaars-Joker; ST-Option hinter Manneh ist Topp, für die EL registriert) | Halbraumstürmer | Mittelstürmer (Standard) |
 
-Idee mit Ball: links Überladung (Grüll innen, Ndiaye außen), rechts Breite über den Flügelspieler (Arthur), Keidel rückt innen neben Lynen; Seitenwechsel auf den freien rechten Flügel. Chuki kommt kurz, der Stürmer (seit 04.09.2027 Manneh, vorher Kaars) läuft in die Schnittstelle, Stage spät in den Strafraum.
+Hinweis 19.02.2028: Die Positionsbezeichnungen OM r / OM l entsprechen im Standard 4-4-1-1 den Positionen M r / M l.
+
+Hinweis 23.02.2028: Guliashvili, Stark, Pieper, Agu und Topp stehen nicht in der Planungsansicht 23.02.2028; Grund nicht bekannt. Ältere Nennungen als Backups (Tabellen, Schalter, Ausweichpläne) sind damit nicht neu bestätigt.
+
+Idee mit Ball, Stand 23.02.2028 (nur gesetzte Rollen, Zusammenspiel nicht neu formuliert und nicht getestet): links Grüll Halbraumflügel mit Ndiaye als Flügelverteidiger, rechts Gulliksen Flügelspieler mit Arthur als Außenverteidiger (Umstellung noch nicht per Screenshot bestätigt); Chuki Vorgeschobener Spielmacher, Ilenikhena Halbraumstürmer, Stage Box-to-Box-Spieler, Lynen Defensiver Mittelfeldspieler.
+
+ÜBERHOLT (23.02.2028): Idee mit Ball: links Überladung (Grüll innen, Ndiaye außen), rechts Breite über den Flügelspieler (Arthur), Keidel rückt innen neben Lynen; Seitenwechsel auf den freien rechten Flügel. Chuki kommt kurz, der Stürmer (seit 04.09.2027 Manneh, vorher Kaars) läuft in die Schnittstelle, Stage spät in den Strafraum.
+
+### ÜBERHOLT / BEENDET (30.07.2028, ohne Auswertung): Auswärtstest 4-4-1-1 (Entscheidung Jimmy 17.07.2028)
+Beendet durch Entscheidung Jimmy 30.07.2028: light gilt daheim und auswärts. Hebel, Ziele und Prüftermin unten gelten nicht mehr; ob einzelne Hebel (z. B. Defensive Ecken, offen) für light relevant werden, ist nicht beschlossen. "Standard" in diesem Abschnitt meint das 4-4-1-1.
+
+Gilt nur auswärts; Heim bleibt Standard. 4-1-3-2 gegen ballstarke Topgegner bleibt unberührt. Protokoll: log.md, Eintrag 2028-07-17 (Taktik).
+
+| Hebel | Änderung auswärts | Stand |
+|---|---|---|
+| a) Rechter Sechser ohne Ball | Abschirmender Sechser statt Pressender Sechser | beschlossen |
+| b) Mentalität | Beginn Vorsichtig, Öffnen auf Ausgewogen nach Bedarf; spätestens Halbzeit prüfen (Vorschlag Assistenz) | beschlossen |
+| c) Defensive Ecken | neu zuteilen | offen |
+
+| Kennzahl (Ø je Spiel, wenn nicht anders genannt) | Basis BL 2027/28 auswärts | Ziel (Vorschlag Assistenz) | Quelle Basis |
+|---|---|---|---|
+| Gegnerschüsse nach Standards | 5,5 (daheim 3,2) | <= 3,5 | Mitschnitte, 15 auswärts, eigene Zählung |
+| Mittelfeldverluste mit Gegenschuss <= 15 s | 2,3 (daheim 1,2) | <= 1,5 | Mitschnitte, eigene Zählung |
+| Gegentore 1. Halbzeit | Tore 0,47 : 0,67 | zusammen <= 2 (über 5 Spiele) | Mitschnitte, eigene Zählung |
+| xG gegen | 1,35 (xG für 1,18; 17 Spiele) | <= 1,10 | log.md |
+| Zur Einordnung (ohne Ziel) | 1,41 Punkte, Ecken gegen 8,9 | – | log.md |
+
+Prüftermin: nach 5 Auswärts-Pflichtspielen 2028/29 im 4-4-1-1.
+
+### ÜBERHOLT / BEENDET (17.07.2028, ohne Kriterium-Auswertung): Test 2028/29: 3-4-1-2 (Entscheidung Jimmy 15.07.2028)
+Slot Standard, Vorbereitung 2028/29. Mit Ball 3-4-1-2, ohne Ball 5-3-2, Mentalität Ausgewogen. Ersetzt für den Testzeitraum die Rollentabelle oben (4-2-3-1/4-4-1-1). Slot 2 (4-1-3-2) bleibt Plan B. Anlass laut log.md: Kadertiefe bei FV, ST, DM (Kader 15.07.2028); äußeres Mittelfeld nach Abgang Gulliksen/Medina dünn; Kopfballquote Team 42,8 % (Rang 18 BL 2027/28).
+
+| Position | 1. | Weitere | Rolle mit Ball | Rolle ohne Ball |
+|---|---|---|---|---|
+| TW | Hein (ÜBERHOLT: Reichert) | Reichert, Schlager (ÜBERHOLT: Hein, Schlager) | Ballspielender Torhüter | Libero-Torhüter (ÜBERHOLT: Torwart) |
+| IV r | Román | Pfeiffer (ÜBERHOLT: Gechter) | Spielaufbauender IV | Stoppender IV |
+| IV z | Gechter (ÜBERHOLT: Pfeiffer) | Pfeiffer, Schmetgens (ÜBERHOLT: Gechter, Schmetgens) | Innenverteidiger | Absichernder IV |
+| IV l | Córdoba | Ndiaye (als Hinterlaufender Halbraumverteidiger) | Halbraumverteidiger | Stoppender Halbraumverteidiger (im F9 15.07.2028 stand Stoppender IV: Versehen laut Jimmy, wird im Spiel zurückgestellt) |
+| FV r | Pedrosa | Arthur, Keidel | Flügelverteidiger (ÜBERHOLT: Vorgeschobener Flügelverteidiger) | Flügelverteidiger |
+| FV l | Muheim (ÜBERHOLT: Oppie) | Oppie, Ndiaye (ÜBERHOLT: Muheim, Ndiaye) | Flügelverteidiger (ÜBERHOLT: Vorgeschobener Flügelverteidiger) | Flügelverteidiger |
+| DM l | Amatucci | Lynen, Keidel | Defensiver Mittelfeldspieler | Abschirmender Sechser |
+| DM r | Stage | Lynen, Escobar | Box-to-Box-Spieler | Pressender Sechser |
+| OM | Chuki | Manneh (als Zweiter Stürmer), Čović | Vorgeschobener Spielmacher | Mitarbeitender Zehner |
+| ST l/r | Guliashvili | Quetant (Zielspieler/MS), Musah (Knipser/MS), Grüll | Hängende Spitze | Mitarbeitender Mittelstürmer |
+| ST l/r | Manneh | wie oben | Knipser | Mittelstürmer |
+
+| Rollen-Score 1. Wahl (rollen.py/planer.py, DB-Stand Kader 15.07.2028, Basis Saison 2027/28) | Wert |
+|---|---|
+| Hein (BTW/LbTW) | 45 |
+| Reichert (Vergleich; ÜBERHOLT als 1. Wahl) | 81 |
+| Román | 65 |
+| Gechter (IV/AbIV) | 45 |
+| Pfeiffer (Vergleich; ÜBERHOLT als 1. Wahl) | 62 |
+| Córdoba | 63 |
+| Pedrosa | 58,9 (FV / FV, paar_gew; ÜBERHOLT: 70, altes Rollenpaar Vorgeschobener FV / FV) |
+| Muheim | 58,5 (FV / FV, paar_gew; ÜBERHOLT: 69, altes Rollenpaar Vorgeschobener FV / FV) |
+| Oppie (Vergleich; ÜBERHOLT als 1. Wahl) | 64,6 (FV / FV, paar_gew; ÜBERHOLT: 72, altes Rollenpaar Vorgeschobener FV / FV) |
+| Amatucci | 80 |
+| Stage | 62 |
+| Chuki | 73 |
+| Guliashvili | 91 |
+| Manneh | 79 |
+
+Besetzung TW, IV z, FV l entgegen Rollen-Score (Entscheidung Jimmy 15.07.2028). Quelle Besetzung: F9 20261128_120302/120305 (vor Testspiel Hertha H).
+
+Hinweis: Rollen laut F9 bestätigt; FV-Rolle mit Ball geklärt: Flügelverteidiger (Entscheidung Jimmy 15.07.2028, siehe log.md). ÜBERHOLT: FV nur als Kürzel ohne Angabe, ob Vorgeschobener FV (offen). ÜBERHOLT: Rollen im Spiel noch nicht eingestellt bzw. per Screenshot bestätigt. Die Halbraumverteidiger-Rollen setzen im Spiel die Dreierkette voraus.
+
+#### Teamanweisungen: Test 3-4-1-2 gegen bisherigen Standard
+Alle übrigen Anweisungen wie Standard (Abschnitt "Team-Instruktionen").
+
+| Einstellung | Test 3-4-1-2 | Bisheriger Standard |
+|---|---|---|
+| Mentalität | Ausgewogen | Ausgewogen (unverändert) |
+| Passspiel | Standard | Kürzer |
+| Tempo | Standard | Geringer |
+| Angriffsbreite | Breiter | Breiter (gleich) |
+| Offensives Umschalten | Konter (Test) | Standard |
+| Flankenstil | Ausgewogen; flach, wenn Guliashvili + Manneh vorn | Flache Flanken |
+| Standards rausholen / Ball im Spiel halten | Standards rausholen (Test) | Ball im Spiel halten |
+| Spielaufbau-Strategie | Pressing umgehen | Pressing umgehen (gleich) |
+| Spielaufbau TW (Ziel) | Innenverteidiger | Ausgewogen |
+| Fernschüsse | Vermeiden | Vermeiden (gleich) |
+| Pressinglinie | Mittlerer Block | Mittlerer Block (gleich) |
+| Pressingauslösung | Häufiger | Häufiger (gleich) |
+| Defensivlinie | Standard | Höher |
+| Defensives Umschalten | Standard | Standard (gleich) |
+| Gegnerische Flanken | Flanken verhindern | Flanken verhindern (gleich) |
+
+Messkriterium und Prüftermin: log.md, Eintrag 2028-07-15 (Taktik). Kurzfassung: nach 5 Pflichtspielen 2028/29 xG gegen Ø <= 1,10, Schüsse Ø >= 9,5 (2027/28: 9,0), Kopfballquote Team >= 45 % (Spielbericht/Kader-Export); sonst Slot 2 als Standard.
+
+### Besetzung 23.02.2028 (Entscheidungen Jimmy, vor Freiburg H 26.02.2028)
+Slot Standard (4-4-1-1). Zustimmung Jimmy 23.02.2028. Quelle Reihenfolge: Planungsansicht nach Gladbach; ST zusätzlich F9.
+
+| Position | 1. | Weitere | Rolle geändert |
+|---|---|---|---|
+| TW | Hein | Schlager | nein |
+| RV | Arthur (dauerhaft Stamm) | Keidel (Backup) | mit Ball Außenverteidiger statt Inverser Flügelverteidiger (noch nicht per Screenshot bestätigt); ohne Ball Pressender Außenverteidiger |
+| IV r | Gechter | Pfeiffer (Option gegen kopfballstarke Zielspieler seit 01.05.2028, siehe "Gegner-Schalter") | nein |
+| IV l | Córdoba | siehe Rollentabelle | nein |
+| LV | Ndiaye | Oppie | nein |
+| DM l | Lynen | Amatucci | nein |
+| DM r | Stage | Svanberg | nein |
+| M r (OM r) | Gulliksen | Erevbenagie | mit Ball Flügelspieler, ohne Ball Mitarbeitender Außenspieler |
+| M l (OM l) | Grüll | Medina | mit Ball Halbraumflügel statt Inverser Außenstürmer; ohne Ball Mitarbeitender Außenspieler |
+| OM z | Chuki | Yamamoto | nein |
+| ST | Ilenikhena | Manneh (2.), Kaars (3.) | nein |
+
+| Gegenprobe rollen.py (DB 25.01.2028, Paar-Score) | Wert |
+|---|---|
+| Arthur RV, mit Ball Inverser Flügelverteidiger | 35,3 |
+| Arthur RV, mit Ball Außenverteidiger | 48,6 |
+| Arthur RV, mit Ball Flügelverteidiger (nicht gewählt) | 64,2 |
+| Keidel RV, mit Ball Inverser Flügelverteidiger | 67,4 |
+| Gulliksen, mit Ball Flügelspieler (nur 283 Min.) | 73,2 |
+
+Messkriterium und Prüftermin: log.md, Eintrag 2028-02-23.
+
+### Test: Gechter auf IV r (Entscheidung Jimmy 25.01.2028)
+| Punkt | Inhalt |
+|---|---|
+| Änderung | Gechter auf IV r statt Pfeiffer. Rolle mit und ohne Ball (Innenverteidiger) und Instruktionen unverändert |
+| Dauer | 3 Pflichtspiele ab dem nächsten Spiel nach dem 25.01.2028. Pfeiffer währenddessen nicht Stamm, danach wird entschieden |
+| Messkriterien | Gechter in den 3 Spielen: keine Fehlerwertung 'PlayerErrorResponsibleForGoal'; Abstand bei Anspielen in den Gefahrenraum seiner Seite Median höchstens 8,0 m (SpielLogger, eigene Zählung). Kopfballquote beobachten, Marke >= 65 % ist ein Vorschlag der Assistenz (Saisonbasis Gechter 65,8, Pfeiffer 77,6) |
+| Parallel | Inoue (Yokohama FM) scouten: Scoutbericht zu Tempo und Kopfball |
+| Verlauf | Spiel 1 AZ (26.01.), Spiel 2 Hoffenheim (30.01.), Köln (05.02.) zählt nicht (Gechter RV, Pfeiffer IV r; Entscheidung Jimmy), Spiel 3 Marseille A (09.02.) |
+| Ergebnis | Keine Fehlerwertung in den 3 Spielen: erfüllt. Gefahrenraum Median 7,9 m (n=29, eigene Zählung; Ziel höchstens 8,0 m): knapp erfüllt, Marseille A allein 9,4 m (n=14). Kopfballquote (geprüft mit Kader-Export 01.05.2028, Saison 2027/28): Gechter 51/83 = 61,4 % in 2024 Min., Marke >= 65 % verfehlt; Pfeiffer 78/106 = 73,6 %; Bundesliga-IV ab 900 Min. (n=85, Suchexport, evtl. gefiltert) Median 65,5 % |
+| Entscheidung | Test abgeschlossen: Gechter ist Stamm auf IV r (Entscheidung Jimmy 19.02.2028). Nach der Kopfballprüfung bleibt Gechter Stamm; Option: gegen kopfballstarke Zielspieler Pfeiffer auf IV r, siehe "Gegner-Schalter" (Entscheidung Jimmy 01.05.2028) |
+| Protokoll | log.md, Einträge 2028-01-25 (Kader/Taktik), 2028-02-05, 2028-02-09 (Taktik/Kader), 2028-05-01 (Kader/Taktik) |
+
+### Test: Gechter als SpIV (Entscheidung Jimmy 26.02.2028; abgeschlossen 22.04.2028)
+| Punkt | Inhalt |
+|---|---|
+| Änderung | Standard-Slot: Gechter (IV r) mit Ball Spielaufbauender Innenverteidiger statt Innenverteidiger; ohne Ball unverändert Innenverteidiger. Ersetzt die Angaben zur Rolle mit Ball unter "Besetzung 23.02.2028" und "Test: Gechter auf IV r" |
+| Spiele | 5: Paderborn, Mainz, Frankfurt, Union (4-4-2-Versuch), Hertha |
+| Ergebnis | Pässe Gechter 265 von 273 (97 %, Ziel >= 90 %): erfüllt. Progressive Pässe Team Ø 45,8 (Ziel > 42): erfüllt. Verluste im eigenen Drittel: nicht gesondert ausgewertet |
+| Entscheidung | Gechter bleibt im Standard mit Ball SpIV (Zustimmung Jimmy 22.04.2028) |
+| Protokoll | log.md, Einträge 2028-02-26 und 2028-04-22 |
 
 ### Besetzung 04.09.2027 (Entscheidungen Jimmy, nach 3 BL-Spielen; Kader-Snapshot 250)
+Teilweise ÜBERHOLT (23.02.2028): Besetzung RV, OM r, OM l, OM z und ST siehe "Besetzung 23.02.2028".
 Rollen unverändert. Quelle Kader: DB Snapshot 250 (04.09.2027).
 
 | Slot | Stamm | Backups | Hinweis |
@@ -58,6 +282,10 @@ Begründung bis 2026/27 (Stand vor 21.11., Dinkçi rechts): Dinkçi bleibt als U
 Attribut-Δ (Tore/Saison ggü. 12er-Referenz; Purity-Test FM-Arena, FM27-Build 12.11., ein Verein/eine Taktik/Selbstangaben, linear gerechnet): Hein +4,4; Arthur +2,2; Pieper +2,0; Friedl +2,1; Ndiaye +2,1; Dinkçi +2,4; Hack +1,9; Grüll +2,5; Füllkrug +5,1; Chuki +0,5 (daher nur für Heim-Slot). Für DM bestätigt der Test nur Antritt, kein Δ. Sechser-/IV-Rollenwahl = Rollenlogik, kein Test-Beleg.
 
 ## Team-Instruktionen
+ÜBERHOLT als Standard (30.07.2028): Dieser Abschnitt (samt Schaltern und Ausweichplänen darunter) beschreibt den bisherigen Standard. Anweisungen des neuen Standards: "Teamanweisungen (light gegen Slot 2)". Die Defensivlinien-Regel gegen Angreifer mit Tempo >= 17 gilt auch für light (Entscheidung Jimmy 30.07.2028); ob die übrigen Schalter und Ausweichpläne für light gelten: offen.
+
+Geprüft 23.02.2028: Teamanweisungen mit und ohne Ball laut F9 (Exporte 20261127_101225_939 / 101228_514) identisch mit dem bisherigen Standard; keine Änderung.
+
 Stand: Entscheidung Jimmy 03.07.2027, neuer Standard ab Saisonvorbereitung 2027/28 (alle Werte gleichzeitig gesetzt). Evidenz: Rollenlogik + UI-Texte, nicht getestet. Katalog aller Stufen und UI-Texte: wissen/teamanweisungen.md. Die zwei am 03.07.2027 dokumentierten Abweichungen zwischen taktik.md und UI (Fernschüsse, Defensives Umschalten) sind mit dieser Vorgabe aufgelöst.
 
 ### Mentalität (immer zuerst festlegen, Regel Jimmy 03.07.2027)
@@ -92,7 +320,7 @@ Stand: Entscheidung Jimmy 03.07.2027, neuer Standard ab Saisonvorbereitung 2027/
 | Einstellung | Wert ab 2027/28 | Bis 2026/27 (UI 03.07.2027) |
 |---|---|---|
 | Pressinglinie | Mittlerer Block | Mittlerer Block (Paket B seit 05.12.2026; Gladbach/Pokal Hoffenheim Hohes Pressing) |
-| Defensivlinie | Höher; gegen Angreifer mit Tempo >= 17 Standard (Beschluss 01.07.2027, log.md) | Standard bis 30.06.2027 |
+| Defensivlinie | Höher; gegen Angreifer mit Tempo >= 17 Standard (Beschluss 01.07.2027, log.md; gilt auch im Slot 2, Entscheidung Jimmy 19.02.2028) | Standard bis 30.06.2027 |
 | Verhalten Defensivlinie | Ausgewogen | Ausgewogen |
 | Pressingauslösung | Häufiger | Standard |
 | Defensives Umschalten | Standard | Standard (UI) bzw. Neu formieren (taktik.md), Abweichung damit aufgelöst |
@@ -104,6 +332,8 @@ Stand: Entscheidung Jimmy 03.07.2027, neuer Standard ab Saisonvorbereitung 2027/
 Begründung Defensivlinie Höher (01.07.2027): IV Córdoba 15/15 und Pfeiffer 16/12 (Schnelligkeit/Antritt) auf bzw. über BL-Angreifer-Median 14/14; nicht höher, weil Hein 10/9, Herauslaufen 12 den Raum hinter der Kette begrenzt. Laut UI-Text anfälliger für direkte Steilpässe. Laut Match-Engine-Thread verschiebt "much deeper" nur ca. 1,5 m (aus FM-Community, für FM27 ungeprüft).
 
 ### Beobachtungs-Schalter (Gegenmittel, wenn das Muster in Testspielen/BL-Spielen auftritt; je Anlass nur einen ziehen)
+Hinweis 23.02.2028: Die personenbezogenen Angaben zur rechten Seite (Keidel Stamm-RV, Arthur auf OM r) sind ÜBERHOLT (Arthur RV, Gulliksen rechtes Mittelfeld). Neue Gegenmittel für die neue Besetzung sind nicht beschlossen.
+
 | Beobachtung | Gegenmittel |
 |---|---|
 | Ballverluste in der eigenen Hälfte | Passspiel zurück auf Standard |
@@ -149,6 +379,23 @@ Messkriterium (gegenball.py --seit <Datum 1. Spiel> --reihen 4-4-1-1; Abschnitte
 | Wächter: Gegnerpässe zwischen den Linien | 4–9 % | ≤ 9 % |
 | Wächter: Ballgewinne im vorderen Drittel | Ø 12 (8–23) | nicht unter 8 |
 
+#### Stand 4-4-1-1 (Entscheidung Jimmy 19.02.2028)
+Entschieden: 4-4-1-1 ersetzt das 4-2-3-1 als Standard ohne Ball. Mit Ball gilt der Stand laut log.md ab 26.01.2028 (4-4-1-1 mit und ohne Ball). Damit sind die Zeilen "Unverändert" und "Rückfall" oben überholt. Verlauf laut log.md, Positionen laut Spieldaten (saves/werder/data/spiele/):
+
+| Datum | Stand |
+|---|---|
+| 12.01.-19.01.2028 | Testspiele Augsburg, Karlsruher SC, Aston Villa: Zielwerte verfehlt (Flügel hinter Ball 37 % l / 35 % r, eigene <= 10 m 1,5 / 1,7, Gegenschüsse Flügel/Halbraum aus Ballbesitz Ø 4,3). Laut Kriterium zurück auf 4-2-3-1 ohne Ball; Entscheidung dazu damals offen (log.md 2028-01-12) |
+| 23.01.2028 | RB Leipzig: Test ohne Ball 4-1-4-1 (Entscheidung Jimmy), 4-4-1-1-Test damit beendet |
+| 26.01.2028 | AZ: 4-4-1-1 ohne Ball und auch mit Ball (Entscheidung Jimmy; Ziel: Flügelspieler agieren tiefer). Ohne Ball laut F9: Mitarbeitender Außenspieler auf M l / M r, Mitarbeitender Zehner, Abschirmender Sechser, Pressender Sechser |
+| nach AZ | 4-4-1-1 mit und ohne Ball bleibt gegen Hoffenheim (Entscheidung Jimmy). 4-1-4-1-Test nach Spiel 1 von 3 ausgesetzt |
+| 30.01.2028 | Hoffenheim: 4-4-1-1 mit und ohne Ball. AZ + Hoffenheim (eigene Zählung): Flügel hinter Ball 37 % l / 38 % r (Ziel 45, nicht erreicht), eigene <= 10 m 1,7 / 1,6 (Ziel 2,0, nicht erreicht), vor die Kette 13,7 % / 14,2 % (erreicht), Stürmer Mitspieler <= 15 m 3,3 / 2,55 (erreicht) |
+| 05.02.-16.02.2028 | Köln, Marseille A, Hamburg, Marseille H: Spieldaten führen die Flügel mit Ball auf M l / M r. Die Form ohne Ball ist für diese Spiele in log.md nicht festgehalten |
+| 19.02.2028 | Dortmund mit Slot 2; Entscheidung 4-4-1-1 als Standard |
+
+ÜBERHOLT (23.02.2028, Rollen mit Ball siehe Rollentabelle und "Besetzung 23.02.2028"): Nicht dokumentiert: beschlossene Rollen mit Ball auf M l / M r (Spieldaten: M r Kürzel FL, M l ohne Kürzel). Die Rollen mit Ball in der Rollentabelle sind deshalb nicht geändert.
+
+Messkriterium Standard (Vorschlag Assistenz, log.md 2028-02-19): xG gegen im Schnitt <= 1,30 in den nächsten 5 BL-Spielen im Standard nach dem 19.02.2028 (Spielbericht).
+
 ### Hebel-Optionen (Auswahl im Spiel)
 | Hebel | Optionen |
 |---|---|
@@ -171,13 +418,16 @@ Einträge mit "Bis 2026/27" beziehen sich auf alte Rollen/Spieler (Dinkçi, Weis
 | LSK Hansa (A), DFB-Pokal 28.10.2026 (Oberliga Niedersachsen, häufigste Formation 5-2-3 DM Breit) | Beschlossen von Jimmy (27.10.2026), gesetzt für 'Nächstes Spiel': Test der proaktiven Variante mit zwei Hebeln: Pressinglinie = Hohes Pressing (statt Mittlerer Block) und Weiser statt Chuki auf der Zehn (Weiser ist Starspieler und soll häufiger spielen). Rotation: Itten, Wójcik, Svanberg. Der Arthur-Test (Pressender Außenverteidiger) ist auf das nächste Bundesliga-Spiel verschoben. Spiel getrennt auswerten: unterklassiger Gegner (Oberliga), Werte nicht mit Bundesliga-Spielen vergleichbar. Messkriterium qualitativ: Position von Itten relativ zur Kette, Wirkung des Pressings (PPDA, Referenz 15,70 und 12,00). Siehe log.md, Eintrag 2026-10-27. |
 | Frankfurt (A), 05.12.2026 | Kein weiterer Hebel. Setup: Mittlerer Block (Standard, Paket B) gewollt wegen Tempo vorn. Profil und Begründung siehe Abschnitt "Gegner Frankfurt (A), 05.12.2026" unten |
 | Schalke (A), 13.01.2027 | Profil: 14. Platz, Trainer Muslic, 3-4-2-1 (Bericht 5-2-2-1), Gosens links Wingback greift unsere rechte Seite an, Dina Ebimbe (Antritt 13-17) greift Ndiaye an; Džeko (40) Kopfball 16-20; Dreierkette langsam; Ecken 15 von 15 auf den kurzen Pfosten (0 Tore). Entscheidung Jimmy (12.01.): Weiser rechts statt Dinkçi, ohne Ball mit Rückarbeit (laut Option Mitarbeitender Flügelspieler, im Spiel zu bestätigen); Stage statt Svanberg rechter Sechser, mit Ball B2B, ohne Ball "DM" (UI-Abkürzung) statt Fl6 (im Spiel zu bestätigen). Rest Paket B unverändert. Option A (Dinkçi Mitarbeitender Flügelspieler) nicht gewählt, Rat "Gosens pressen" nicht übernommen. Zwei Änderungen rechts, nur als Paket auswertbar; Messkriterium Gegentore über rechts pro BL-Spiel, nach 3 BL-Spielen (siehe log.md, Eintrag 2027-01-12). Rollentabelle bewusst nicht geändert |
-| Angreifer mit Tempo >= 17 (z. B. Bayern/Davies 19/19, Leverkusen/Moreira 17/16, Frankfurt/Knauff 17/16, Mainz/Becker 18/13, Paderborn/Philippe 18/14; Scouting-Spannen) | Defensivlinie zurück auf Standard (Entscheidung Jimmy 01.07.2027). Gilt auch bei Einwechslung: kommt ein solcher Angreifer rein, Defensivlinie sofort auf Standard (Entscheidung Jimmy 30.10.2027; Anlass Mainz A 30.10.2027, 2:2: Becker 18/13 eingewechselt, 89' Ausgleich nach Konter mit früher Flanke, Becker zu schnell für den schlecht positionierten Pfeiffer, Linie war nicht umgestellt) |
+| Angreifer mit Tempo >= 17 (z. B. Bayern/Davies 19/19, Leverkusen/Moreira 17/16, Frankfurt/Knauff 17/16, Mainz/Becker 18/13, Paderborn/Philippe 18/14; Scouting-Spannen) | Defensivlinie zurück auf Standard (Entscheidung Jimmy 01.07.2027). Gilt auch bei Einwechslung: kommt ein solcher Angreifer rein, Defensivlinie sofort auf Standard (Entscheidung Jimmy 30.10.2027; Anlass Mainz A 30.10.2027, 2:2: Becker 18/13 eingewechselt, 89' Ausgleich nach Konter mit früher Flanke, Becker zu schnell für den schlecht positionierten Pfeiffer, Linie war nicht umgestellt). Gilt auch im Slot 2 "4-1-3-2 BTN Konter" (Entscheidung Jimmy 19.02.2028). Gilt auch für den Standard "4-1-3-2 BTN Konter light" (Entscheidung Jimmy 30.07.2028) |
+| Kopfballstarker Zielspieler beim Gegner | Option: Pfeiffer statt Gechter auf IV r (Entscheidung Jimmy 01.05.2028; Gechter bleibt Stamm). Auslöser entscheidet Jimmy je Gegner, keine feste Schwelle. Rolle Pfeiffer mit Ball nicht festgelegt (offen). Noch nicht getestet; Messkriterium (Vorschlag Assistenz) siehe log.md, Eintrag 2028-05-01 |
 | Historisch: Wettbewerb UEFA Europa League (Test 08.09.-09.10.2027, Entscheidung Jimmy; Bundesliga blieb Ausgewogen, damit der Tempo-Test sauber blieb). Seit 09.10.2027 Standard in allen Wettbewerben, siehe Ohne Ball | Gegnerische Flanken = Flanken verhindern (UI: "Außenspieler attackieren. Flanken an der Quelle verhindern."; Risiko laut UI: Zentrum weniger abgesichert). Begründung, Straßburg (A), 08.09.2027, 2:2 (Szenen-Screenshots): 0:1 (8', Panichelli nach Reyna): Nanasi im Mittelfeld ca. 3 s ohne Gegenspieler, Steilpass auf Reyna, Pfeiffer geht mit nach außen, Rückpass in den Fünfer, Córdoba allein (Drehung/Stellungsfehler), Arthur (OM r) im Zentrum statt außen. 0:2 (20', Reyna nach Høgsberg): Manneh (OM l) und Lynen laufen Diop zentral an, linker Flügel leer, Høgsberg läuft frei die Linie runter, Lynen (Gelb) begleitet nur, Flanke, Reyna im Fünfer. Muster: Ball außen/Halbraum ohne Druck, Flanke/Rückpass in den Strafraum. Vermutung (Rollenlogik, ungetestet): Pressingauslösung Häufiger zieht die Flügel zum Ball nach innen. Personal: Manneh nicht auf OM l (Deckung 6, Key ohne Ball 11,0), links Guliashvili/Erevbenagie; Lynen mit Gelb ggf. früh wechseln (Amatucci/Stark); dass Gelb das Zweikampfverhalten dämpft, ist aus FM24, für FM27 ungeprüft. Vermerk "wirkt nur im Tiefen Block" widerlegt (Option im Mittleren Block auswählbar, UI-Screenshots 03.07.2027); Wirkung im Mittleren Block: im Spiel beobachten (Flügel/AV attackieren Flankengeber früher?). Messkriterium und Prüftermin: log.md, Eintrag 2027-09-08 (Taktik) |
 | Bis 2026/27: Tiefer Block, Heim | Pressinglinie höher; Chuki für Hack als Vorgeschobener Spielmacher, Svanberg für Reis |
 | Bis 2026/27: Favorit, Auswärts | Mentalität Ausgewogen, Tempo nur beim Umschalten; Lynen + Reis |
 | Bis 2026/27: Hohes Pressing gegen uns | Keine Änderung nötig (Torhüter, IV, Zielspieler spielen schon direkt) |
 
 ### Ausweichpläne Offensive (Entscheidung Jimmy, 07.07.2027)
+Hinweis 23.02.2028: Angaben zur Besetzung (Manneh/Kaars Sturm, Arthur auf OM r, Keidel RV, Medina auf der Zehn, Guliashvili und Topp als Optionen) sind Stand vor dem 23.02.2028 und ÜBERHOLT bzw. nicht neu bestätigt; die Pläne wurden nicht neu beschlossen.
+
 Anlass: Gegner nimmt Chuki aus dem Spiel (gegnerische Sechser stören gut). Evidenz: Rollenlogik + Key-Attribute aus config/rollen_attribute.yaml (FM26-Quelle, laut Jimmy 1:1 FM27), nicht getestet. Je Anlass nur einen Plan ziehen.
 
 | Plan | Änderung | Idee | Key-Attribute / Daten | Risiko / Preis |
@@ -242,6 +492,81 @@ Quelle: Kader-Export 2027-07-01_kader.csv, DB Snapshot 246 (Schnelligkeit/Antrit
 | Linie | Wie Standard: eine Stufe über Standard (Begrenzung Hein) |
 | Offen | Formation vorn (3-4-3 oder 3-5-2, beide in config/formationen.yaml); Rollenpaare mit/ohne Ball; Rollen-Fit (rollen.py hat noch keine Minuten der neuen Saison) |
 | Status | Nicht beschlossen, Viererkette bleibt Standard |
+
+## Slot 2: 4-1-3-2 BTN Konter
+Stand 30.07.2028: Neuer Standard ist die Variante "4-1-3-2 BTN Konter light" (eigener Abschnitt oben). Slot 2 selbst bleibt unverändert dokumentiert. Einsatzzweck bestätigt (Entscheidung Jimmy 30.07.2028): weiter gegen ballstarke Topgegner, z. B. Bayern, Leverkusen, Dortmund. Die Verweise auf "Standard" und "4-4-1-1 bleibt Standard" in diesem Abschnitt meinen den Stand vor dem 30.07.2028.
+
+Name wie im Spiel (UI-Slot 2). Zweite Taktik: bleibt und wird künftig immer wieder genutzt (Entscheidung Jimmy 19.02.2028); der Standard wird dadurch nicht abgelöst. Quelle: log.md, Eintrag 2028-02-19 (Taktik); F9-Exporte Taktikbildschirm 20261127_025205 / 025210 / 025214. Neuer Stand 02.04.2028 (Zustimmung Jimmy: "Ja, als neuen Stand"): Tempo Standard, TW mit Ball Torwart, Besetzung aktualisiert; Beleg: Screenshots Taktikansicht mit/ohne Ball 02.04.2028, Spiel Leverkusen A 01.04.2028 mit diesen Änderungen. Die Abschnitte "Team-Instruktionen", Schalter und Ausweichpläne oben beziehen sich auf den Standard; ausgenommen die Tempo-Regel zur Defensivlinie, die auch hier gilt.
+
+### Mentalität (Slot 2)
+| Einstellung | Wert |
+|---|---|
+| Mentalität | Ausgewogen |
+
+### Besetzung und Rollen (Slot 2)
+Stand: Taktikansicht 02.04.2028; Rollen außer TW mit Ball unverändert (laut Screenshots bestätigt). ÜBERHOLT: Taktikansicht nach Dortmund H (19.02.2028). Von Jimmy bestätigte Langnamen der neuen Kürzel: W8 = Weiter Achter, Pr8 = Pressender Achter, Ak6 = Abkippender Sechser, AUS = Ausweichender Umschaltstürmer; MS = Mittelstürmer.
+
+| Position | Spieler | Mit Ball | Ohne Ball |
+|---|---|---|---|
+| TW | Hein | Torwart (TW). ÜBERHOLT: Ballspielender Torhüter (BTW) | Libero-Torhüter (LbTW) |
+| RV | Arthur | Außenverteidiger (AV) | Außenverteidiger (AV) |
+| IV r | Gechter | Spielaufbauender Innenverteidiger (SpIV) | Innenverteidiger (IV) |
+| IV l | Córdoba | Innenverteidiger (IV) | Innenverteidiger (IV) |
+| LV | Oppie (ÜBERHOLT: N'Diaye) | Außenverteidiger (AV) | Außenverteidiger (AV) |
+| DM | Lynen | Abkippender Sechser (Ak6) | Defensiver Mittelfeldspieler (DM) |
+| Mitte rechts | Gulliksen (ÜBERHOLT: Yamamoto) | Weiter Achter (W8) | Pressender Achter (Pr8) |
+| Mitte zentral | Chuki; in Leverkusen A 01.04.2028 Yamamoto (ÜBERHOLT: Gulliksen) | Offensiver Mittelfeldspieler (OM) | ZM |
+| Mitte links | Stage (ÜBERHOLT: Medina) | Weiter Achter (W8) | Pressender Achter (Pr8) |
+| ST l | Grüll (ÜBERHOLT: Ilenikhena) | Mittelstürmer (MS) | Ausweichender Umschaltstürmer (AUS) |
+| ST r | Ilenikhena (ÜBERHOLT: Manneh) | Mittelstürmer (MS) | Ausweichender Umschaltstürmer (AUS) |
+
+Seitenzuordnung der Stürmer (Grüll links, Ilenikhena rechts) laut Spieldaten Leverkusen A 01.04.2028.
+
+### Teamanweisungen (Slot 2 gegen Standard)
+| Einstellung | Slot 2 | Standard | Unterschied |
+|---|---|---|---|
+| Mentalität | Ausgewogen | Ausgewogen | nein |
+| Passspiel | Standard | Kürzer | ja |
+| Tempo | Standard (seit 02.04.2028; ÜBERHOLT: Höher) | Geringer | ja |
+| Angriffsbreite | Standard | Breiter | ja |
+| Offensives Umschalten | Konter | Standard | ja |
+| Kreative Freiheit | Ausgewogen | Ausgewogen | nein |
+| Zeitspiel | Seltener | Seltener | nein |
+| Standards rausholen / Ball im Spiel halten | Ball im Spiel halten | Ball im Spiel halten | nein |
+| Geduld | Standard | Standard | nein |
+| Fernschüsse | Vermeiden | Vermeiden | nein |
+| Flankenstil | Ausgewogen | Flache Flanken | ja |
+| Dribbling | Ausgewogen | Ausgewogen | nein |
+| Unterstützende Läufe | Ausgewogen | Hinterlaufen / Vorderlaufen Ausgewogen | nein |
+| Aufbauspiel | Ausgewogen | Ausgewogen | nein |
+| Pass-Aufnahme | Ausgewogen | Ausgewogen | nein |
+| Spielaufbau-Strategie | Durch Pressing spielen | Pressing umgehen | ja |
+| Abstöße | Gemischt | Gemischt | nein |
+| Spielaufbau TW (Geschwindigkeit) | Ausgewogen | Ausgewogen | nein |
+| Spielaufbau TW (Ziel) | Innenverteidiger | Ausgewogen | ja |
+| Pressinglinie | Mittlerer Block | Mittlerer Block | nein |
+| Defensivlinie | Höher; gegen Angreifer mit Tempo >= 17 Standard | Höher; gegen Angreifer mit Tempo >= 17 Standard | nein |
+| Verhalten Defensivlinie | Weiter zurückziehen | Ausgewogen | ja |
+| Pressingauslösung | Seltener | Häufiger | ja |
+| Defensives Umschalten | Gegenpressing | Standard | ja |
+| Tackling | Standard | Standard | nein |
+| Torwart – Spielaufbau kurz | Ja | kein Eintrag unter diesem Wortlaut | nicht verglichen |
+| Pressingfalle | Ausgewogen | Ausgewogen | nein |
+| Gegnerische Flanken | Ausgewogen | Flanken verhindern | ja |
+
+### Evidenz und Messkriterium (Slot 2)
+| Punkt | Inhalt |
+|---|---|
+| Einsatzzweck (Entscheidung Jimmy 08.04.2028) | Gegen starke Gegner mit viel Ballbesitz (z. B. Bayern, Leverkusen, Dortmund); 4-4-1-1 bleibt Standard |
+| Evidenz bisher | Test vom 19.02.2028 abgeschlossen, siehe "Ergebnis Test". Davor: Dortmund (H), 19.02.2028, 2:2, xG 1,74 : 1,70 (Spielbericht; zählt nicht zum Test, der danach beginnt). Spiele des Tests siehe "Ergebnis Test". ÜBERHOLT: nur ein Spiel (Dortmund) |
+| Messkriterium neu (Vorschlag Assistenz, ab 08.04.2028) | Nächste 3 Spiele mit 4-1-3-2: xG für Ø >= 1,31 und xG gegen Ø <= 1,49 |
+| Prüftermin neu | Nach 3 Spielen mit 4-1-3-2 nach dem 08.04.2028 |
+| ÜBERHOLT: Messkriterium Test 19.02. (Vorschlag Assistenz, log.md) | Über die nächsten 3 Pflichtspiele mit dieser Taktik: xG für Ø >= 1,31 und xG gegen Ø <= 1,49 (Spielbericht) |
+| ÜBERHOLT: Prüftermin Test 19.02. | Nach 3 Pflichtspielen mit 4-1-3-2 nach dem 19.02.2028 |
+| Ergebnis Test (abgeschlossen 08.04.2028; Spielbericht, xG für : gegen) | Spiel 1 Mönchengladbach A 23.02.2028: 1,36 : 1,58. Spiel 2 Leverkusen A 01.04.2028: 0,64 : 1,14. Spiel 3 Bayern H 08.04.2028: 3:1, 1,92 : 0,77. Schnitt über 3 Spiele: xG für 1,307 (Ziel >= 1,31: um 0,003 verfehlt, auf zwei Stellen gerundet 1,31), xG gegen 1,16 (Ziel <= 1,49: erfüllt). 2 Siege, 1 Remis. Die 3 Spiele liefen mit zwei Versionen (Spiel 1 vor, Spiel 2 mit dem Stand vom 02.04.2028) |
+| ÜBERHOLT: Zwischenstand nach 2 Spielen | Spiel 1 Mönchengladbach A 23.02.2028: 1,36 : 1,58. Spiel 2 Leverkusen A 01.04.2028: 0,64 : 1,14 (mit Tempo Standard und TW mit Ball Torwart; zählt laut Jimmy). Schnitt nach 2 Spielen 1,00 : 1,36 (Ziel für >= 1,31, gegen <= 1,49). Ein Spiel offen |
+| Defensivlinien-Regel (Vorschlag Assistenz, log.md 2028-02-19) | In Spielen mit Angreifer Tempo >= 17 kein Gegentor nach Lauf hinter die Kette (SpielLogger, eigene Zählung); Prüfung zusammen mit den 3 Pflichtspielen |
+| ÜBERHOLT: Nicht festgelegt | Anlässe bzw. Gegnertypen für den Einsatz dieser Taktik (festgelegt am 08.04.2028, siehe "Einsatzzweck") |
 
 ## Test: Torgefahr Phase 1 (Paket A Gladbach, Paket B ab Frankfurt)
 Aufteilung (Entscheidung Jimmy, 05.12.2026):
@@ -468,9 +793,9 @@ Stand 03.07.2027 (Entscheidung Jimmy): Rollen und Teamanweisungen sind als neuer
 |---|---|---|
 | Ballbesitz | Ballbesitz mit etwas Pressing, realistisch moderat (Richtwert ca. 50 %) | Basis 2026/27: Ø 45,0 % Ballbesitz in 10 BL-Spielen (17.10.2026-09.01.2027, DB team_matches; spätere Spiele fehlen in der DB). Analyse 01.-03.07.: Ballsicherheit des Kaders unter BL-Median, Engpass ist der Aufbau aus der Tiefe; Pressing im Mittelfeld stark (Stage, Reis, Svanberg 88.-97. Perzentil). Deshalb moderat, nicht Dominanz |
 | Mentalität | Ausgewogen; Kontrolliert-offensiv bei Bedarf im Spiel, nicht pauschal (seit 09.10.2027; vorher Option "Heim gegen Schwächere") | Entscheidung Jimmy 03.07.2027, angepasst 09.10.2027 |
-| Bewegung | Gegenläufige Bewegungen und schnelle Flankenwechsel: links Überladung (Grüll innen, Ndiaye außen), rechts Breite (Flügelspieler Arthur) + Keidel innen neben Lynen (seit 06.07.2027; vorher Arthur als RV); Seitenwechsel auf den freien rechten Flügel; Chuki kommt kurz, Kaars in die Schnittstelle, Stage spät in den Strafraum | Absicht Jimmy; keine eigene UI-Anweisung für Seitenwechsel, umgesetzt über Rollen + Angriffsbreite Breiter, Passspiel Kürzer, Flache Flanken. Seitenwechsel nicht messbar (kein Feld in DB) |
+| Bewegung | ÜBERHOLT in Besetzung und Rollen (23.02.2028, siehe "Besetzung 23.02.2028"): Gegenläufige Bewegungen und schnelle Flankenwechsel: links Überladung (Grüll innen, Ndiaye außen), rechts Breite (Flügelspieler Arthur) + Keidel innen neben Lynen (seit 06.07.2027; vorher Arthur als RV); Seitenwechsel auf den freien rechten Flügel; Chuki kommt kurz, Kaars in die Schnittstelle, Stage spät in den Strafraum | Absicht Jimmy; keine eigene UI-Anweisung für Seitenwechsel, umgesetzt über Rollen + Angriffsbreite Breiter, Passspiel Kürzer, Flache Flanken. Seitenwechsel nicht messbar (kein Feld in DB) |
 | Defensivlinie | Höher, gegen Angreifer mit Tempo >= 17 Standard | log.md 2027-07-01 |
-| Formation | 4-2-3-1 mit Doppelsechs | |
+| Formation | 4-4-1-1 mit Doppelsechs (Entscheidung Jimmy 19.02.2028, siehe "Stand 4-4-1-1"). ÜBERHOLT: 4-2-3-1 mit Doppelsechs | |
 | Doppelsechs | Lynen: Defensiver Mittelfeldspieler / Abschirmender Sechser (hält). Stage: Box-to-Box-Spieler / Pressender Sechser (presst, spät in den Strafraum) | Laut wissen/rollen.md: ein Sechser presst, einer hält (Paarungshinweis der Quelle, aus FM26, für FM27 ungeprüft). Vorher Option "Testpaket 2", jetzt beschlossen |
 | Zehn (OM z) | Chuki: Vorgeschobener Spielmacher / Mitarbeitender Zehner | Entscheidung Jimmy 03.07.2027, Begründung unten |
 | ST | Halbraumstürmer / Mittelstürmer (Standard). Zielspieler (Füllkrug-Idee) entfällt. Besetzung seit 04.09.2027: Manneh Stamm, Kaars Backup/Joker (Entscheidung Jimmy) | Entscheidung Jimmy 03.07.2027; Rollenlogik: Lauf in die Schnittstelle statt Ankerpunkt für lange Bälle. ÜBERHOLT (04.09.2027): Begründung für Kaars als Stamm-ST vom 03.07.2027 |
@@ -487,6 +812,7 @@ Stand 03.07.2027 (Entscheidung Jimmy): Rollen und Teamanweisungen sind als neuer
 | Rotation | Medina (25, M (RZ)/OM (Z), Neuzugang, Kader-Snapshot 249; Entscheidung Jimmy 17.07.2027): erste Rotation/Backup hinter Chuki, nicht als Option auf der Sechs. Evidenz: Key-Attribute Vorgeschobener Spielmacher Ø 13,9, Mitarbeitender Zehner Ø 13,0, keins < 12 (config/rollen_attribute.yaml, FM26-Quelle, laut Jimmy 1:1 FM27); keine Leistungsdaten in der DB (Brasileirão 2027: 231 Min.), Fit im Spiel offen. Danach Svanberg (kein kreativer Zehner: Schlüsselpässe 14., xA 19. Perzentil). Externes Ziel Skyttä (log.md 2027-07-03): erledigt durch Medina |
 
 ### Besetzung RV/OM r (Entscheidung Jimmy, 06.07.2027)
+ÜBERHOLT (23.02.2028): Arthur ist RV (Keidel Backup), Gulliksen rechtes Mittelfeld, RV mit Ball Außenverteidiger; siehe "Besetzung 23.02.2028". Der Text bleibt als Verlauf stehen.
 | Punkt | Inhalt |
 |---|---|
 | Entscheidung | OM r: Arthur (vorher RV). RV: Keidel. Rollen unverändert (RV Inverser Flügelverteidiger / Pressender AV; OM r Flügelspieler / Mitarbeitender Flügelspieler) |
@@ -567,7 +893,7 @@ Kompakter Mittelblock, schnelles direktes Umschalten über die schnellen Flügel
 - Defensive Ecken, Stand 30.10.2027 (Entscheidung Jimmy 30.10.2027; ersetzt die Stände 05.12.2026 und 01.11.2026 unten). Größen: db/fm27.sqlite player_info.groesse, Snapshot 250 vom 04.09.2027. Werte = Kopfballtechnik/Sprunghöhe/Kraft.
   | Gruppe / Anweisung | Spieler |
   |---|---|
-  | Kopfballstarke Verteidiger: Manndeckung (stärkster Kopfballer) | Pfeiffer (197 cm, 15/17/16; Konzentration 11) |
+  | Kopfballstarke Verteidiger: Manndeckung (stärkster Kopfballer) | Pfeiffer (197 cm, 15/17/16; Konzentration 11). Seit 19.02.2028 nicht Stamm (Gechter Stamm IV r), Zuteilung für Spiele ohne ihn offen |
   | Kopfballstarke Verteidiger: Manndeckung (zweitstärkster) | Córdoba (189, 14/15/16) |
   | Raumdeckung Fünfmeterraum (Zentrum) | Stage (187, 15/15/14) |
   | Raumdeckung Fünfmeterraum (Kurzer Pfosten) | Lynen (185, 11/12/14; Stellungsspiel 15, Antizipation 16) |

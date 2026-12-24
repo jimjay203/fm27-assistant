@@ -50,6 +50,7 @@ def test_taktik_drift(tmp_path):
     assert stand.taktik_drift(md, yml)
     os.utime(yml, (9000, 9000))
     assert stand.taktik_drift(md, yml) is None
+    assert "fehlt" in stand.taktik_drift(md, tmp_path / "gibtsnicht.yaml")
 
 
 def test_kontext_und_log(tmp_path):

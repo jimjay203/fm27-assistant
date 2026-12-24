@@ -1,0 +1,99 @@
+# Automatisch aus F9-Export 20261127_173912_974.json und SpielLogger-Mitschnitt 2028-04-08_fc-bayern.jsonl.gz
+datum: 2028-04-08
+gegner: FC Bayern
+ort: H
+wettbewerb: Bundesliga
+taktik_slot: 4-1-3-2 BTN Konter
+werte:
+  tore:
+  - '3'
+  - '1'
+  ballbesitz:
+  - '42'
+  - '58'
+  schuesse:
+  - '13'
+  - '7'
+  schuesse_aufs_tor:
+  - '5'
+  - '4'
+  xg:
+  - 1,92
+  - 0,77
+  ppda:
+  - 16,00
+  - 13,18
+  grosschancen:
+  - '1'
+  - '1'
+  ecken:
+  - '6'
+  - '5'
+  prog_paesse:
+  - '49'
+  - '69'
+  passquote:
+  - '86'
+  - '87'
+  flankenquote:
+  - '22'
+  - '21'
+  fouls:
+  - '14'
+  - '12'
+  gelb:
+  - '4'
+  - '3'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '121'
+  - '124'
+  notenschnitt:
+  - 7,2
+  - 6,6
+aufstellung:
+- slot: TW
+  spieler: Hein
+  uid: 28121290
+  rolle: TW
+- slot: RV
+  spieler: Arthur
+  uid: 2000073449
+  rolle: AV
+- slot: IV r
+  spieler: Pfeiffer
+  uid: 91184447
+  rolle: IV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+- slot: LV
+  spieler: N'Diaye
+  uid: 12083698
+  rolle: AV
+- slot: DM
+  spieler: Lynen
+  uid: 18096574
+- slot: M zr
+  spieler: Amatucci
+  uid: 2000025303
+- slot: M z
+  spieler: Chuki
+  uid: 2000139344
+  rolle: OM
+  tore: 1
+- slot: M zl
+  spieler: Stage
+  uid: 27104982
+  tore: 1
+- slot: ST r
+  spieler: Manneh
+  uid: 2000195393
+  tore: 1
+- slot: ST l
+  spieler: Ilenikhena
+  uid: 2000214136
+  vorlagen: 2

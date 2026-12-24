@@ -30,7 +30,7 @@ aus dem Feld `datum`). Format:
       rot: [0, 1]
       laufleistung: [122, 119]
       notenschnitt: [6.8, 6.7]
-    aufstellung:                # optional; Slot wie config/taktik_slots.yaml, Rolle mit Ball als UI-Kürzel
+    aufstellung:                # optional; Slot wie saves/<save>/taktik_slots.yaml, Rolle mit Ball als UI-Kürzel
       - {slot: TW, rolle: TW, spieler: Hein, note: 6.9}
       - {slot: RV, rolle: IFV, spieler: Keidel, note: 6.5}
       - {slot: ST, rolle: HRS, spieler: Manneh, note: 7.0, tore: 1}
@@ -87,7 +87,7 @@ WERTE = {
     "notenschnitt": ("rating_for", "rating_against"),
 }
 
-# Slot (config/taktik_slots.yaml) -> Positions-Bits wie in den FM27-Spiellisten (config/spiel_codes.yaml):
+# Slot (saves/<save>/taktik_slots.yaml) -> Positions-Bits wie in den FM27-Spiellisten (config/spiel_codes.yaml):
 # Bit 1 immer gesetzt, 28/29 = linke/rechte Seite einer zentralen Position. Belegt an den erfassten Spiellisten
 # 2026/27 (RV 1026, LV 2050, IV r 536875010, IV l 268439554, DM l/r, OM r/z/l, ST).
 _B = 1 << 1
@@ -97,11 +97,23 @@ SLOT_BITS = {
     "IV r": _B | 1 << 12 | 1 << 29,
     "IV l": _B | 1 << 12 | 1 << 28,
     "LV": _B | 1 << 11,
+    "IV z": _B | 1 << 12,
+    "FV r": _B | 1 << 13,
+    "FV l": _B | 1 << 14,
     "DM l": _B | 1 << 15 | 1 << 28,
     "DM r": _B | 1 << 15 | 1 << 29,
     "DM": _B | 1 << 15,
+    "M r": _B | 1 << 16,
+    "M l": _B | 1 << 17,
+    "M zl": _B | 1 << 18 | 1 << 28,
+    "M z": _B | 1 << 18,
+    "M zr": _B | 1 << 18 | 1 << 29,
+    "ST l": _B | 1 << 22 | 1 << 28,
+    "ST r": _B | 1 << 22 | 1 << 29,
     "OM r": _B | 1 << 19,
     "OM z": _B | 1 << 21,
+    "OM zl": _B | 1 << 21 | 1 << 28,
+    "OM zr": _B | 1 << 21 | 1 << 29,
     "OM l": _B | 1 << 20,
     "ST": _B | 1 << 22,
 }

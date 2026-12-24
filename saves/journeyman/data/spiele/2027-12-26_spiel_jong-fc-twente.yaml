@@ -1,0 +1,86 @@
+# Automatisch aus F3-Export 20261205_123355_282.json
+datum: 2027-12-26
+gegner: Jong FC Twente
+ort: H
+wettbewerb: Testspiel
+taktik_slot: null
+werte:
+  tore:
+  - '3'
+  - '1'
+  ballbesitz:
+  - '64'
+  - '36'
+  schuesse:
+  - '25'
+  - '5'
+  schuesse_aufs_tor:
+  - '9'
+  - '2'
+  xg:
+  - 2,52
+  - 0,65
+  ppda:
+  - 19,05
+  - 27,59
+  grosschancen:
+  - '3'
+  - '1'
+  ecken:
+  - '7'
+  - '2'
+  prog_paesse:
+  - '55'
+  - '17'
+  passquote:
+  - '92'
+  - '83'
+  flankenquote:
+  - '21'
+  - '25'
+  fouls:
+  - '6'
+  - '9'
+  gelb:
+  - '0'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '103'
+  - '99'
+  notenschnitt:
+  - 7,2
+  - 6,5
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: SpIV
+- slot: IV l
+  spieler: Morphet
+  uid: '2000169036'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+  rolle: B2B
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: VSm

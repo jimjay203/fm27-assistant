@@ -5,8 +5,8 @@
 //
 // Stufen (Config "Stufe", im Spiel mit F7 weiterschalten): jede Stufe enthält die vorigen.
 //   1 = nur Zähler (Ereignisliste, Zeitscheibe)   2 = Ereignisfelder und Spielerliste
-//   3 = Positionen von Spielern und Ball          4 = Ballspur jeder Zeitscheibe (nur nach F8 im Stillstand)
-// F9 = sichtbare Bildschirmtexte exportieren (Bildschirm.cs), unabhängig von der Stufe.
+//   3 = Positionen von Spielern und Ball          4 = Ballspur jeder Zeitscheibe (nur nach F2 im Stillstand)
+// F3 = sichtbare Bildschirmtexte exportieren (Bildschirm.cs), unabhängig von der Stufe.
 // Config: BepInEx\config\fm27assistant.spiellogger.cfg   Ausgabe: BepInEx\SpielLogger\*.jsonl
 
 using System;
@@ -44,8 +44,8 @@ namespace SpielLogger
             Ordner = Config.Bind("Allgemein", "Ordner", Path.Combine(Paths.BepInExRootPath, "SpielLogger"),
                 "Ausgabeordner.");
             StufeKey = Config.Bind("Allgemein", "StufeKey", Key.F7, "Stufe weiterschalten (0–4).");
-            RueckblickKey = Config.Bind("Allgemein", "RueckblickKey", Key.F8, "Alles bis jetzt schreiben (Halbzeit, Abpfiff).");
-            BildschirmKey = Config.Bind("Allgemein", "BildschirmKey", Key.F9, "Sichtbare Bildschirmtexte exportieren.");
+            RueckblickKey = Config.Bind("Allgemein", "RueckblickKey", Key.F2, "Alles bis jetzt schreiben (Halbzeit, Abpfiff).");
+            BildschirmKey = Config.Bind("Allgemein", "BildschirmKey", Key.F3, "Sichtbare Bildschirmtexte exportieren.");
             AddComponent<Tick>();
             L.LogInfo($"{NAME} {VERSION} geladen, Stufe {Stufe.Value}. {StufeKey.Value} Stufe, {RueckblickKey.Value} Stand schreiben, {BildschirmKey.Value} Bildschirm.");
         }

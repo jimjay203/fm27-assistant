@@ -1,0 +1,92 @@
+# Automatisch aus F3-Export 20261205_123240_478.json und SpielLogger-Mitschnitt 2027-10-03_felinheli.jsonl.gz
+datum: 2027-10-03
+gegner: Felinheli
+ort: A
+wettbewerb: Adran Premier
+taktik_slot: null
+werte:
+  tore:
+  - '3'
+  - '1'
+  ballbesitz:
+  - '63'
+  - '37'
+  schuesse:
+  - '15'
+  - '7'
+  schuesse_aufs_tor:
+  - '5'
+  - '3'
+  xg:
+  - 2,68
+  - 0,67
+  ppda:
+  - 16,70
+  - 17,12
+  grosschancen:
+  - '4'
+  - '1'
+  ecken:
+  - '5'
+  - '1'
+  prog_paesse:
+  - '48'
+  - '38'
+  passquote:
+  - '88'
+  - '81'
+  flankenquote:
+  - '30'
+  - '13'
+  fouls:
+  - '7'
+  - '14'
+  gelb:
+  - '1'
+  - '4'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '112'
+  - '112'
+  notenschnitt:
+  - 7,2
+  - 6,5
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: IV l
+  spieler: Morphet
+  uid: '2000169036'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+  rolle: DM
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+  vorlagen: 1
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: VSm
+  vorlagen: 1
+- slot: ST
+  spieler: Cassanova
+  uid: '2002096270'
+  tore: 3

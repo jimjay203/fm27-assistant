@@ -1,0 +1,97 @@
+# Automatisch aus F3-Export 20261213_085856_530.json und SpielLogger-Mitschnitt 2026-11-21_catanzaro.jsonl.gz
+datum: 2026-11-21
+gegner: Catanzaro
+ort: A
+wettbewerb: Serie B
+taktik_slot: null
+werte:
+  tore:
+  - '1'
+  - '1'
+  ballbesitz:
+  - '48'
+  - '52'
+  schuesse:
+  - '10'
+  - '6'
+  schuesse_aufs_tor:
+  - '6'
+  - '4'
+  xg:
+  - 0,60
+  - 0,88
+  ppda:
+  - 15,10
+  - 29,95
+  grosschancen:
+  - '0'
+  - '1'
+  ecken:
+  - '6'
+  - '2'
+  prog_paesse:
+  - '53'
+  - '42'
+  passquote:
+  - '91'
+  - '91'
+  flankenquote:
+  - '11'
+  - '6'
+  fouls:
+  - '6'
+  - '2'
+  gelb:
+  - '0'
+  - '0'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '131'
+  - '128'
+  notenschnitt:
+  - 6,6
+  - 6,8
+aufstellung:
+- slot: TW
+  spieler: Perin
+  uid: 43044345
+  rolle: TW
+- slot: IV r
+  spieler: Cassandro
+  uid: 43296005
+- slot: IV z
+  spieler: Bani
+  uid: 43091093
+  rolle: SpIV
+- slot: IV l
+  spieler: Barba
+  uid: 43067335
+- slot: FV r
+  spieler: Pierozzi
+  uid: 43392081
+  rolle: FV
+- slot: DM r
+  spieler: Segre
+  uid: 43153083
+  rolle: DM
+  vorlagen: 1
+- slot: DM l
+  spieler: Hernani Jr
+  uid: 19163503
+- slot: FV l
+  spieler: Augello
+  uid: 43096264
+  rolle: FV
+- slot: OM r
+  spieler: Johnsen
+  uid: 53116120
+  rolle: AS
+- slot: OM l
+  spieler: Vavassori
+  uid: 2000145303
+  rolle: IAS
+- slot: ST
+  spieler: Gabrielloni
+  uid: 43080084

@@ -1,0 +1,94 @@
+# Automatisch aus F3-Export 20261205_123225_482.json und SpielLogger-Mitschnitt 2027-09-12_tns.jsonl.gz
+datum: 2027-09-12
+gegner: TNS
+ort: H
+wettbewerb: Adran Premier
+taktik_slot: null
+werte:
+  tore:
+  - '4'
+  - '1'
+  ballbesitz:
+  - '53'
+  - '47'
+  schuesse:
+  - '18'
+  - '13'
+  schuesse_aufs_tor:
+  - '7'
+  - '6'
+  xg:
+  - 1,58
+  - 0,94
+  ppda:
+  - 16,78
+  - 15,89
+  grosschancen:
+  - '1'
+  - '1'
+  ecken:
+  - '2'
+  - '6'
+  prog_paesse:
+  - '36'
+  - '27'
+  passquote:
+  - '84'
+  - '83'
+  flankenquote:
+  - '32'
+  - '15'
+  fouls:
+  - '11'
+  - '10'
+  gelb:
+  - '2'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '111'
+  - '112'
+  notenschnitt:
+  - 7,3
+  - 6,4
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: IV l
+  spieler: Jarrett
+  uid: '2000337007'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+  vorlagen: 1
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+  rolle: DM
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+  vorlagen: 1
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: VSm
+  tore: 1
+  vorlagen: 1
+- slot: ST
+  spieler: Deacon
+  uid: '2000311146'
+  tore: 3

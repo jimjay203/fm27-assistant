@@ -1,0 +1,91 @@
+# Automatisch aus F3-Export 20261205_123253_880.json und SpielLogger-Mitschnitt 2027-10-17_barry-town-united.jsonl.gz
+datum: 2027-10-17
+gegner: Barry Town United
+ort: A
+wettbewerb: Adran Premier
+taktik_slot: null
+werte:
+  tore:
+  - '1'
+  - '2'
+  ballbesitz:
+  - '64'
+  - '36'
+  schuesse:
+  - '8'
+  - '16'
+  schuesse_aufs_tor:
+  - '3'
+  - '10'
+  xg:
+  - 1,22
+  - 1,21
+  ppda:
+  - 11,32
+  - 21,00
+  grosschancen:
+  - '3'
+  - '1'
+  ecken:
+  - '9'
+  - '8'
+  prog_paesse:
+  - '48'
+  - '27'
+  passquote:
+  - '87'
+  - '82'
+  flankenquote:
+  - '2'
+  - '21'
+  fouls:
+  - '12'
+  - '7'
+  gelb:
+  - '1'
+  - '2'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '113'
+  - '112'
+  notenschnitt:
+  - 6,7
+  - 6,9
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: SpIV
+- slot: IV l
+  spieler: Jarrett
+  uid: '2000337007'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+  rolle: DM
+- slot: FV l
+  spieler: Dunkerley
+  uid: '2000346298'
+  rolle: FV
+  vorlagen: 1
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: VSm
+- slot: ST
+  spieler: Deacon
+  uid: '2000311146'
+  tore: 1

@@ -98,6 +98,9 @@ CREATE TABLE IF NOT EXISTS leagues(league TEXT PRIMARY KEY, reputation_or_streng
 CREATE TABLE IF NOT EXISTS league_ranking(  -- config/ligen.yaml: rang = Listenposition (1 = oben)
   league TEXT NOT NULL, country TEXT NOT NULL, rang INTEGER NOT NULL, ansehen TEXT, pos INTEGER,
   PRIMARY KEY(league, country));
+CREATE TABLE IF NOT EXISTS league_ranking_frauen(  -- config/ligen_frauen.yaml, Aufbau wie league_ranking
+  league TEXT NOT NULL, country TEXT NOT NULL, rang INTEGER NOT NULL, ansehen TEXT, pos INTEGER,
+  PRIMARY KEY(league, country));
 CREATE TABLE IF NOT EXISTS spieleinsaetze(  -- scripts/spiele.py: Spiellisten aus FM27 (FMMT /api/matchlists)
   save TEXT NOT NULL, player_uid TEXT NOT NULL, datum TEXT NOT NULL,
   gegner_id INTEGER, wettbewerb INTEGER, eingesetzt INTEGER NOT NULL,
@@ -172,8 +175,32 @@ def save_dir(save: str) -> Path:
     return ROOT / "saves" / save
 
 
+def geschlecht(save: str | None) -> str:
+    """'frauen' oder 'maenner' (Default) aus saves/<save>/save.yaml."""
+    if not save:
+        return "maenner"
+    path = save_dir(save) / "save.yaml"
+    cfg = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}) if path.exists() else {}
+    wert = cfg.get("geschlecht", "maenner")
+    if wert not in ("frauen", "maenner"):
+        die(f"{path}: geschlecht muss 'frauen' oder 'maenner' sein, nicht '{wert}'.")
+    return wert
+
+
+def rang_tabelle(save: str | None) -> str:
+    return "league_ranking_frauen" if geschlecht(save) == "frauen" else "league_ranking"
+
+
 def load_yaml(name: str, config_dir: Path | None = None) -> dict:
     path = (config_dir or ROOT / "config") / name
+    if not path.exists():
+        return {}
+    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+
+
+def load_taktik(save: str) -> dict:
+    """saves/<save>/taktik_slots.yaml (Kopie aus taktik.md); ohne Datei {} – nie die Slots eines anderen Saves."""
+    path = save_dir(save) / "taktik_slots.yaml"
     if not path.exists():
         return {}
     return yaml.safe_load(path.read_text(encoding="utf-8")) or {}

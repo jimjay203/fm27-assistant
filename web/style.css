@@ -406,3 +406,43 @@ details.spiele summary { cursor: pointer; color: var(--muted); }
 .e-stats td, .e-stats th { white-space: nowrap; }
 .e-stats .e-trenn { border-left: 2px solid var(--line); }
 .e-stats .e-gruppenzeile td { font-weight: 700; background: var(--card-2); padding-top: .5rem; }
+
+/* ------------------------------------------------------------------ Taktiktafel */
+.tafel-box { width: min(96vw, 100rem); max-width: none; }
+.tafel-inhalt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 1rem; align-items: start; }
+@media (max-width: 800px) { .tafel-inhalt { grid-template-columns: 1fr; } }
+.tafel-feld svg { display: block; width: 100%; max-height: 80vh; touch-action: none; user-select: none; }
+.tf-rasen { fill: var(--rasen); }
+.tf-linie { fill: none; stroke: var(--feldlinie); stroke-width: 2; }
+#t_ebene_spieler > g { transition: transform .5s ease; }
+#t_feld.zieht #t_ebene_spieler > g { transition: none; }
+#t_feld.szene #t_ebene_spieler > g { transition: transform .45s linear; }
+g.ziehbar { cursor: grab; }
+.tf-wir circle { fill: var(--serie-1); stroke: #fff; stroke-width: 3; }
+.tf-gegner circle { fill: var(--serie-2); stroke: #fff; stroke-width: 3; }
+.tw circle { fill-opacity: .6; }
+g.frei circle { stroke: #ffe14d; stroke-width: 6; stroke-dasharray: 8 5; }
+.tf-ball circle { fill: #fff; stroke: #111; stroke-width: 4; }
+.tf-name, .tf-rolle { text-anchor: middle; fill: #fff; stroke: rgba(0, 0, 0, .65); stroke-width: 4; paint-order: stroke; font-size: 17px; }
+.tf-rolle { font-size: 15px; font-weight: 700; }
+.tf-zone { stroke: rgba(255, 255, 255, .15); }
+.tf-zone.plus { fill: rgba(60, 140, 255, .28); }
+.tf-zone.minus { fill: rgba(255, 90, 60, .3); }
+.tf-zone.gleich { fill: rgba(255, 255, 255, .07); }
+.tf-zahl { text-anchor: middle; fill: rgba(255, 255, 255, .85); font-size: 17px; font-weight: 700; }
+.tf-spur { fill: none; stroke-width: 3; stroke-opacity: .65; }
+.tf-spur.tf-wir { stroke: #cfe2ff; }
+.tf-spur.tf-gegner { stroke: #ffd0b8; }
+.farbe.tf-wir { background: var(--serie-1); }
+.farbe.tf-gegner { background: var(--serie-2); }
+.tf-hinweis { border: 1px solid var(--line); border-left: .3rem solid var(--gut); border-radius: .4rem; padding: .5rem .7rem; margin-top: .5rem; }
+.tf-hinweis.problem { border-left-color: var(--schlecht); }
+.tf-hinweis p { margin: .2rem 0; }
+.tf-hinweis summary { cursor: pointer; color: var(--muted); }
+.tf-werte { color: var(--muted); padding-left: 1.1rem; }
+#t_szenen { max-height: 55vh; overflow: auto; }
+#tafel .tf-szene { display: block; width: 100%; text-align: left; margin-top: .25rem; background: var(--card); color: var(--fg);
+  border: 1px solid var(--line); border-left: .3rem solid var(--gut); }
+#tafel .tf-szene.verlust { border-left-color: var(--schlecht); }
+#tafel .tf-szene.aktiv { background: var(--akzent-chip); }
+#t_regler { flex: 1; min-width: 8rem; }

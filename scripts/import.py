@@ -24,8 +24,10 @@ Aufruf:  uv run python scripts/import.py --save werder
 from __future__ import annotations
 
 import argparse
+import csv
 import re
 import sys
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
@@ -33,6 +35,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
+import ligen
 import fmparse
 
 TABLE_EXT = {".csv", ".html", ".htm"}
@@ -69,6 +72,8 @@ def parse_filename(path: Path) -> tuple[str, str]:
 def read_table(path: Path, sep: str | None = None, encoding: str = "utf-8-sig") -> pd.DataFrame:
     """Liest CSV/HTML als Strings. TODO(export): Trennzeichen/Encoding des echten Exports prüfen."""
     if path.suffix.lower() == ".csv":
+        if (df := _kopf_rueckwaerts(path, sep, encoding)) is not None:
+            return df
         df = pd.read_csv(
             path, dtype=str, sep=sep, engine="python", encoding=encoding, keep_default_na=False
         )
@@ -76,6 +81,30 @@ def read_table(path: Path, sep: str | None = None, encoding: str = "utf-8-sig") 
         df = pd.read_html(path, encoding=encoding)[0].astype(str)
     df.columns = [str(c).strip() for c in df.columns]
     return df
+
+
+def _kopf_rueckwaerts(path: Path, sep: str | None, encoding: str) -> pd.DataFrame | None:
+    """MustermannExporter nach dem FM27-Update vom 09.12.2026: die Kopfzeile steht rückwärts, die Daten nicht,
+    und der Kopf der letzten Spalte (Gruppen) fehlt. -> reparierte Tabelle, None bei normalen Dateien."""
+    with open(path, encoding=encoding, newline="") as f:
+        erste = f.readline()
+        f.seek(0)
+        zeilen = list(csv.reader(f, delimiter=sep or max(";,\t", key=erste.count)))
+    if len(zeilen) < 2:
+        return None
+    kopf = [c.strip() for c in zeilen[0]]
+    while kopf and not kopf[-1]:
+        kopf.pop()
+    daten = zeilen[1:]
+    if not kopf or kopf[-1] != "Unique ID" or kopf[0] == "Unique ID" or not all(z and z[0].isdigit() for z in daten):
+        return None
+    namen, zahl = [], Counter()
+    for name in [*kopf[::-1], "Gruppen"]:  # doppelte Namen wie pandas: 'Endet', 'Endet.1'
+        namen.append(f"{name}.{zahl[name]}" if zahl[name] else name)
+        zahl[name] += 1
+    werte = [(z + [""] * len(namen))[: len(namen)] for z in daten]
+    print(f"  HINWEIS {path.name}: Kopfzeile stand rückwärts (Exporter-Fehler), beim Lesen gedreht.")
+    return pd.DataFrame(werte, columns=namen, dtype=str)
 
 
 class Mapping:
@@ -309,7 +338,9 @@ def import_players(conn, sid: int, df: pd.DataFrame, mp: Mapping, warn) -> dict:
         r = fmparse.parse_date(v)
         if r is None and not fmparse.is_null(v):
             bad[mapped[i]] = bad.get(mapped[i], 0) + 1
-            bad_dates.add(mapped[i])
+            # 'date#1' = Platzhalter des Exporters für ein fehlendes Datum: kein Zuordnungsfehler
+            if not re.fullmatch(r"date#\d+", str(v).strip()):
+                bad_dates.add(mapped[i])
         return r
 
     for rec in df.to_dict("records"):
@@ -554,7 +585,7 @@ def import_file(
     return out
 
 
-def load_leagues(conn, ligen_cfg: dict) -> tuple[int, int]:
+def load_leagues(conn, ligen_cfg: dict, tabelle: str = "league_ranking") -> tuple[int, int]:
     """-> (Anzahl numerische Stärken `leagues`, Anzahl Ranking-Einträge `league_ranking`)."""
     rows = list((ligen_cfg.get("ligen") or {}).items())
     ranking, seen = [], set()
@@ -566,24 +597,26 @@ def load_leagues(conn, ligen_cfg: dict) -> tuple[int, int]:
         ranking.append((e["liga"], e["land"], rang, e.get("ansehen"), e.get("pos")))
     with conn:
         conn.executemany("INSERT OR REPLACE INTO leagues VALUES(?,?)", rows)
-        conn.execute("DELETE FROM league_ranking")
-        conn.executemany("INSERT INTO league_ranking VALUES(?,?,?,?,?)", ranking)
+        conn.execute(f"DELETE FROM {tabelle}")
+        conn.executemany(f"INSERT INTO {tabelle} VALUES(?,?,?,?,?)", ranking)
     return len(rows), len(ranking)
 
 
 def _warn_unranked(conn, sid: int, warn) -> None:
     """Meldet Liga/Land-Kombinationen des Snapshots, die nicht in league_ranking stehen."""
-    if not conn.execute("SELECT 1 FROM league_ranking LIMIT 1").fetchone():
+    save = conn.execute("SELECT save FROM snapshots WHERE id = ?", (sid,)).fetchone()[0]
+    tabelle, datei = common.rang_tabelle(save), ligen.datei(save)
+    if not conn.execute(f"SELECT 1 FROM {tabelle} LIMIT 1").fetchone():
         return
     missing = conn.execute(
-        "SELECT DISTINCT p.league, p.club_country FROM players p LEFT JOIN league_ranking lr "
+        f"SELECT DISTINCT p.league, p.club_country FROM players p LEFT JOIN {tabelle} lr "
         "ON lr.league = p.league AND lr.country = p.club_country "
         "WHERE p.snapshot_id = ? AND p.league IS NOT NULL AND lr.league IS NULL",
         (sid,),
     ).fetchall()
     if missing:
         warn(
-            "Liga ohne Eintrag in config/ligen.yaml (Land fehlt oder abweichend geschrieben?): "
+            f"Liga ohne Eintrag in config/{datei} (Land fehlt oder abweichend geschrieben?): "
             + ", ".join(f"{lg} ({land or 'Land fehlt'})" for lg, land in missing)
         )
 
@@ -612,6 +645,11 @@ def main(argv=None) -> None:
     files = a.file or sorted((a.raw_dir or common.save_dir(save) / "data" / "raw").glob("*"))
     conn = common.connect(a.db)
     n_strength, n_ranking = load_leagues(conn, common.load_yaml("ligen.yaml", a.config_dir))
+    n_frauen = load_leagues(
+        conn, common.load_yaml("ligen_frauen.yaml", a.config_dir), "league_ranking_frauen"
+    )[1]
+    if common.geschlecht(save) == "frauen":
+        n_ranking = n_frauen
 
     results, erledigt = [], set()
     for f in files:

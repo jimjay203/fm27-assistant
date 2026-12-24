@@ -1,0 +1,98 @@
+# Automatisch aus F3-Export 20261214_213609_027.json und SpielLogger-Mitschnitt 2027-01-09_empoli.jsonl.gz
+datum: 2027-01-09
+gegner: Empoli
+ort: H
+wettbewerb: Serie B
+taktik_slot: null
+werte:
+  tore:
+  - '1'
+  - '1'
+  ballbesitz:
+  - '54'
+  - '46'
+  schuesse:
+  - '6'
+  - '11'
+  schuesse_aufs_tor:
+  - '3'
+  - '7'
+  xg:
+  - 1,18
+  - 0,77
+  ppda:
+  - 15,50
+  - 16,91
+  grosschancen:
+  - '1'
+  - '0'
+  ecken:
+  - '6'
+  - '2'
+  prog_paesse:
+  - '40'
+  - '45'
+  passquote:
+  - '92'
+  - '90'
+  flankenquote:
+  - '24'
+  - '16'
+  fouls:
+  - '7'
+  - '4'
+  gelb:
+  - '4'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '122'
+  - '123'
+  notenschnitt:
+  - 6,8
+  - 6,7
+aufstellung:
+- slot: TW
+  spieler: Perin
+  uid: 43044345
+  rolle: TW
+- slot: IV r
+  spieler: Cassandro
+  uid: 43296005
+- slot: IV z
+  spieler: Bani
+  uid: 43091093
+  rolle: SpIV
+- slot: IV l
+  spieler: Barba
+  uid: 43067335
+- slot: FV r
+  spieler: Pierozzi
+  uid: 43392081
+  rolle: FV
+- slot: DM r
+  spieler: Estévez
+  uid: 14131343
+  rolle: DM
+- slot: DM l
+  spieler: Palumbo
+  uid: 43161989
+- slot: FV l
+  spieler: Augello
+  uid: 43096264
+  rolle: FV
+- slot: OM zr
+  spieler: Kike Pérez
+  uid: 67213140
+  rolle: OM
+  vorlagen: 1
+- slot: OM zl
+  spieler: Vavassori
+  uid: 2000145303
+  rolle: ZwS
+- slot: ST
+  spieler: Moerstedt
+  uid: 2000230641
+  tore: 1

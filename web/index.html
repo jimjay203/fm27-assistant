@@ -29,7 +29,7 @@
       </label>
       <label>Quelle
         <select id="quelle">
-          <option value="db">DB (Exporte)</option>
+          <option value="db">DB (gespeicherter Stand)</option>
           <option value="live">Live (FMMT-27)</option>
         </select>
       </label>
@@ -38,7 +38,9 @@
       <button id="suche_auf" title="Alle geladenen Spieler für ein Rollenpaar durchsuchen (Taste /)">Spielersuche</button>
       <button id="gespraeche_auf" title="Wen loben, wen kritisieren: Vorschläge aus Noten und Moral (Taste g)">Gespräche</button>
       <button id="entwicklung_auf" title="Attribut-Zuwachs, Stats je Zeitraum und Noten der eigenen Spieler (Taste e)">Entwicklung</button>
+      <button id="tafel_auf" title="Eigene Form gegen Gegnerformationen legen, Spielszenen aus den Mitschnitten (Taste t)">Taktiktafel</button>
       <button id="neu_laden">Neu laden</button>
+      <button id="stand_holen" title="Kader und Spielerpool aus dem laufenden FM27 lesen und speichern (ersetzt Kader- und Suche-Export, 1-3 Minuten). Fremde Attribute nur als Stufen.">Stand holen</button>
       <button id="erfassen" class="leise" title="Spiellisten (letzte 20 Spiele je Spieler) aus FM27 lesen. Danach im Spiel durch die Leistungsbildschirme (Leistung → Spiele) blättern: neue Listen werden mitgelesen.">Spiele erfassen</button>
       <button id="theme" class="leise" title="Design wechseln: Auto (System) → Hell → Dunkel">Design: Auto</button>
     </div>
@@ -137,6 +139,61 @@ Rollen-Zuordnung ungeprüft (wissen/rollen-kpis.md).">i</span>
     </div>
   </div>
 
+  <div id="tafel" class="overlay" hidden>
+    <div class="profil-box tafel-box" role="dialog" aria-modal="true" aria-label="Taktiktafel">
+      <button id="tafel_zu" class="schliessen" title="Schließen (Esc)">×</button>
+      <div class="suche-kopf">
+        <h2>Taktiktafel <span class="hinweis">geometrische Ableitung, nicht die FM-Engine</span></h2>
+        <div class="suche-form">
+          <button data-tab="form" class="tafel-tab">Formationen</button>
+          <button data-tab="szene" class="tafel-tab leise">Spielszenen</button>
+          <label>Spiel (Mitschnitt) <select id="t_spiel"></select></label>
+          <span id="t_info" class="hinweis"></span>
+        </div>
+      </div>
+      <div class="tafel-inhalt">
+        <div class="tafel-feld">
+          <svg id="t_feld" viewBox="-20 -20 720 1090" aria-label="Spielfeld"></svg>
+          <p class="legende"><span><span class="farbe tf-wir"></span>wir (nach oben)</span><span><span class="farbe tf-gegner"></span>Gegner</span><span>gestrichelter Ring = frei</span></p>
+        </div>
+        <div class="tafel-seite">
+          <div id="t_form">
+            <div class="suche-form">
+              <label>Ball bei <select id="t_ballbei"><option value="wir">uns</option><option value="gegner">Gegner</option></select></label>
+              <label title="aus Sicht der Mannschaft am Ball; wirkt nur auf Vorlagen und F3-Aufstellungen">Ballzone
+                <select id="t_zone"><option value="aufbau">Aufbau</option><option value="mitte" selected>Mitte</option><option value="angriff">Angriff</option></select></label>
+              <label class="check"><input id="t_zonen" type="checkbox" checked> Zonen zählen</label>
+              <button id="t_reset" class="leise">Verschobene zurücksetzen</button>
+              <button id="t_bericht" class="leise" hidden>Gegnerbericht übernehmen</button>
+            </div>
+            <div class="suche-form">
+              <label class="breit">Wir mit Ball <select data-q="wir-mit"></select></label>
+              <label class="breit">Wir ohne Ball <select data-q="wir-ohne"></select></label>
+              <label class="breit">Gegner mit Ball <select data-q="gegner-mit"></select></label>
+              <label class="breit">Gegner ohne Ball <select data-q="gegner-ohne"></select></label>
+            </div>
+            <div id="t_analyse"></div>
+          </div>
+          <div id="t_szene" hidden>
+            <div class="suche-form">
+              <label>Art <select id="t_art"><option value="">alle</option><option value="verlust">Ballverlust</option><option value="gewinn">Ballgewinn</option></select></label>
+              <label>Ort <select id="t_drittel"><option value="">überall</option><option>eigenes Drittel</option><option>Mitte</option><option>vorderes Drittel</option></select></label>
+              <label class="check"><input id="t_schuss" type="checkbox" checked> nur mit Schuss danach</label>
+            </div>
+            <div class="suche-form">
+              <button id="t_play">Abspielen</button>
+              <input id="t_regler" type="range" min="0" max="0" value="0" aria-label="Zeitpunkt">
+              <span id="t_uhr" class="hinweis"></span>
+              <label>Tempo <select id="t_tempo"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+              <label class="check"><input id="t_spuren" type="checkbox" checked> Laufwege</label>
+            </div>
+            <div id="t_szenen"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="profil" class="overlay" hidden>
     <div class="profil-box" role="dialog" aria-modal="true">
       <button id="profil_zu" class="schliessen" title="Schließen (Esc)">×</button>
@@ -145,5 +202,6 @@ Rollen-Zuordnung ungeprüft (wissen/rollen-kpis.md).">i</span>
   </div>
 
   <script src="/static/app.js"></script>
+  <script src="/static/taktiktafel.js"></script>
 </body>
 </html>

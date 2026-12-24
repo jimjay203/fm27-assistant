@@ -1,0 +1,96 @@
+# Automatisch aus F3-Export 20261215_201016_340.json und SpielLogger-Mitschnitt 2027-02-13_mantova.jsonl.gz
+datum: 2027-02-13
+gegner: Mantova
+ort: H
+wettbewerb: Serie B
+taktik_slot: null
+werte:
+  tore:
+  - '1'
+  - '1'
+  ballbesitz:
+  - '65'
+  - '35'
+  schuesse:
+  - '10'
+  - '13'
+  schuesse_aufs_tor:
+  - '5'
+  - '5'
+  xg:
+  - 0,94
+  - 0,87
+  ppda:
+  - 15,48
+  - 16,94
+  grosschancen:
+  - '1'
+  - '0'
+  ecken:
+  - '7'
+  - '6'
+  prog_paesse:
+  - '45'
+  - '36'
+  passquote:
+  - '91'
+  - '88'
+  flankenquote:
+  - '7'
+  - '9'
+  fouls:
+  - '7'
+  - '13'
+  gelb:
+  - '1'
+  - '4'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '123'
+  - '121'
+  notenschnitt:
+  - 6,8
+  - 6,7
+aufstellung:
+- slot: TW
+  spieler: Perin
+  uid: 43044345
+- slot: RV
+  spieler: Pierozzi
+  uid: 43392081
+  rolle: AV
+- slot: IV r
+  spieler: Peda
+  uid: 96122121
+  rolle: IV
+- slot: IV l
+  spieler: Barba
+  uid: 43067335
+  rolle: IV
+- slot: LV
+  spieler: Augello
+  uid: 43096264
+  rolle: AV
+- slot: DM
+  spieler: Mazzitelli
+  uid: 43093356
+- slot: M zr
+  spieler: Ranocchia
+  uid: 43375253
+- slot: M z
+  spieler: Kike Pérez
+  uid: 67213140
+  rolle: OM
+  tore: 1
+- slot: M zl
+  spieler: Palumbo
+  uid: 43161989
+- slot: ST r
+  spieler: Pohjanpalo
+  uid: 33027508
+- slot: ST l
+  spieler: Anísio
+  uid: 2000411042
+  vorlagen: 1

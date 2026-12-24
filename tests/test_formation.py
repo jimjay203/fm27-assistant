@@ -46,3 +46,41 @@ def test_tier_minuten_je_stufe():
     assert lg.min_minuten("Bundesliga (Deutschland)") == 2000
     assert lg.min_minuten("Bundesliga (Deutschland)", winter=True) == 1000
     assert lg.min_minuten("Unbekannte Liga XY") is None
+
+
+def _f3(zeilen):
+    pf = ["Frame", "RegularContentFrame", "xg-table", "table", "View", "XGTablePoints"]
+    t = []
+    for i, (team, w) in enumerate(zeilen):
+        y = 187 + 24 * i
+        t.append({"text": f'<link="0">{team}</link>', "x": 308, "y": y, "pfad": ["xg-table", "ClubVisible"]})
+        t.append({"text": str(i + 1), "x": 40, "y": y, "pfad": ["xg-table", "View"]})
+        for k, v in enumerate(w):
+            t.append({"text": v, "x": 1216 + 60 * k + (k > 1) * 100, "y": y - 3, "pfad": pf})
+        t.append({"text": "99,9", "x": 1300, "y": y - 3, "pfad": ["fremd"]})  # Überlagerung, kein xg-table
+    return {"texte": t}
+
+
+def test_f3_xg_tabelle(tmp_path):
+    import json
+
+    pf = tmp_path / "x.json"
+    pf.write_text(json.dumps(_f3([("Palermo", ["32,27", "+0,27", "19,79", "+8,79", "42,90", "-7,10"]),
+                                  ("Avellino", ["50,68", "-10,32", "33,55", "+0,55", "42,69", "-15,31"])])), encoding="utf-8")
+    z = formation.lese_xg_tabelle_f3(pf)
+    assert z[0]["team"] == "Palermo" and z[0]["xg_for"] == 32.27 and z[0]["xg_against"] == 19.79
+    conn = common.connect(":memory:")
+    assert formation.importiere_f3(conn, "s", pf, "2027-02-17") == 2
+    t, _ = formation.lade_tabelle(conn, "s")
+    assert (t["spiele"] == 0).all()
+
+
+def test_f3_ligatabelle_spiele(tmp_path):
+    import json
+
+    pf = tmp_path / "t.json"
+    kopf = {"text": "Sp", "x": 1390, "y": 164, "pfad": ["has-no-groups", "table", "ScrollView_Headers"]}
+    team = {"text": '<link="0">Palermo</link>', "x": 157, "y": 212, "pfad": ["table", "View", "ClubLink"]}
+    zahl = {"text": "25", "x": 1384, "y": 210, "pfad": ["has-no-groups", "table", "View"]}
+    pf.write_text(json.dumps({"texte": [kopf, team, zahl]}), encoding="utf-8")
+    assert formation.lese_tabelle_f3(pf) == {"Palermo": 25}

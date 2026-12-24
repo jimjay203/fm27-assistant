@@ -94,9 +94,18 @@ class Spiel:
     # ------------------------------------------------------------------ Richtung und Positionen
 
     def torwart(self, team: int) -> set[int]:
-        """Index des Torwarts: der erste Feldspieler-Eintrag je Team (Startelf beginnt mit dem Torwart)."""
+        """Indizes der Torhüter: der erste Spieler-Eintrag je Team (Startelf beginnt mit dem Torwart) und wer
+        für ihn eingewechselt wurde."""
         feld = sorted(s.index for s in self.spieler.values() if s.team == team and s.art == "Player")
-        return set(feld[:1])
+        indizes = set(feld[:1])
+        for e in self.ereignisse:
+            if "Substitution" not in e.name:
+                continue
+            for ein, aus in zip(e.uids[::2], e.uids[1::2], strict=False):  # Paare (rein, raus)
+                raus, rein = self.spieler.get(aus), self.spieler.get(ein)
+                if raus and rein and raus.index in indizes:
+                    indizes.add(rein.index)
+        return indizes
 
     def _richtungen(self) -> dict[tuple[str, int], int]:
         """+1, wenn das Team in dieser Periode nach +z angreift (Torwart steht bei -z)."""
@@ -107,7 +116,11 @@ class Spiel:
                 team = torwarte.get(int(p[0]))
                 if team is not None and abs(p[1]) < 36:  # nicht auf der Bank
                     werte.setdefault((f["periode"], team), []).append(p[3])
-        return {k: (1 if statistics.median(v) < 0 else -1) for k, v in werte.items()}
+        richtungen = {k: (1 if statistics.median(v) < 0 else -1) for k, v in werte.items()}
+        # Fehlt ein Torwart (z. B. zur Pause ausgewechselt), greift sein Team entgegengesetzt zum anderen an
+        for (periode, team), r in list(richtungen.items()):
+            richtungen.setdefault((periode, 1 - team), -r)
+        return richtungen
 
     def richtung(self, team: int, ts: int) -> int:
         return self._richtung.get((self.zeit(ts)[0], team), 1)

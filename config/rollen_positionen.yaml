@@ -10,7 +10,7 @@
 # aufgelöst mit den Enums FM.UI.InPossessionRole / OutOfPossessionRole / PositionMask aus BepInEx\interop\FM.UI.dll
 # (2026-11-26). Deutsche Namen über config/spiel_codes.yaml, ohne Ball Zuordnung Claude (Enum-Name -> Rollenkatalog).
 # Gegenprobe: TW mit Ball = Bits 0/12/53 (Torwart, Ballspielender, Kompromissloser Torhüter); Werder-Vorbelegung
-# (taktik_slots.yaml) ist nach dieser Tabelle gültig; ZM mit Ball deckt sich mit Jimmys Screenshot (2026-11-22).
+# (saves/<save>/taktik_slots.yaml) ist nach dieser Tabelle gültig; ZM mit Ball deckt sich mit Jimmys Screenshot (2026-11-22).
 #
 # bedingt: Rollen, die das Spiel nur in bestimmten Slots anbietet (stehen trotzdem in mit/ohne). Regeln
 # (berechnet in scripts/planer.py, slot_kontext):

@@ -1,0 +1,101 @@
+# Automatisch aus F9-Export 20261127_213250_885.json und SpielLogger-Mitschnitt 2028-05-13_karlsruher-sc.jsonl.gz
+datum: 2028-05-13
+gegner: Karlsruher SC
+ort: A
+wettbewerb: Bundesliga
+taktik_slot: 4-1-3-2 BTN Konter
+werte:
+  tore:
+  - '3'
+  - '1'
+  ballbesitz:
+  - '57'
+  - '43'
+  schuesse:
+  - '11'
+  - '7'
+  schuesse_aufs_tor:
+  - '7'
+  - '4'
+  xg:
+  - 2,28
+  - 0,98
+  ppda:
+  - 15,41
+  - 11,86
+  grosschancen:
+  - '2'
+  - '1'
+  ecken:
+  - '7'
+  - '5'
+  prog_paesse:
+  - '45'
+  - '33'
+  passquote:
+  - '88'
+  - '82'
+  flankenquote:
+  - '13'
+  - '10'
+  fouls:
+  - '7'
+  - '14'
+  gelb:
+  - '1'
+  - '0'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '124'
+  - '123'
+  notenschnitt:
+  - 7,1
+  - 6,5
+aufstellung:
+- slot: TW
+  spieler: Hein
+  uid: 28121290
+- slot: RV
+  spieler: Arthur
+  uid: 2000073449
+  rolle: AV
+- slot: IV r
+  spieler: Gechter
+  uid: 2000071246
+  rolle: SpIV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+- slot: LV
+  spieler: N'Diaye
+  uid: 12083698
+  rolle: FV
+  vorlagen: 1
+- slot: DM r
+  spieler: Stage
+  uid: 27104982
+  rolle: B2B
+- slot: DM l
+  spieler: Lynen
+  uid: 18096574
+  rolle: DM
+- slot: M r
+  spieler: Gulliksen
+  uid: 53167331
+  rolle: FL
+  vorlagen: 1
+- slot: M l
+  spieler: Grüll
+  uid: 16195163
+- slot: OM z
+  spieler: Yamamoto
+  uid: 45112992
+  rolle: VSm
+- slot: ST
+  spieler: Manneh
+  uid: 2000195393
+  rolle: HRS
+  tore: 3

@@ -18,15 +18,15 @@ Entfernen: Ordner `BepInEx\plugins\SpielLogger` löschen.
 | 1 | Zähler: Anzahl Ereignisse, Zeitscheibe |
 | 2 | + Spielerliste, Ereignisfelder |
 | 3 | + Positionen (bis 30 Hz, `PositionenHz`) |
-| 4 (Standard) | + Ball je Zeitscheibe, nur nach F8 und solange das Spiel steht (Halbzeit, Abpfiff) |
+| 4 (Standard) | + Ball je Zeitscheibe, nur nach F2 und solange das Spiel steht (Halbzeit, Abpfiff) |
 
 ## Bedienung
 
 | Wann | Taste |
 |---|---|
-| Halbzeit | F8 (Stand schreiben) |
-| Abpfiff | F8 |
-| Ergebnis-, Statistik-, Taktik- oder andere Ansicht festhalten | F9 → `BepInEx\SpielLogger\bildschirm\*.json` |
+| Halbzeit | F2 (Stand schreiben) |
+| Abpfiff | F2 |
+| Ergebnis-, Statistik-, Taktik- oder andere Ansicht festhalten | F3 → `BepInEx\SpielLogger\bildschirm\*.json` |
 
 Ruckelt etwas: Die Zeile `leistung` im Mitschnitt nennt die längste Dauer je Aufgabe, Bilder über 100 ms (`ruckler`)
 und wie viele davon mit eigener Arbeit zusammenfielen (`ruckler_eigen`). F7 bis Stufe 0 schaltet den Mitschnitt aus.
@@ -35,10 +35,10 @@ und wie viele davon mit eigener Arbeit zusammenfielen (`ruckler_eigen`). F7 bis 
 
 | Befehl (`uv run python …`) | Inhalt |
 |---|---|
-| `scripts/spielimport.py` | Archiv, DB, Spielbericht aus dem F9-Export |
+| `scripts/spielimport.py` | Archiv, DB, Spielbericht aus dem F3-Export |
 | `scripts/spielanalyse.py tore` / `szenen` | Torabläufe mit je zwei Grafiken, alle Abschlüsse |
 | `scripts/spielanalyse.py team [--gegner]` / `spieler NAME` | Form, Ballwechsel, Passwege |
-| `scripts/spielanalyse.py halbzeit` | Stand bis jetzt (nach F8) |
+| `scripts/spielanalyse.py halbzeit` | Stand bis jetzt (nach F2) |
 | `scripts/spiellog.py` | technischer Prüfbericht zum Mitschnitt |
 
 Das Spiel rechnet Ereignisse voraus und ersetzt sie (z. B. nach Wechseln): je `i` gilt die letzte Zeile.

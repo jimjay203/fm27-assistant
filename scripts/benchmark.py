@@ -137,7 +137,8 @@ def datenbasis_spalte(df: pd.DataFrame) -> pd.Series:
     )  # fmt: skip
 
 
-def load_live(url: str, cfg: dict, derived: dict) -> pd.DataFrame:
+def load_live(url: str, cfg: dict, derived: dict, attribute: bool = False) -> pd.DataFrame:
+    """`attribute`: Spalte `attr_live` (live.attr_packen: eigene exakt, fremde nur Stufen) für den Kaderplaner."""
     resp = live.api_get(url, "/api/players?scope=competitive&all=1")
     own = live.own_club_uids(resp)
     recs = []
@@ -151,6 +152,8 @@ def load_live(url: str, cfg: dict, derived: dict) -> pd.DataFrame:
             {"uid": c["uid"], "own": c["own"], "eigen": c["info"].get("eigen"), "team": c["info"]["team"],
              "datenbasis": datenbasis(k["position"], k["minutes"], st), **k, **st}
         )  # fmt: skip
+        if attribute:
+            recs[-1]["attr_live"] = live.attr_packen(c, cfg)
     df = pd.DataFrame(recs)
     df.attrs["date"] = resp.get("date")
     df.attrs["eigene_attribute"] = eigene_attribute
@@ -175,13 +178,16 @@ def load_db(conn, save: str, eigene: bool = False, config_dir=None) -> pd.DataFr
         return players
     players["league"] = ligen.mit_land(players)  # gleichnamige Ligen (Bundesliga DE/AT) eindeutig
     kader = snaps.get("kader")
-    players["own"] = (players["snapshot_id"] == kader[0]) if eigene and kader else False
+    players["own"] = False
     if eigene:
         players["eigen"] = None
         if kader:
             import sellkeep  # erst hier: sellkeep lädt value/fairvalue
 
-            verein = sellkeep.verein_aus_kader(players, kader[0])
+            # über die uid, nicht über snapshot_id: ein neuerer Live-Stand ersetzt die Zeile des Kader-Exports
+            export = sellkeep.snapshot_kader(conn, kader[0])
+            players["own"] = players["uid"].astype(str).isin(export["player_uid"])
+            verein = sellkeep.verein_aus_kader(export, kader[0])
             status = sellkeep.squad_status(
                 players.rename(columns={"uid": "player_uid"}), conn, verein, players.attrs["date"]
             )
@@ -194,10 +200,10 @@ def load_db(conn, save: str, eigene: bool = False, config_dir=None) -> pd.DataFr
 
 
 def load_live_saison(
-    url: str, cfg: dict, derived: dict, conn, save: str, config_dir=None
+    url: str, cfg: dict, derived: dict, conn, save: str, config_dir=None, attribute: bool = False
 ) -> pd.DataFrame:
     """load_live() mit Saisonbasis: Vorsaison aus der DB dazu (per90.mit_vorsaison), datenbasis neu berechnet."""
-    df = load_live(url, cfg, derived)
+    df = ligen.nur_save_geschlecht(load_live(url, cfg, derived, attribute), conn, save, config_dir=config_dir)
     if df.empty:
         return df
     datum = fmparse.parse_date(df.attrs.get("date"))
@@ -208,12 +214,18 @@ def load_live_saison(
 
 def live_angleichen(df: pd.DataFrame, conn, save: str, config_dir=None) -> pd.DataFrame:
     """Live-Tabelle an die Exporte angleichen: Namen über die uid (namen.angleichen, Live-Name in name_live) und
-    Liga mit Land des Vereins ('Bundesliga (Deutschland)', Land aus früheren Exporten), wie load_db."""
+    Liga wie im Ranking (Sponsorname aufgelöst) mit Land ('Bundesliga (Deutschland)'), wie load_db."""
     attrs = dict(df.attrs)
     df = namen.angleichen(df, namen.export_namen(conn, save), namen.alias_laden(config_dir))
     if "club" in df:
         land = live.club_countries(conn, save)
-        df["club_country"] = df["club"].map(land)
+        lg = ligen.Ligen.laden(config_dir, save)
+        paare = [
+            live.liga_land(lg, d if isinstance(d, str) else None, land.get(c))
+            for d, c in zip(df["league"], df["club"], strict=True)
+        ]
+        df["league"] = [p[0] for p in paare]
+        df["club_country"] = [p[1] for p in paare]
         df["league"] = ligen.mit_land(df)
     df.attrs = {**attrs, **df.attrs}
     return df
@@ -304,6 +316,11 @@ def vs_topclub(sc: pd.DataFrame, prof: dict, ref: dict[str, np.ndarray]) -> pd.S
 
 
 ANKER_DATEI = "anker_fm27.yaml"
+
+
+def anker_datei(save: str | None) -> str:
+    """Eigene Anker je Spielbetrieb: Frauen-Saves nutzen anker_fm27_frauen.yaml."""
+    return "anker_fm27_frauen.yaml" if common.geschlecht(save) == "frauen" else ANKER_DATEI
 # Setzung. Jimmy hat die Umrechnung auf FM27-Daten am 2026-11-22 beauftragt.
 STANDARD_PERZENTILE = {"schlecht": 25, "ok": 55, "gut": 90}
 
@@ -397,7 +414,8 @@ def _anker_schreiben(a, df: pd.DataFrame, cfg: dict) -> None:
     import yaml
     from tabulate import tabulate
 
-    lg = ligen.Ligen.laden(a.config_dir)
+    save = common.resolve_save(a.save)
+    lg = ligen.Ligen.laden(a.config_dir, save)
     try:
         perz = dict(
             zip(("schlecht", "ok", "gut"), (float(x) for x in a.perzentile.split(",")), strict=True)
@@ -416,7 +434,7 @@ def _anker_schreiben(a, df: pd.DataFrame, cfg: dict) -> None:
         "hinweis": "Erzeugt von scripts/benchmark.py --anker-berechnen. Schlecht/OK/Gut = diese Perzentile der "
         "Pool-Werte (bei 'niedriger ist besser' gespiegelt). Setzung, kein Messwert.",
     }
-    path = (a.config_dir or common.ROOT / "config") / ANKER_DATEI
+    path = (a.config_dir or common.ROOT / "config") / anker_datei(save)
     head = "# Automatisch erzeugt, nicht von Hand ändern (neu erzeugen: benchmark.py --anker-berechnen).\n"
     path.write_text(
         head + yaml.safe_dump({"meta": meta, "profile": res}, allow_unicode=True, sort_keys=False),
@@ -529,7 +547,8 @@ def main(argv=None) -> None:
         return
     anker_info = "Anker aus FM24 (Quelle FM Stag), für FM27 ungeprüft"
     if a.anker == "fm27":
-        anker_cfg = common.load_yaml(ANKER_DATEI, a.config_dir)
+        datei = anker_datei(common.resolve_save(a.save))
+        anker_cfg = common.load_yaml(datei, a.config_dir)
         if anker_cfg:
             prof = anker_anwenden(prof, (anker_cfg.get("profile") or {}).get(a.profil))
             m = anker_cfg.get("meta") or {}
@@ -540,7 +559,7 @@ def main(argv=None) -> None:
             )
         else:
             print(
-                "HINWEIS: config/anker_fm27.yaml fehlt, es gelten die FM24-Anker (--anker-berechnen).",
+                f"HINWEIS: config/{datei} fehlt, es gelten die FM24-Anker (--anker-berechnen).",
                 file=sys.stderr,
             )
 
@@ -612,7 +631,7 @@ def main(argv=None) -> None:
         sc = sc[sc["age"] <= a.max_alter]
     if a.liga:
         sc = sc[sc["league"].fillna("").str.contains(a.liga, case=False)]
-    lg = ligen.Ligen.laden(a.config_dir)
+    lg = ligen.Ligen.laden(a.config_dir, common.resolve_save(a.save))
     schema = (
         a.gewichtung or prof.get("gewichtung") or lg.standard
     )  # Profil legt Angriff/Verteidigung fest

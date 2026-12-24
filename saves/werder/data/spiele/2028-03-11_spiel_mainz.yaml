@@ -1,0 +1,99 @@
+# Automatisch aus F9-Export 20261127_140119_693.json und SpielLogger-Mitschnitt 2028-03-11_mainz.jsonl.gz
+datum: 2028-03-11
+gegner: Mainz
+ort: H
+wettbewerb: Bundesliga
+taktik_slot: Standard 2027/28
+werte:
+  tore:
+  - '1'
+  - '0'
+  ballbesitz:
+  - '63'
+  - '37'
+  schuesse:
+  - '7'
+  - '4'
+  schuesse_aufs_tor:
+  - '2'
+  - '2'
+  xg:
+  - 1,12
+  - 0,18
+  ppda:
+  - 13,39
+  - 19,53
+  grosschancen:
+  - '1'
+  - '0'
+  ecken:
+  - '5'
+  - '4'
+  prog_paesse:
+  - '46'
+  - '35'
+  passquote:
+  - '92'
+  - '83'
+  flankenquote:
+  - '11'
+  - '0'
+  fouls:
+  - '10'
+  - '14'
+  gelb:
+  - '1'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '131'
+  - '128'
+  notenschnitt:
+  - 7,2
+  - 6,5
+aufstellung:
+- slot: TW
+  spieler: Hein
+  uid: 28121290
+- slot: RV
+  spieler: Keidel
+  uid: 2000069240
+  rolle: AV
+- slot: IV r
+  spieler: Gechter
+  uid: 2000071246
+  rolle: SpIV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+- slot: LV
+  spieler: N'Diaye
+  uid: 12083698
+  rolle: FV
+- slot: DM r
+  spieler: Svanberg
+  uid: 93065023
+  rolle: B2B
+- slot: DM l
+  spieler: Amatucci
+  uid: 2000025303
+  rolle: DM
+- slot: M r
+  spieler: Erevbenagie
+  uid: 2000327141
+  rolle: FL
+- slot: M l
+  spieler: Medina
+  uid: 14241925
+- slot: OM z
+  spieler: Chuki
+  uid: 2000139344
+  rolle: VSm
+- slot: ST
+  spieler: Ilenikhena
+  uid: 2000214136
+  rolle: HRS
+  tore: 1

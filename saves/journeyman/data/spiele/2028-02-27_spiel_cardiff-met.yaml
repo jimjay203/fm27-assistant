@@ -1,0 +1,92 @@
+# Automatisch aus F3-Export 20261205_123439_512.json und SpielLogger-Mitschnitt 2028-02-27_cardiff-met.jsonl.gz
+datum: 2028-02-27
+gegner: Cardiff Met
+ort: H
+wettbewerb: FAW Women's Cup
+taktik_slot: null
+werte:
+  tore:
+  - '0'
+  - '1'
+  ballbesitz:
+  - '51'
+  - '49'
+  schuesse:
+  - '13'
+  - '8'
+  schuesse_aufs_tor:
+  - '5'
+  - '4'
+  xg:
+  - 0,57
+  - 1,30
+  ppda:
+  - 32,43
+  - 18,88
+  grosschancen:
+  - '0'
+  - '1'
+  ecken:
+  - '7'
+  - '6'
+  prog_paesse:
+  - '28'
+  - '30'
+  passquote:
+  - '89'
+  - '90'
+  flankenquote:
+  - '7'
+  - '14'
+  fouls:
+  - '6'
+  - '11'
+  gelb:
+  - '2'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '117'
+  - '114'
+  notenschnitt:
+  - 6,6
+  - 7,0
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+- slot: RV
+  spieler: Davies
+  uid: '2000386107'
+  rolle: AV
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+  rolle: IV
+- slot: IV l
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: LV
+  spieler: Morphet
+  uid: '2000169036'
+  rolle: AV
+- slot: DM
+  spieler: Rowe
+  uid: '2000109362'
+- slot: M zr
+  spieler: Murray
+  uid: '2000382290'
+- slot: M z
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: OM
+- slot: ST r
+  spieler: Cassanova
+  uid: '2002096270'
+  rolle: HRS
+- slot: ST l
+  spieler: Jones
+  uid: '2000511647'

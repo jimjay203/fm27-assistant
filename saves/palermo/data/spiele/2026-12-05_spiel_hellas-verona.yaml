@@ -1,0 +1,96 @@
+# Automatisch aus F3-Export 20261213_124933_779.json und SpielLogger-Mitschnitt 2026-12-05_hellas-verona.jsonl.gz
+datum: 2026-12-05
+gegner: Hellas Verona
+ort: A
+wettbewerb: Serie B
+taktik_slot: null
+werte:
+  tore:
+  - '0'
+  - '0'
+  ballbesitz:
+  - '63'
+  - '37'
+  schuesse:
+  - '11'
+  - '10'
+  schuesse_aufs_tor:
+  - '5'
+  - '2'
+  xg:
+  - 0,97
+  - 1,30
+  ppda:
+  - 10,78
+  - 27,23
+  grosschancen:
+  - '0'
+  - '2'
+  ecken:
+  - '7'
+  - '4'
+  prog_paesse:
+  - '73'
+  - '46'
+  passquote:
+  - '91'
+  - '88'
+  flankenquote:
+  - '0'
+  - '20'
+  fouls:
+  - '12'
+  - '2'
+  gelb:
+  - '1'
+  - '0'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '125'
+  - '125'
+  notenschnitt:
+  - 6,9
+  - 6,8
+aufstellung:
+- slot: TW
+  spieler: Perin
+  uid: 43044345
+  rolle: TW
+- slot: IV r
+  spieler: Cassandro
+  uid: 43296005
+- slot: IV z
+  spieler: Bani
+  uid: 43091093
+  rolle: SpIV
+- slot: IV l
+  spieler: Ceccaroni
+  uid: 43113705
+- slot: FV r
+  spieler: Pierozzi
+  uid: 43392081
+  rolle: FV
+- slot: DM r
+  spieler: Segre
+  uid: 43153083
+  rolle: DM
+- slot: DM l
+  spieler: Ranocchia
+  uid: 43375253
+- slot: FV l
+  spieler: Bozzolan
+  uid: 2000019146
+  rolle: FV
+- slot: OM r
+  spieler: Johnsen
+  uid: 53116120
+  rolle: AS
+- slot: OM l
+  spieler: Strefezza
+  uid: 19223093
+  rolle: IAS
+- slot: ST
+  spieler: Pohjanpalo
+  uid: 33027508

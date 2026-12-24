@@ -467,7 +467,8 @@ def test_resolve_save_env(monkeypatch):
     assert common.resolve_save() == "foo"
     assert common.resolve_save("bar") == "bar"
     monkeypatch.delenv("FM27_SAVE")
-    assert common.resolve_save() == "werder"  # aus CLAUDE.md
+    aktiv = (common.ROOT / "CLAUDE.md").read_text(encoding="utf-8")
+    assert f"Aktiver Save: saves/{common.resolve_save()}/" in aktiv
 
 
 def test_schema_is_sqlite():

@@ -1,0 +1,96 @@
+# Automatisch aus F3-Export 20261216_195706_762.json und SpielLogger-Mitschnitt 2027-02-20_cremonese.jsonl.gz
+datum: 2027-02-20
+gegner: Cremonese
+ort: A
+wettbewerb: Serie B
+taktik_slot: null
+werte:
+  tore:
+  - '1'
+  - '1'
+  ballbesitz:
+  - '50'
+  - '50'
+  schuesse:
+  - '9'
+  - '12'
+  schuesse_aufs_tor:
+  - '6'
+  - '8'
+  xg:
+  - 1,28
+  - 1,01
+  ppda:
+  - 13,97
+  - 25,32
+  grosschancen:
+  - '1'
+  - '0'
+  ecken:
+  - '3'
+  - '8'
+  prog_paesse:
+  - '56'
+  - '53'
+  passquote:
+  - '89'
+  - '89'
+  flankenquote:
+  - '23'
+  - '19'
+  fouls:
+  - '6'
+  - '4'
+  gelb:
+  - '0'
+  - '2'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '128'
+  - '129'
+  notenschnitt:
+  - 6,9
+  - 6,8
+aufstellung:
+- slot: TW
+  spieler: Perin
+  uid: 43044345
+- slot: IV r
+  spieler: Cassandro
+  uid: 43296005
+- slot: IV z
+  spieler: Bani
+  uid: 43091093
+- slot: IV l
+  spieler: Ceccaroni
+  uid: 43113705
+- slot: FV r
+  spieler: Pierozzi
+  uid: 43392081
+  rolle: FV
+- slot: DM r
+  spieler: Mazzitelli
+  uid: 43093356
+  rolle: DM
+- slot: DM l
+  spieler: Ranocchia
+  uid: 43375253
+- slot: FV l
+  spieler: Augello
+  uid: 43096264
+  rolle: FV
+  vorlagen: 1
+- slot: OM zr
+  spieler: Kike Pérez
+  uid: 67213140
+  rolle: VSm
+- slot: OM zl
+  spieler: Moerstedt
+  uid: 2000230641
+  rolle: ZwS
+- slot: ST
+  spieler: Anísio
+  uid: 2000411042
+  tore: 1

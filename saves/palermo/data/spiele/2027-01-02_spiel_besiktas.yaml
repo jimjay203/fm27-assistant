@@ -1,0 +1,96 @@
+# Aus F3-Export 20261214_213603_274.json (ohne Mitschnitt: keine Tore/Vorlagen je Spieler)
+datum: 2027-01-02
+gegner: Beşiktaş
+ort: H
+wettbewerb: Testspiel
+taktik_slot: null
+werte:
+  tore:
+  - '1'
+  - '3'
+  ballbesitz:
+  - '56'
+  - '44'
+  schuesse:
+  - '8'
+  - '20'
+  schuesse_aufs_tor:
+  - '5'
+  - '13'
+  xg:
+  - 1,33
+  - 2,52
+  ppda:
+  - 11,15
+  - 28,42
+  grosschancen:
+  - '1'
+  - '3'
+  ecken:
+  - '11'
+  - '11'
+  prog_paesse:
+  - '42'
+  - '50'
+  passquote:
+  - '89'
+  - '89'
+  flankenquote:
+  - '5'
+  - '30'
+  fouls:
+  - '7'
+  - '6'
+  gelb:
+  - '0'
+  - '2'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '125'
+  - '126'
+  notenschnitt:
+  - 6,6
+  - 7,1
+aufstellung:
+- slot: TW
+  spieler: Perin
+  rolle: TW
+  uid: 43044345
+- slot: IV r
+  spieler: Cassandro
+  uid: 43296005
+- slot: IV z
+  spieler: Bani
+  rolle: SpIV
+  uid: 43091093
+- slot: IV l
+  spieler: Pierozzi
+  uid: 43392081
+- slot: FV r
+  spieler: Lulli
+  rolle: FV
+  uid: 2000298875
+- slot: DM r
+  spieler: Segre
+  rolle: DM
+  uid: 43153083
+- slot: DM l
+  spieler: Bašić
+  uid: '24047067'
+- slot: FV l
+  spieler: Augello
+  rolle: FV
+  uid: 43096264
+- slot: OM zr
+  spieler: Hernani Jr
+  rolle: OM
+  uid: 19163503
+- slot: OM zl
+  spieler: Palumbo
+  rolle: ZwS
+  uid: 43161989
+- slot: ST
+  spieler: Johnsen
+  uid: 53116120

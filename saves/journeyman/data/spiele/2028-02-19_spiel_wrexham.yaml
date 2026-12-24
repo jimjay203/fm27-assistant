@@ -1,0 +1,98 @@
+# Automatisch aus F3-Export 20261205_123434_889.json und SpielLogger-Mitschnitt 2028-02-19_wrexham.jsonl.gz
+datum: 2028-02-19
+gegner: Wrexham
+ort: A
+wettbewerb: Adran Premier
+taktik_slot: null
+werte:
+  tore:
+  - '2'
+  - '3'
+  ballbesitz:
+  - '54'
+  - '46'
+  schuesse:
+  - '13'
+  - '10'
+  schuesse_aufs_tor:
+  - '8'
+  - '5'
+  xg:
+  - 1,68
+  - 1,44
+  ppda:
+  - 17,85
+  - 19,67
+  grosschancen:
+  - '1'
+  - '2'
+  ecken:
+  - '4'
+  - '5'
+  prog_paesse:
+  - '48'
+  - '49'
+  passquote:
+  - '90'
+  - '89'
+  flankenquote:
+  - '18'
+  - '20'
+  fouls:
+  - '9'
+  - '9'
+  gelb:
+  - '1'
+  - '0'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '125'
+  - '126'
+  notenschnitt:
+  - 6,8
+  - 6,9
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+- slot: RV
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: AV
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+  rolle: IV
+- slot: IV l
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: LV
+  spieler: Morphet
+  uid: '2000169036'
+  rolle: AV
+- slot: DM
+  spieler: Rowe
+  uid: '2000109362'
+- slot: M zr
+  spieler: Murray
+  uid: '2000382290'
+- slot: M z
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: OM
+- slot: M zl
+  spieler: Richards
+  uid: '2000396224'
+- slot: ST r
+  spieler: Cassanova
+  uid: '2002096270'
+  rolle: HRS
+  tore: 1
+  vorlagen: 1
+- slot: ST l
+  spieler: Jones
+  uid: '2000511647'
+  tore: 1

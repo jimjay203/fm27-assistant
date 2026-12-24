@@ -1,0 +1,96 @@
+# Automatisch aus F3-Export 20261213_071403_940.json und SpielLogger-Mitschnitt 2026-11-01_vicenza.jsonl.gz
+datum: 2026-11-01
+gegner: Vicenza
+ort: H
+wettbewerb: Serie B
+taktik_slot: null
+werte:
+  tore:
+  - '0'
+  - '1'
+  ballbesitz:
+  - '57'
+  - '43'
+  schuesse:
+  - '13'
+  - '3'
+  schuesse_aufs_tor:
+  - '6'
+  - '1'
+  xg:
+  - 1,10
+  - 0,49
+  ppda:
+  - 10,33
+  - 16,41
+  grosschancen:
+  - '1'
+  - '1'
+  ecken:
+  - '6'
+  - '3'
+  prog_paesse:
+  - '57'
+  - '38'
+  passquote:
+  - '88'
+  - '84'
+  flankenquote:
+  - '17'
+  - '0'
+  fouls:
+  - '5'
+  - '11'
+  gelb:
+  - '2'
+  - '3'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '125'
+  - '120'
+  notenschnitt:
+  - 6,6
+  - 7,0
+aufstellung:
+- slot: TW
+  spieler: Perin
+  uid: 43044345
+  rolle: TW
+- slot: IV r
+  spieler: Cassandro
+  uid: 43296005
+- slot: IV z
+  spieler: Bani
+  uid: 43091093
+  rolle: SpIV
+- slot: IV l
+  spieler: Barba
+  uid: 43067335
+- slot: FV r
+  spieler: Gyasi
+  uid: 43112998
+  rolle: FV
+- slot: DM r
+  spieler: Segre
+  uid: 43153083
+  rolle: DM
+- slot: DM l
+  spieler: Ranocchia
+  uid: 43375253
+- slot: FV l
+  spieler: Augello
+  uid: 43096264
+  rolle: FV
+- slot: OM r
+  spieler: Strefezza
+  uid: 19223093
+  rolle: AS
+- slot: OM l
+  spieler: Johnsen
+  uid: 53116120
+  rolle: IAS
+- slot: ST
+  spieler: Pohjanpalo
+  uid: 33027508

@@ -1,0 +1,96 @@
+# Automatisch aus F9-Export 20261127_031757_596.json und SpielLogger-Mitschnitt 2028-02-23_monchengladbach.jsonl.gz
+datum: 2028-02-23
+gegner: Mönchengladbach
+ort: A
+wettbewerb: Bundesliga
+taktik_slot: 4-1-3-2 BTN Konter
+werte:
+  tore:
+  - '1'
+  - '0'
+  ballbesitz:
+  - '54'
+  - '46'
+  schuesse:
+  - '7'
+  - '18'
+  schuesse_aufs_tor:
+  - '5'
+  - '8'
+  xg:
+  - 1,36
+  - 1,58
+  ppda:
+  - 15,04
+  - 13,00
+  grosschancen:
+  - '2'
+  - '1'
+  ecken:
+  - '6'
+  - '13'
+  prog_paesse:
+  - '38'
+  - '42'
+  passquote:
+  - '87'
+  - '86'
+  flankenquote:
+  - '20'
+  - '14'
+  fouls:
+  - '9'
+  - '13'
+  gelb:
+  - '2'
+  - '4'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '122'
+  - '124'
+  notenschnitt:
+  - 7,2
+  - 6,6
+aufstellung:
+- slot: TW
+  spieler: Hein
+  uid: 28121290
+- slot: RV
+  spieler: Arthur
+  uid: 2000073449
+  rolle: AV
+  vorlagen: 1
+- slot: IV r
+  spieler: Gechter
+  uid: 2000071246
+  rolle: SpIV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+- slot: LV
+  spieler: N'Diaye
+  uid: 12083698
+  rolle: AV
+- slot: DM
+  spieler: Lynen
+  uid: 18096574
+- slot: M zr
+  spieler: Yamamoto
+  uid: 45112992
+- slot: M z
+  spieler: Gulliksen
+  uid: 53167331
+  rolle: OM
+- slot: M zl
+  spieler: Medina
+  uid: 14241925
+- slot: ST r
+  spieler: Grüll
+  uid: 16195163
+  tore: 1
+- slot: ST l
+  spieler: Ilenikhena
+  uid: 2000214136

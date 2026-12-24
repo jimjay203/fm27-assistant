@@ -4,11 +4,19 @@ Voraussetzung: FM27 läuft, FMMT-27 (github.com/fmoreoo/FMMT-27, GPL-3.0, eigene
 gestartet (`python server.py`, 127.0.0.1:8627). Es wird nur die HTTP-API abgefragt; kein GPL-Code
 in diesem Repo, keine Exporte nötig. Snapshot-Typ `live` (Werte exakt aus dem Speicher).
 
-Nicht gespeichert: CA/PA, Persönlichkeit, versteckte Attribute, Positionswerte. Attribute nur für
-eigene Spieler (Club ID bzw. Loaned From ID in my_clubs); fremde Spieler haben im Spiel nur
-Scouting-Spannen. Mapping + Pflicht-Kalibrierung (Gehalt/Attribut-Skala): config/live_spalten.yaml.
+Nicht gespeichert: CA/PA, Persönlichkeit, versteckte Attribute, Positionswerte. Attribute eigener
+Spieler (Club ID bzw. Loaned From ID in my_clubs) exakt; fremde Spieler nur vergröbert als feste Stufen
+(1-5, 6-10, …; `attribut_stufe_fremd`) - der exakte Wert wird weder gespeichert noch angezeigt.
+Mapping + Pflicht-Kalibrierung (Gehalt/Attribut-Skala): config/live_spalten.yaml.
+
+Ein Abruf schreibt zwei Snapshots und ersetzt damit Kader- und Suche-Export:
+  kader  `live_kader_<Datum>`  eigene Spieler (inkl. Leihen)
+  live   `live_pool_<Datum>`   fremde Profis aus Ranking-Ligen + früher exportierte Spieler; je Saison
+                               bleibt nur der neueste Pool-Stand (Saisonende = Vorsaison-Basis)
 
 Aufruf:  uv run python scripts/live.py --save werder [--scope competitive|league|all|cups|continental]
+         "Stand holen": startet den Reader bei Bedarf selbst und beendet ihn danach wieder (--kein-fmmt: nicht);
+         dasselbe macht der Knopf "Stand holen" im Kaderplaner.
 Prüfen:  uv run python scripts/live.py --zeige "Name"      (zeigt Rohwerte, schreibt nichts)
 """
 
@@ -24,8 +32,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common
+import fmmt
 import fmparse
+import ligen
 import namen
+import per90
 
 _spec = importlib.util.spec_from_file_location(
     "fm_import", Path(__file__).resolve().parent / "import.py"
@@ -59,8 +70,47 @@ def _num(v) -> float | None:
     return None if v is None or isinstance(v, bool) else float(v)
 
 
+STUFE_MIN = 3  # schmaler wäre praktisch der exakte Wert
+
+
+def stufe(v: int, breite: int) -> tuple[int, int]:
+    """Feste Stufe (lo, hi), in der v liegt: bei Breite 5 -> 1-5, 6-10, 11-15, 16-20. Nicht um v zentriert."""
+    breite = max(STUFE_MIN, int(breite))
+    lo = (v - 1) // breite * breite + 1
+    return lo, min(lo + breite - 1, 20)
+
+
+def attr_packen(c: dict, cfg: dict) -> bytes | None:
+    """Attribute einer convert_row-Zeile kompakt: [Stufenbreite (0 = exakt), 47 Werte bzw. Stufen-Untergrenzen]."""
+    if c["attrs"]:
+        return bytes([0, *(int(v) for v in c["attrs"].values())])
+    if c["spannen"]:
+        breite = max(STUFE_MIN, int(cfg.get("attribut_stufe_fremd", 5)))
+        return bytes([breite, *(lo for lo, _ in c["spannen"].values())])
+    return None
+
+
+def attr_entpacken(roh: bytes, attribute: list[str]) -> dict[str, tuple]:
+    """-> {Attribut: (Wert, lo, hi)} wie rollen_attr.attribute_laden."""
+    breite = roh[0]
+    if not breite:
+        return {n: (v, v, v) for n, v in zip(attribute, roh[1:])}
+    return {n: (None, lo, min(lo + breite - 1, 20)) for n, lo in zip(attribute, roh[1:])}
+
+
+def liga_land(lg, division, land) -> tuple:
+    """Live-Division (mit Sponsor) -> (Liga, Land) wie in den Exporten und im Ranking; unbekannt: unverändert."""
+    e = lg.aufloesen(division) if division else None
+    if e is None:
+        return division, land
+    if land and land != e["land"] and (e["liga"], land) in lg.ranking:
+        return e["liga"], land  # gleichnamige Liga im Land des Vereins
+    return e["liga"], e["land"]
+
+
 def convert_row(row: dict, cfg: dict, own: set[str], derived: dict | None = None) -> dict:
-    """FMMT-Zeile -> {uid, core, stats, attrs (nur eigene), info}. Rein, ohne DB-Zugriff."""
+    """FMMT-Zeile -> {uid, core, stats, attrs (nur eigene, exakt), spannen (nur fremde, Stufen), info}.
+    Rein, ohne DB-Zugriff."""
     mins = _num(row.get("Mins")) or 0.0
     stats: dict[str, float] = {}
     for col, spec in (cfg.get("stats") or {}).items():
@@ -79,6 +129,10 @@ def convert_row(row: dict, cfg: dict, own: set[str], derived: dict | None = None
     for name, (zaehler, nenner) in (derived or {}).items():  # wie import.py (spalten.yaml)
         if stats.get(nenner):
             stats[name] = stats.get(zaehler, 0.0) / stats[nenner] * 100
+
+    if str(row.get(cfg["kern"]["position"]) or "").startswith("GK"):
+        # Torhüter nutzen Feldspieler-Zähler mit: "Clr/90" steht dort nicht für geklärte Bälle (Export: 0)
+        stats.pop("klaerungen", None)
 
     team = row.get("Team") or "unbekannt"
     senior = team in (cfg.get("nur_team") or [team])
@@ -101,12 +155,17 @@ def convert_row(row: dict, cfg: dict, own: set[str], derived: dict | None = None
             value *= (cfg.get("wert") or {}).get("faktor", 1.0)
 
     mine = is_own(row, own)
-    attrs = None
+    attrs = spannen = None
     names = list((cfg.get("attribute") or {}).values())
     raw_attrs = row.get("Attrs")
-    if mine and raw_attrs and len(raw_attrs) == len(names):
+    if raw_attrs and len(raw_attrs) == len(names):
         scale = cfg.get("attribut_skala", 5)
-        attrs = {n: max(1, round(v / scale)) for n, v in zip(names, raw_attrs)}
+        werte = {n: max(1, round(v / scale)) for n, v in zip(names, raw_attrs)}
+        if mine:
+            attrs = werte
+        else:
+            breite = cfg.get("attribut_stufe_fremd", 5)
+            spannen = {n: stufe(v, breite) for n, v in werte.items()}
 
     info = {"quelle": "speicher"}
     club_own = str(row.get("Club ID")) in own
@@ -118,7 +177,15 @@ def convert_row(row: dict, cfg: dict, own: set[str], derived: dict | None = None
     elif owner_own:
         info["eigen"] = "leihe_aus"  # gehört uns, spielt anderswo
     info["team"] = team
+    if row.get("Nation"):
+        info["nation"] = row["Nation"]
+    if row.get("Height"):
+        info["groesse"] = f"{int(row['Height'])} cm"
+    fuss = {"Right": "Rechts", "Left": "Links", "Either": "Beide"}.get(row.get("Preferred Foot"))
+    if fuss:
+        info["starker_fuss"] = fuss
     # Nur mit dem Fork von FMMT-27 (fm27-assistant-extensions) und nur für eigene Spieler vorhanden.
+    # (Ebenfalls nur im Fork: Nation, Geburtsdatum, Starts/Einwechslungen, Leihbeginn/-ende.)
     if row.get("Squad Role"):
         info["rolle"] = row["Squad Role"]  # wie Export-Spalte "Einsatzzeiten"; bei Leihe ein fehlt sie
     if row.get("Morale") is not None:
@@ -137,9 +204,13 @@ def convert_row(row: dict, cfg: dict, own: set[str], derived: dict | None = None
             "wage": wage,
             "value": value,
             "contract_end": fmparse.parse_date(row.get(k["contract_end"])),
+            "birthdate": row.get("Birth Date"),
+            "loan_start": row.get("Loan Start"),
+            "loan_end": row.get("Loan End"),
         },
         "stats": stats,
         "attrs": attrs,
+        "spannen": spannen,
         "info": info,
         "own": mine,
     }
@@ -178,9 +249,78 @@ def club_countries(conn, save: str) -> dict[str, str]:
     return dict(rows)  # späterer Snapshot überschreibt früheren
 
 
+def bekannte_uids(conn, save: str) -> set[str]:
+    """Spieler aus echten Exporten des Saves (nicht aus früheren Live-Abrufen): bleiben immer im Pool."""
+    return {
+        str(r[0])
+        for r in conn.execute(
+            "SELECT DISTINCT p.player_uid FROM players p JOIN snapshots s ON s.id = p.snapshot_id "
+            "WHERE s.save = ? AND s.view_type IN ('kader', 'suche') AND s.source_file NOT LIKE 'live\\_%' ESCAPE '\\'",
+            (save,),
+        )
+    }
+
+
+def alte_pools_loeschen(conn, save: str, datum: str, grenze: str) -> int:
+    """Frühere Pool-Stände derselben Saison: die Saisonbasis nutzt ohnehin nur den letzten (spart je ~200 MB).
+    Kader-Stände, Exporte und ältere Live-Snapshots bleiben."""
+    saison = per90.saison_von(datum, grenze)
+    alt = [
+        sid
+        for sid, d in conn.execute(
+            "SELECT id, ingame_date FROM snapshots WHERE save = ? AND view_type = 'live' "
+            "AND source_file LIKE 'live\\_pool\\_%' ESCAPE '\\' AND ingame_date <= ?",
+            (save, datum),
+        )
+        if per90.saison_von(d, grenze) == saison
+    ]
+    for sid in alt:
+        fm_import._delete_snapshot(conn, sid)
+    return len(alt)
+
+
+def _spieler_schreiben(conn, sid: int, c: dict) -> None:
+    uid, p = c["uid"], c["core"]
+    conn.execute(
+        "INSERT OR REPLACE INTO players(snapshot_id, player_uid, name, club, league, position, age, "
+        "wage, value, contract_end, minutes, value_min, value_max, wage_min, wage_max, club_country, "
+        "birthdate, loan_start, loan_end) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        (
+            sid, uid, p["name"], p["club"], p["league"], p["position"], p["age"],
+            p["wage"], p["value"], p["contract_end"], p["minutes"],
+            p["value"], p["value"], p["wage"], p["wage"], p["club_country"],
+            p["birthdate"], p["loan_start"], p["loan_end"],
+        ),
+    )  # fmt: skip
+    conn.executemany(
+        "INSERT OR REPLACE INTO player_info VALUES(?,?,?,?)",
+        [(sid, uid, feld, text) for feld, text in c["info"].items()],
+    )
+    conn.executemany(
+        "INSERT OR REPLACE INTO player_stats VALUES(?,?,?,?)",
+        [(sid, uid, name, v) for name, v in c["stats"].items()],
+    )
+    zeilen = [(sid, uid, a, v, 0, v, v) for a, v in (c["attrs"] or {}).items()]
+    zeilen += [(sid, uid, a, None, 1, lo, hi) for a, (lo, hi) in (c["spannen"] or {}).items()]
+    conn.executemany("INSERT OR REPLACE INTO player_attributes VALUES(?,?,?,?,?,?,?)", zeilen)
+
+
+def letzter_verein(conn, save: str) -> str | None:
+    """Häufigster Verein im neuesten Kader-Stand des Saves (Export oder Live)."""
+    r = conn.execute(
+        "SELECT club FROM players WHERE club IS NOT NULL AND snapshot_id = (SELECT id FROM snapshots "
+        "WHERE save = ? AND view_type = 'kader' ORDER BY ingame_date DESC, id DESC LIMIT 1) "
+        "GROUP BY club ORDER BY COUNT(*) DESC LIMIT 1",
+        (save,),
+    ).fetchone()
+    return r[0] if r else None
+
+
 def import_live(
-    conn, save: str, resp: dict, cfg: dict, warn, derived: dict | None = None, config_dir=None
+    conn, save: str, resp: dict, cfg: dict, warn, derived: dict | None = None, config_dir=None,
+    vereinswechsel: bool = False,
 ) -> dict:
+    """Ein Abruf -> zwei Snapshots: eigene Spieler als `kader`, der gefilterte fremde Pool als `live`."""
     if not (cfg.get("gehalt") or {}).get("periode"):
         common.die(
             "config/live_spalten.yaml: gehalt.periode fehlt. Erst kalibrieren: "
@@ -191,76 +331,100 @@ def import_live(
     date = _ingame_date(resp)
     own = own_club_uids(resp)
     if not own:
-        warn(
-            "my_clubs leer – keine eigenen Spieler erkannt, es werden keine Attribute gespeichert."
-        )
+        warn("my_clubs leer – keine eigenen Spieler erkannt, es wird kein Kader-Stand gespeichert.")
     countries = club_countries(conn, save)
     export, alias = namen.export_namen(conn, save), namen.alias_laden(config_dir)
-    n_own = n_attr = 0
-    verlauf: dict[str, dict] = {}
-    abweichend: list[str] = []
-    with conn:
-        sid = fm_import._replace_snapshot(conn, save, f"live_{date}", date, "live")
-        seen: set[str] = set()
-        for row in resp.get("rows") or []:
-            c = convert_row(row, cfg, own, derived)
-            uid = c["uid"]
-            if uid in seen:
+    lg = ligen.Ligen.laden(config_dir, save)
+    bekannt = bekannte_uids(conn, save)
+    kader, pool, abweichend = [], [], []
+    seen: set[str] = set()
+    for row in resp.get("rows") or []:
+        c = convert_row(row, cfg, own, derived)
+        uid = c["uid"]
+        if uid in seen:
+            continue
+        seen.add(uid)
+        p = c["core"]
+        if not c["own"]:  # Pool: Profis aus Ranking-Ligen, sonst nur früher exportierte Spieler
+            if uid not in bekannt and not (c["info"]["team"] == "Senior Team" and lg.aufloesen(p["league"])):
                 continue
-            seen.add(uid)
-            p = c["core"]
-            anzeige = namen.anzeige_name(uid, p["name"], export, alias)
-            if anzeige != p["name"]:
-                c["info"]["name_live"] = p["name"]  # Live-Name (Speicher) weicht vom Exportnamen ab
-                if c["own"]:
-                    abweichend.append(f"{p['name']} -> {anzeige}")
-                p["name"] = anzeige
-            conn.execute(
-                "INSERT OR REPLACE INTO players(snapshot_id, player_uid, name, club, league, "
-                "position, age, wage, value, contract_end, minutes, value_min, value_max, "
-                "wage_min, wage_max, club_country) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                (
-                    sid, uid, p["name"], p["club"], p["league"], p["position"], p["age"],
-                    p["wage"], p["value"], p["contract_end"], p["minutes"],
-                    p["value"], p["value"], p["wage"], p["wage"], countries.get(p["club"]),
-                ),
-            )  # fmt: skip
-            for field, val in c["info"].items():
-                conn.execute(
-                    "INSERT OR REPLACE INTO player_info VALUES(?,?,?,?)", (sid, uid, field, val)
-                )
-            for name, v in c["stats"].items():
-                conn.execute(
-                    "INSERT OR REPLACE INTO player_stats VALUES(?,?,?,?)", (sid, uid, name, v)
-                )
-            if c["attrs"]:
-                n_attr += 1
-                verlauf[uid] = c["attrs"]
-                for attr, v in c["attrs"].items():
-                    conn.execute(
-                        "INSERT OR REPLACE INTO player_attributes VALUES(?,?,?,?,?,?,?)",
-                        (sid, uid, attr, v, 0, v, v),
-                    )
-            n_own += c["own"]
+        anzeige = namen.anzeige_name(uid, p["name"], export, alias)
+        if anzeige != p["name"]:
+            c["info"]["name_live"] = p["name"]  # Live-Name (Speicher) weicht vom Exportnamen ab
+            if c["own"]:
+                abweichend.append(f"{p['name']} -> {anzeige}")
+            p["name"] = anzeige
+        if p["league"]:
+            c["info"]["division_live"] = p["league"]
+        p["league"], p["club_country"] = liga_land(lg, p["league"], countries.get(p["club"]))
+        (kader if c["own"] else pool).append(c)
+    if not seen:
+        common.die("FM27 hat keine Spieler geliefert (Spielstand geladen?). Nichts gespeichert.")
+    # Schutz gegen den falschen Spielstand: in FM27 kann ein anderer Save geladen sein als der gewählte
+    alt = letzter_verein(conn, save)
+    clubs = [c["core"]["club"] for c in kader if c["core"]["club"]]
+    neu = max(set(clubs), key=clubs.count) if clubs else None
+    if alt and neu and alt != neu and not vereinswechsel:
+        common.die(
+            f"In FM27 ist der Verein '{neu}' geladen, der letzte Kader von Save '{save}' ist '{alt}'. "
+            "Nichts gespeichert. Falscher Save? (--save) Nach einem Vereinswechsel: scripts/live.py --vereinswechsel."
+        )
+    if not pool:
+        warn("Keine fremden Spieler im Pool – der bisherige Pool-Stand bleibt unverändert.")
+    with conn:
+        sid_pool = None
+        if pool:
+            alte_pools_loeschen(conn, save, date, per90.saison_cfg(config_dir)["grenze"])
+            sid_pool = fm_import._replace_snapshot(conn, save, f"live_pool_{date}", date, "live")
+            for c in pool:
+                _spieler_schreiben(conn, sid_pool, c)
+        sid_kader = None
+        if kader:  # nach dem Pool: bei gleichem Datum gewinnt die höhere Snapshot-ID
+            sid_kader = fm_import._replace_snapshot(conn, save, f"live_kader_{date}", date, "kader")
+            for c in kader:
+                _spieler_schreiben(conn, sid_kader, c)
+    verlauf = {c["uid"]: c["attrs"] for c in kader if c["attrs"]}
     attribute_mitschreiben(conn, save, verlauf, date)  # Verlauf wie beim Laden im Kaderplaner
-    n_no_country = sum(
-        1 for r in conn.execute("SELECT club_country FROM players WHERE snapshot_id=?", (sid,))
-        if r[0] is None
-    )  # fmt: skip
+    n_no_country = sum(1 for c in kader + pool if c["core"]["club"] and not c["core"]["club_country"])
     if n_no_country:
         warn(
-            f"{n_no_country} Spieler ohne Land des Vereins (kein früherer Export für den Verein) "
+            f"{n_no_country} Spieler ohne Land des Vereins (Liga nicht im Ranking und kein Export) "
             "-> kein Liga-Ranking, Perzentil-Gruppen nur nach Liga-Name."
         )
     if abweichend:
         warn("Live-Namen eigener Spieler durch Exportnamen ersetzt (gleiche uid): " + ", ".join(abweichend))
     return {
-        "snapshot": sid,
+        "snapshot": sid_pool,
+        "kader_snapshot": sid_kader,
         "date": date,
-        "spieler": len(seen),
-        "eigene": n_own,
-        "mit_attr": n_attr,
+        "spieler": len(kader) + len(pool),
+        "gelesen": len(seen),
+        "eigene": len(kader),
+        "pool": len(pool),
+        "mit_attr": len(verlauf),
     }
+
+
+def lesen(url: str, warn, scope: str = "competitive", nur_mit_minuten: bool = False) -> dict:
+    """Alle Spieler vom laufenden Reader; bricht ab, wenn FM27 nicht lesbar ist."""
+    status = api_get(url, "/api/status", timeout=15)
+    if not status.get("ok"):
+        common.die(f"FMMT-27: {status.get('error', 'kein FM27-Prozess gefunden')}")
+    if not status.get("build_known"):
+        warn(f"Spielbuild {status.get('build')} ist dem Reader nicht bekannt – Werte stichprobenartig prüfen.")
+    resp = api_get(url, f"/api/players?scope={scope}" + ("" if nur_mit_minuten else "&all=1"))
+    if not resp.get("ok"):
+        common.die(f"FMMT-27: {resp.get('error', 'Fehler beim Lesen der Spieler')}")
+    for w in resp.get("warnings") or []:
+        warn(f"Reader: {w}")
+    return resp
+
+
+def stand_holen(conn, save: str, url: str, warn, config_dir=None) -> dict:
+    """Lesen und speichern (Kader + Pool) in einem Schritt, für den Knopf im Kaderplaner."""
+    cfg = common.load_yaml("live_spalten.yaml", config_dir)
+    derived = common.load_yaml("spalten.yaml", config_dir).get("abgeleitet") or {}
+    return import_live(conn, save, lesen(url, warn), cfg, warn, derived, config_dir)
 
 
 def namen_pruefen(conn, save: str, resp: dict, config_dir=None) -> list[dict]:
@@ -305,25 +469,27 @@ def main(argv=None) -> None:
         action="store_true",
         help="eigene Spieler, deren Live-Name vom Exportnamen abweicht (oder ohne Export), auflisten; nichts speichern",
     )
+    ap.add_argument("--fmmt", help=f"FMMT-27-Ordner (Default: $FM27_FMMT oder {fmmt.FMMT_STANDARD})")
+    ap.add_argument("--kein-fmmt", action="store_true", help="FMMT-27-Reader nicht mitstarten")
+    ap.add_argument("--vereinswechsel", action="store_true",
+                    help="speichern, obwohl der geladene Verein nicht zum letzten Kader des Saves passt")
     a = ap.parse_args(argv)
+    if not (a.zeige or a.namen) and (a.scope != "competitive" or a.nur_mit_minuten):
+        common.die("Speichern geht nur vollständig: --scope/--nur-mit-minuten nur zusammen mit --zeige oder --namen.")
 
     cfg = common.load_yaml("live_spalten.yaml", a.config_dir)
     if not cfg:
         common.die("config/live_spalten.yaml fehlt.")
-    status = api_get(a.url, "/api/status", timeout=15)
-    if not status.get("ok"):
-        common.die(f"FMMT-27: {status.get('error', 'kein FM27-Prozess gefunden')}")
     warn = lambda m: print(f"  WARNUNG: {m}", file=sys.stderr)
-    if not status.get("build_known"):
-        warn(
-            f"Spielbuild {status.get('build')} ist dem Reader nicht bekannt – Werte stichprobenartig prüfen."
-        )
-    print(f"Lese Spieler (scope={a.scope}) … kann ~10 s+ dauern", file=sys.stderr)
-    resp = api_get(a.url, f"/api/players?scope={a.scope}" + ("" if a.nur_mit_minuten else "&all=1"))
-    if not resp.get("ok"):
-        common.die(f"FMMT-27: {resp.get('error', 'Fehler beim Lesen der Spieler')}")
-    for w in resp.get("warnings") or []:
-        warn(f"Reader: {w}")
+    reader = None if a.kein_fmmt else fmmt.Reader(a.url, fmmt.ordner(a.fmmt))
+    try:
+        if reader:
+            print(f"FMMT-27-Reader: {reader.sicherstellen(30)}", file=sys.stderr)
+        print(f"Lese Spieler (scope={a.scope}) … dauert ~1 Minute", file=sys.stderr)
+        resp = lesen(a.url, warn, a.scope, a.nur_mit_minuten)
+    finally:
+        if reader:
+            reader.stoppen()  # nur einen selbst gestarteten
 
     if a.zeige:
         own = own_club_uids(resp)
@@ -331,18 +497,15 @@ def main(argv=None) -> None:
         hits = [r for r in resp["rows"] if needle in str(r.get("Name", "")).casefold()][:5]
         print(f"Datum {resp.get('date')}, my_clubs={resp.get('my_clubs')}, Treffer: {len(hits)}")
         for r in hits:
-            print(
-                json.dumps(
-                    {k: v for k, v in r.items() if k not in ("Pos Ratings",)}, ensure_ascii=False
-                )
-            )
+            weg = ("Pos Ratings", "Personality") + (() if is_own(r, own) else ("Attrs",))
+            print(json.dumps({k: v for k, v in r.items() if k not in weg}, ensure_ascii=False))
             c = convert_row(
                 r, cfg, own, common.load_yaml("spalten.yaml", a.config_dir).get("abgeleitet")
             )
             print(
                 "  ->",
                 json.dumps(
-                    {k: c[k] for k in ("core", "stats", "attrs", "own")},
+                    {k: c[k] for k in ("core", "stats", "attrs", "spannen", "own")},
                     ensure_ascii=False,
                     default=str,
                 ),
@@ -356,7 +519,7 @@ def main(argv=None) -> None:
             print("  ".join(f"{k}={v}" for k, v in z.items()))
         return
     derived = common.load_yaml("spalten.yaml", a.config_dir).get("abgeleitet") or {}
-    res = import_live(conn, save, resp, cfg, warn, derived, a.config_dir)
+    res = import_live(conn, save, resp, cfg, warn, derived, a.config_dir, a.vereinswechsel)
     print(f"Save={save}  " + "  ".join(f"{k}={v}" for k, v in res.items()))
 
 

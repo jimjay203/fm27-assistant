@@ -1,0 +1,99 @@
+# Automatisch aus F9-Export 20261128_225118_290.json und SpielLogger-Mitschnitt 2028-07-22_karlsruher-sc.jsonl.gz
+datum: 2028-07-22
+gegner: Karlsruher SC
+ort: H
+wettbewerb: Testspiel
+taktik_slot: 4-1-3-2 BTN Konter light
+werte:
+  tore:
+  - '1'
+  - '1'
+  ballbesitz:
+  - '52'
+  - '48'
+  schuesse:
+  - '5'
+  - '9'
+  schuesse_aufs_tor:
+  - '1'
+  - '5'
+  xg:
+  - 0,45
+  - 1,02
+  ppda:
+  - 12,74
+  - 11,60
+  grosschancen:
+  - '0'
+  - '1'
+  ecken:
+  - '8'
+  - '4'
+  prog_paesse:
+  - '47'
+  - '45'
+  passquote:
+  - '86'
+  - '87'
+  flankenquote:
+  - '7'
+  - '16'
+  fouls:
+  - '7'
+  - '7'
+  gelb:
+  - '2'
+  - '3'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '124'
+  - '121'
+  notenschnitt:
+  - 6,7
+  - 6,8
+aufstellung:
+- slot: TW
+  spieler: Reichert
+  uid: 91194602
+  rolle: TW
+- slot: RV
+  spieler: Keidel
+  uid: 2000069240
+  rolle: FV
+- slot: IV r
+  spieler: Pfeiffer
+  uid: 91184447
+  rolle: SpIV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+- slot: LV
+  spieler: Muheim
+  uid: 28100045
+  rolle: FV
+- slot: DM
+  spieler: Lynen
+  uid: 18096574
+- slot: M zr
+  spieler: Stage
+  uid: 27104982
+- slot: M z
+  spieler: Čović
+  uid: 2000330177
+  rolle: OM
+- slot: M zl
+  spieler: Amatucci
+  uid: 2000025303
+- slot: ST r
+  spieler: Guliashvili
+  uid: 59138345
+  rolle: HRS
+  vorlagen: 1
+- slot: ST l
+  spieler: Grüll
+  uid: 16195163
+  rolle: HRS
+  tore: 1

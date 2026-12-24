@@ -41,6 +41,37 @@ def mit_land(df):
     return out
 
 
+def datei(save: str | None) -> str:
+    return "ligen_frauen.yaml" if common.geschlecht(save) == "frauen" else "ligen.yaml"
+
+
+def nur_save_geschlecht(df, conn, save: str, uid: str = "uid", config_dir: Path | None = None):
+    """Frauen-Saves: nur Spielerinnen behalten (der Live-Reader liefert beide Spielbetriebe und kein Geschlecht).
+
+    Behalten wird, wer eigen ist, in einem Export des Saves steht (auch ohne Verein) oder in einer Frauenliga
+    spielt. Vereinslose ohne Export lassen sich nicht zuordnen und fallen heraus. Männer-Saves: unverändert."""
+    if common.geschlecht(save) != "frauen" or df.empty:
+        return df
+    bekannt = {
+        str(r[0])
+        for r in conn.execute(
+            "SELECT p.player_uid FROM players p JOIN snapshots s ON s.id = p.snapshot_id "
+            "WHERE s.save = ? AND s.view_type != 'live' "
+            "UNION SELECT i.player_uid FROM player_info i JOIN snapshots s ON s.id = i.snapshot_id "
+            "WHERE s.save = ? AND i.field = 'eigen'",
+            (save, save),
+        )
+    }
+    lg = Ligen.laden(config_dir, save)
+    frau = {d: lg.ist_frauenliga(d) for d in df["league"].dropna().unique()}
+    keep = df[uid].astype(str).isin(bekannt) | df["league"].map(lambda d: frau.get(d, False)).astype(bool)
+    if "own" in df:
+        keep |= df["own"].fillna(False).astype(bool)
+    out = df[keep].reset_index(drop=True)
+    out.attrs = dict(df.attrs)
+    return out
+
+
 class Ligen:
     def __init__(self, cfg: dict):
         self.ranking = {
@@ -59,11 +90,19 @@ class Ligen:
         ]
         self.gewichte = cfg.get("stufen_gewichte") or {}
         self.standard = cfg.get("gewichtung_standard", "standard")
+        self.frauen_muster = [re.compile(m, re.IGNORECASE) for m in cfg.get("frauen_muster") or []]
         self._cache: dict[str, dict | None] = {}
 
     @classmethod
-    def laden(cls, config_dir: Path | None = None) -> Ligen:
-        return cls(common.load_yaml("ligen.yaml", config_dir))
+    def laden(cls, config_dir: Path | None = None, save: str | None = None) -> Ligen:
+        """Ranking passend zum Save (common.geschlecht); ohne `save` das Männer-Ranking."""
+        return cls(common.load_yaml(datei(save), config_dir))
+
+    def ist_frauenliga(self, division) -> bool:
+        """Nur mit config/ligen_frauen.yaml sinnvoll: Division im Frauen-Ranking oder per `frauen_muster` erkannt."""
+        if not isinstance(division, str) or not division:
+            return False
+        return self.aufloesen(division) is not None or any(rx.search(division) for rx in self.frauen_muster)
 
     def aufloesen(self, division) -> dict | None:
         """Ranking-Eintrag (liga, land, ansehen, pos, rang) zur Live-Division oder zu 'Liga (Land)', sonst None."""

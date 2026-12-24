@@ -69,7 +69,7 @@ def erledigt_speichern(save: str, uid: str, typ: str, datum: str, name: str | No
 
 
 def kader(conn, save: str) -> dict:
-    """Letzter Kader-Export: {"datum", "spieler": {uid: name}, "moral": {uid: Zufriedenheit-Text}}."""
+    """Letzter Kader-Stand (Export oder Live): {"datum", "spieler": {uid: name}, "moral": {uid: Text|int}}."""
     snap = conn.execute(
         "select id, ingame_date from snapshots where save=? and view_type='kader' "
         "order by ingame_date desc, id desc limit 1",
@@ -80,7 +80,10 @@ def kader(conn, save: str) -> dict:
     sid, datum = snap
     spieler = {str(u): n for u, n in conn.execute(
         "select player_uid, name from players where snapshot_id=?", (sid,))}  # fmt: skip
-    moral = {str(u): t for u, t in conn.execute(
+    # Live-Kader hat keinen Text "Zufriedenheit", nur den Moralwert (20-100); der Export-Text hat Vorrang
+    moral = {str(u): int(t) for u, t in conn.execute(
+        "select player_uid, text from player_info where snapshot_id=? and field='moral_wert'", (sid,))}  # fmt: skip
+    moral |= {str(u): t for u, t in conn.execute(
         "select player_uid, text from player_info where snapshot_id=? and field='zufriedenheit'", (sid,))}  # fmt: skip
     return {"datum": datum, "spieler": spieler, "moral": moral}
 

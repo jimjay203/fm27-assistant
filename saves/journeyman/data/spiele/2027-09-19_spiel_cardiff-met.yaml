@@ -1,0 +1,92 @@
+# Automatisch aus F3-Export 20261205_123231_048.json und SpielLogger-Mitschnitt 2027-09-19_cardiff-met.jsonl.gz
+datum: 2027-09-19
+gegner: Cardiff Met
+ort: A
+wettbewerb: Adran Premier
+taktik_slot: null
+werte:
+  tore:
+  - '3'
+  - '1'
+  ballbesitz:
+  - '49'
+  - '51'
+  schuesse:
+  - '13'
+  - '3'
+  schuesse_aufs_tor:
+  - '7'
+  - '1'
+  xg:
+  - 2,16
+  - 0,14
+  ppda:
+  - 16,81
+  - 17,78
+  grosschancen:
+  - '3'
+  - '0'
+  ecken:
+  - '6'
+  - '1'
+  prog_paesse:
+  - '42'
+  - '29'
+  passquote:
+  - '90'
+  - '89'
+  flankenquote:
+  - '15'
+  - '21'
+  fouls:
+  - '10'
+  - '14'
+  gelb:
+  - '1'
+  - '4'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '111'
+  - '112'
+  notenschnitt:
+  - 7,0
+  - 6,5
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+  tore: 1
+- slot: IV l
+  spieler: Seaborne
+  uid: '2000317007'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+  rolle: DM
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: VSm
+  vorlagen: 1
+- slot: ST
+  spieler: Deacon
+  uid: '2000311146'
+  tore: 2

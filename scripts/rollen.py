@@ -1,7 +1,7 @@
 """Rollen-Score: Spieler mit den zwei Rollen eines Slots bewerten (mit Ball + ohne Ball).
 
 Rollen und ihre Statistik-Bausteine: config/rollen_kpis.yaml (Vorschlag von Claude, ungeprüft; Begründung in
-wissen/rollen-kpis.md). Slots eurer Taktik: config/taktik_slots.yaml (Kopie aus taktik.md).
+wissen/rollen-kpis.md). Slots eurer Taktik: saves/<save>/taktik_slots.yaml (Kopie aus taktik.md).
 
 Rechnung: Statistik-Score 0..100 relativ zu den Spielern derselben Positionsgruppe (Senior Team, >= 900 Min., volle
 Daten, Ligen ab --pool-min-stufe; Anker = Perzentile 25/55/90 wie in benchmark.py). Baustein-Score = Mittel seiner
@@ -379,7 +379,7 @@ def main(argv=None) -> None:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     common.add_common_args(ap)
-    ap.add_argument("--slot", help="Slot aus config/taktik_slots.yaml, z. B. 'OM r'")
+    ap.add_argument("--slot", help="Slot aus saves/<save>/taktik_slots.yaml, z. B. 'OM r'")
     ap.add_argument("--alle", action="store_true", help="alle Slots der Taktik")
     ap.add_argument("--rolle-mit", help="Rolle mit Ball (statt --slot)")
     ap.add_argument("--rolle-ohne", help="Rolle ohne Ball (statt --slot)")
@@ -420,7 +420,10 @@ def main(argv=None) -> None:
     a = ap.parse_args(argv)
 
     rk = common.load_yaml("rollen_kpis.yaml", a.config_dir)
-    slots = (common.load_yaml("taktik_slots.yaml", a.config_dir).get("slots")) or {}
+    save = common.resolve_save(a.save)
+    slots = common.load_taktik(save).get("slots") or {}
+    if (a.alle or a.slot) and not slots:
+        common.die(f"saves/{save}/taktik_slots.yaml fehlt: Slots aus taktik.md anlegen oder --rolle-mit/--rolle-ohne nutzen.")
     if a.alle:
         todo = dict(slots)
     elif a.slot:
@@ -442,9 +445,8 @@ def main(argv=None) -> None:
 
     cfg = common.load_yaml("profile.yaml", a.config_dir)
     defaults = cfg.get("defaults", {})
-    lg = ligen.Ligen.laden(a.config_dir)
+    lg = ligen.Ligen.laden(a.config_dir, save)
     conn = common.connect(a.db)
-    save = common.resolve_save(a.save)
     quelle = a.quelle if a.quelle != "auto" else ("live" if fmmt.spiel_bereit(a.url) else "db")
     if quelle == "live":
         df = b.load_live_saison(

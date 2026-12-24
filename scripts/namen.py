@@ -46,6 +46,7 @@ def export_namen(conn, save: str, views=("suche", "kader")) -> dict[str, str]:
     rows = conn.execute(
         "SELECT p.player_uid, p.name FROM players p JOIN snapshots s ON s.id = p.snapshot_id "
         f"WHERE s.save = ? AND s.view_type IN ({','.join('?' * len(views))}) AND p.name IS NOT NULL "
+        "AND s.source_file NOT LIKE 'live\\_%' ESCAPE '\\' "  # Live-Abrufe (live_kader_…) sind keine Exporte
         "ORDER BY s.ingame_date, s.view_type = 'kader', s.id",
         (save, *views),
     ).fetchall()

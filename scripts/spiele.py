@@ -116,13 +116,8 @@ def kader_staende(conn, save: str) -> list[tuple[dt.date, dict]]:
     return out
 
 
-def zuordnen(liste: dict, staende: list) -> dict:
-    """-> {"uid": str|None, "name", "kandidaten": [namen], "grund": str}."""
-    ein = [e for e in liste["entries"] if e.get("played")]
-    if not ein:
-        return {"uid": None, "kandidaten": [], "grund": "keine Einsätze in der Liste"}
-    erstes = dt.date.fromisoformat(liste["entries"][0]["date"])
-    leer = (None, 0, 0, 0, None, None)
+def _kandidaten(ein: list, erstes: dt.date, staende: list, leer: tuple) -> tuple[set | None, int]:
+    """uids, deren Zuwachs zwischen zwei Kader-Ständen zu Minuten/Toren/Vorlagen der Liste passt."""
     kand, fenster = None, 0
     for (d0, w0), (d1, w1) in itertools.pairwise(staende):
         if erstes > d0:
@@ -144,6 +139,26 @@ def zuordnen(liste: dict, staende: list) -> dict:
         ):  # Zeiträume ohne jeden Treffer (z. B. anders gezählte Wettbewerbe) werden übergangen
             fenster += 1
             kand = passt if kand is None else kand & passt
+    return kand, fenster
+
+
+# Wettbewerbscode, dessen Spiele nicht in den Saisonsummen der Pflichtspiele stehen (Build 6B1BD38E, 24.12.2026:
+# Juli-Testspiele u. a.; Pierozzis Liste passt nur ohne sie). Früher als "international" gesehen: daher erst mit allen
+# Spielen rechnen und nur ohne Treffer ohne diesen Code.
+NICHT_GEZAEHLT = 131
+
+
+def zuordnen(liste: dict, staende: list) -> dict:
+    """-> {"uid": str|None, "name", "kandidaten": [namen], "grund": str}."""
+    ein = [e for e in liste["entries"] if e.get("played")]
+    if not ein:
+        return {"uid": None, "kandidaten": [], "grund": "keine Einsätze in der Liste"}
+    erstes = dt.date.fromisoformat(liste["entries"][0]["date"])
+    leer = (None, 0, 0, 0, None, None)
+    for zaehlend in (ein, [e for e in ein if e.get("competition") != NICHT_GEZAEHLT]):
+        kand, fenster = _kandidaten(zaehlend, erstes, staende, leer)
+        if kand:
+            break
     if not kand:
         return {
             "uid": None,

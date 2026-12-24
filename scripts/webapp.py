@@ -41,6 +41,8 @@ import live
 import planer
 import spiele
 import spielerprofil
+import taktik_quellen
+import taktiktafel
 
 WEB = common.ROOT / "web"
 FACES_STANDARD = (
@@ -63,7 +65,7 @@ class FilterIn(BaseModel):
     min_stufe: str | None = None
     gewichtung: str | None = None
     nur_volle_daten: bool = False
-    nur_suche: bool = True
+    nur_suche: bool = False
     top_eigene: int = 8
     top_kandidaten: int = 15
 
@@ -109,6 +111,23 @@ class GespraechIn(BaseModel):
     name: str | None = None
 
 
+class PunktIn(BaseModel):
+    x: float = Field(ge=0, le=100)
+    y: float = Field(ge=0, le=100)
+
+
+class SpielerIn(PunktIn):
+    code: str | None = None
+    name: str | None = None
+
+
+class AnalyseIn(BaseModel):
+    wir: list[SpielerIn] = Field(max_length=11)
+    gegner: list[SpielerIn] = Field(max_length=11)
+    ball_bei: str = Field("wir", pattern="^(wir|gegner)$")
+    ball: PunktIn | None = None
+
+
 def _fehler(e: SystemExit, status: int = 400) -> HTTPException:
     text = getattr(e, "meldung", None) or (e.code if isinstance(e.code, str) else None)
     return HTTPException(status_code=status, detail=text or "Fehler")
@@ -117,12 +136,14 @@ def _fehler(e: SystemExit, status: int = 400) -> HTTPException:
 def create_app(
     laden: Callable[[dict], planer.Kontext], start: dict, faces: Path | None = None,
     erfassen: Callable[[bool], dict] | None = None, live_url: str | None = None,
+    bildschirm_ordner: Path | None = None, holen: Callable[[], dict] | None = None,
 ) -> FastAPI:  # fmt: skip
     """`laden(einstellungen) -> Kontext`; `start` = Einstellungen der ersten Ladung (quelle, pool_min_stufe, ...).
 
     `faces`: Ordner mit face_<uid>.png (None = keine Bilder, die Oberfläche zeigt Initialen).
     `erfassen(schnell) -> Ergebnis`: Spiellisten aus FM27 lesen und speichern (scripts/spiele.py); None = aus.
-    `live_url`: FMMT-27-Server für Kader und Moral live im Tab Gespräche (None = nur DB)."""
+    `live_url`: FMMT-27-Server für Kader und Moral live im Tab Gespräche (None = nur DB).
+    `holen() -> Ergebnis`: Stand aus FM27 lesen und speichern (live.stand_holen); None = aus."""
     app = FastAPI(title="FM27 Kaderplaner")
     state = {"ctx": laden(start), "einstellungen": dict(start)}
     lock = threading.Lock()
@@ -141,6 +162,7 @@ def create_app(
             "filter_standard": asdict(planer.Filter()),
             "einsaetze": einsatz_stand(ctx),
             "erfassen_moeglich": erfassen is not None,
+            "holen_moeglich": holen is not None,
             "gespraeche_live": live_url is not None,
         }
 
@@ -154,6 +176,25 @@ def create_app(
             conn.close()
 
     erfass_lock = threading.Lock()
+    holen_lock = threading.Lock()
+
+    @app.post("/api/stand_holen")
+    def stand_holen():
+        if holen is None:
+            raise HTTPException(status_code=400, detail="Stand holen ist nicht eingerichtet.")
+        if not holen_lock.acquire(blocking=False):
+            raise HTTPException(status_code=409, detail="Der Stand wird bereits geholt.")
+        try:
+            res = holen()
+            neu = {**state["einstellungen"], "quelle": "db"}
+            with lock:
+                ctx = laden(neu)
+                state["ctx"], state["einstellungen"] = ctx, neu
+        except SystemExit as e:
+            raise _fehler(e, 503) from None
+        finally:
+            holen_lock.release()
+        return {**res, "stand": ctx.stand}
 
     @app.post("/api/spiele/erfassen")
     def spiele_erfassen(schnell: bool = False):
@@ -247,6 +288,73 @@ def create_app(
         finally:
             conn.close()
 
+    def _bildschirme(cfg: dict) -> list[dict]:
+        ctx, kader = state["ctx"], set()
+        if ctx.db:
+            conn = common.connect(ctx.db_path)
+            try:
+                kader = taktik_quellen.kader_namen(conn, ctx.save)
+            finally:
+                conn.close()
+        eintraege = taktik_quellen.bildschirme(bildschirm_ordner or taktik_quellen.BILDSCHIRM_ORDNER, kader=kader)
+        for i, e in enumerate(eintraege):
+            if e["art"] == "taktik":
+                eintraege[i] = {**e, "formen": taktiktafel.aufstellung(cfg, e["spieler"])}
+            elif e["art"] == "spiel":
+                teams = [{**t, "formen": taktiktafel.aufstellung(cfg, t["spieler"])} for t in e["teams"]]
+                eintraege[i] = {**e, "teams": teams}
+        return eintraege
+
+    @app.get("/api/taktiktafel")
+    def taktik_daten():
+        ctx = state["ctx"]
+        try:
+            cfg = taktiktafel.config()
+        except SystemExit as e:
+            raise _fehler(e) from None
+        spielliste = []
+        if ctx.db:
+            conn = common.connect(ctx.db_path)
+            try:
+                spielliste = taktik_quellen.spiele(conn, ctx.save)
+            finally:
+                conn.close()
+        return {
+            "formen": taktiktafel.formen(cfg), "quellen": _bildschirme(cfg), "spiele": spielliste,
+            "schwellen": cfg["schwellen"],
+        }  # fmt: skip
+
+    @app.post("/api/taktiktafel/analyse")
+    def taktik_analyse(body: AnalyseIn):
+        return taktiktafel.auswerten(
+            taktiktafel.config(), [p.model_dump() for p in body.wir], [p.model_dump() for p in body.gegner],
+            body.ball_bei, body.ball.model_dump() if body.ball else None,
+        )  # fmt: skip
+
+    def _mitschnitt(datum: str, gegner: str, aktion):
+        ctx = _db_ctx()
+        conn = common.connect(ctx.db_path)
+        try:
+            archiv = common.save_dir(ctx.save) / "data" / "raw" / "spiellog"
+            spiel, wir = taktik_quellen.spiel_laden(conn, ctx.save, datum, gegner, archiv)
+            return aktion(spiel, wir)
+        except (KeyError, ValueError) as e:
+            raise HTTPException(status_code=404, detail=str(e.args[0])) from None
+        except SystemExit as e:
+            raise _fehler(e) from None
+        finally:
+            conn.close()
+
+    @app.get("/api/taktiktafel/spiel")
+    def taktik_spiel(datum: str, gegner: str):
+        return _mitschnitt(datum, gegner, lambda s, w: {
+            "formen": taktik_quellen.formen(s, w), "szenen": taktik_quellen.szenenliste(s, w),
+        })  # fmt: skip
+
+    @app.get("/api/taktiktafel/szene")
+    def taktik_szene(datum: str, gegner: str, ts: int):
+        return _mitschnitt(datum, gegner, lambda s, w: taktik_quellen.szene(s, w, ts))
+
     @app.get("/api/face/{uid}")
     def face(uid: str):
         # nur Ziffern: kein Pfad außerhalb des Faces-Ordners erreichbar
@@ -336,6 +444,17 @@ def main(argv=None) -> None:
             conn.close()
         return {**res, "modus": antwort.get("mode"), "sekunden": antwort.get("seconds")}
 
+    def holen() -> dict:
+        if reader:
+            reader.sicherstellen()
+        hinweise: list[str] = []
+        conn = common.connect(a.db)
+        try:
+            res = live.stand_holen(conn, save, a.url, hinweise.append, a.config_dir)
+        finally:
+            conn.close()
+        return {**res, "hinweise": hinweise}
+
     quelle = a.quelle
     if quelle == "auto":
         quelle = "live" if fmmt.spiel_bereit(a.url) else "db"
@@ -344,13 +463,13 @@ def main(argv=None) -> None:
     if faces is None:
         print("Hinweis: kein Faces-Ordner gefunden, Spielerbilder werden durch Initialen ersetzt.")
     try:
-        app = create_app(laden, start, faces, erfassen, a.url)
+        app = create_app(laden, start, faces, erfassen, a.url, holen=holen)
     except SystemExit as e:
         if quelle != "live" or a.quelle == "live":
             raise
         print(f"Live-Daten nicht ladbar ({getattr(e, 'meldung', e)}), weiter mit der DB.")
         start["quelle"] = "db"
-        app = create_app(laden, start, faces, erfassen, a.url)
+        app = create_app(laden, start, faces, erfassen, a.url, holen=holen)
     print(f"Quelle: {start['quelle']}")
 
     import uvicorn

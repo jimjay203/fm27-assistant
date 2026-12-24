@@ -1,5 +1,6 @@
 """Spiellisten: Codes, Zuordnung Liste -> Spieler, Speichern, Auswertung je Position, Slot-Position."""
 
+import datetime as dt
 import common
 import planer
 import pytest
@@ -133,3 +134,12 @@ def test_erfassen_speichern_und_je_position(tmp_path):
 )  # fmt: skip
 def test_fm_position_des_slots(slot, erwartet):
     assert planer.fm_position(slot) == erwartet
+
+
+def test_zuordnen_ignores_uncounted_competition():
+    d = lambda s: dt.date.fromisoformat(s)
+    staende = [(d("2028-09-05"), {"7": ("A", 100, 0, 0, None, "")}), (d("2028-10-20"), {"7": ("A", 190, 1, 0, None, "")})]
+    spiel = lambda datum, wb, tore: {"date": datum, "competition": wb, "played": True, "minutes": 90,
+                                     "goals": tore, "assists": 0, "position_bits": 4, "rating": 7.0}
+    liste = {"entries": [spiel("2028-09-01", 22, 0), spiel("2028-09-23", spiele.NICHT_GEZAEHLT, 0), spiel("2028-10-07", 22, 1)]}
+    assert spiele.zuordnen(liste, staende)["uid"] == "7"

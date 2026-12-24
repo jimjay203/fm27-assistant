@@ -1,0 +1,95 @@
+# Automatisch aus F3-Export 20261205_123451_536.json und SpielLogger-Mitschnitt 2028-03-18_barry-town-united.jsonl.gz
+datum: 2028-03-18
+gegner: Barry Town United
+ort: A
+wettbewerb: Adran Premier
+taktik_slot: null
+werte:
+  tore:
+  - '2'
+  - '0'
+  ballbesitz:
+  - '59'
+  - '41'
+  schuesse:
+  - '19'
+  - '7'
+  schuesse_aufs_tor:
+  - '10'
+  - '1'
+  xg:
+  - 1,90
+  - 0,43
+  ppda:
+  - 15,42
+  - 19,48
+  grosschancen:
+  - '3'
+  - '0'
+  ecken:
+  - '7'
+  - '3'
+  prog_paesse:
+  - '48'
+  - '27'
+  passquote:
+  - '90'
+  - '85'
+  flankenquote:
+  - '21'
+  - '22'
+  fouls:
+  - '7'
+  - '8'
+  gelb:
+  - '1'
+  - '2'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '110'
+  - '111'
+  notenschnitt:
+  - 7,3
+  - 6,5
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: IV l
+  spieler: Morphet
+  uid: '2000169036'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM r
+  spieler: Murray
+  uid: '2000382290'
+  rolle: DM
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+  rolle: DM
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: OM
+  tore: 1
+- slot: ST
+  spieler: Isaac
+  uid: '2000293563'
+  vorlagen: 1

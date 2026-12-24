@@ -1,0 +1,91 @@
+# Automatisch aus F3-Export 20261205_123403_712.json und SpielLogger-Mitschnitt 2028-01-09_wrexham-foresters.jsonl.gz
+datum: 2028-01-09
+gegner: Wrexham Foresters
+ort: A
+wettbewerb: FAW Women's Cup
+taktik_slot: null
+werte:
+  tore:
+  - '3'
+  - '0'
+  ballbesitz:
+  - '59'
+  - '41'
+  schuesse:
+  - '19'
+  - '8'
+  schuesse_aufs_tor:
+  - '10'
+  - '1'
+  xg:
+  - 2,95
+  - 0,85
+  ppda:
+  - 16,00
+  - 28,60
+  grosschancen:
+  - '3'
+  - '1'
+  ecken:
+  - '7'
+  - '2'
+  prog_paesse:
+  - '48'
+  - '31'
+  passquote:
+  - '89'
+  - '84'
+  flankenquote:
+  - '14'
+  - '22'
+  fouls:
+  - '4'
+  - '9'
+  gelb:
+  - '0'
+  - '0'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '117'
+  - '112'
+  notenschnitt:
+  - 7,4
+  - 6,4
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Jarrett
+  uid: '2000337007'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: SpIV
+- slot: IV l
+  spieler: Morphet
+  uid: '2000169036'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+  rolle: B2B
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+  vorlagen: 1
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+- slot: ST
+  spieler: Deacon
+  uid: '2000311146'
+  tore: 1
+  vorlagen: 1

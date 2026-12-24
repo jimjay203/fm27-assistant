@@ -1,0 +1,102 @@
+# Automatisch aus F9-Export 20261129_000759_355.json und SpielLogger-Mitschnitt 2028-08-12_regensburg.jsonl.gz
+datum: 2028-08-12
+gegner: Regensburg
+ort: A
+wettbewerb: DFB-Pokal
+taktik_slot: 4-1-3-2 BTN Konter light
+werte:
+  tore:
+  - '3'
+  - '0'
+  ballbesitz:
+  - '42'
+  - '58'
+  schuesse:
+  - '10'
+  - '6'
+  schuesse_aufs_tor:
+  - '8'
+  - '1'
+  xg:
+  - 1,98
+  - 0,74
+  ppda:
+  - 17,91
+  - 15,71
+  grosschancen:
+  - '4'
+  - '1'
+  ecken:
+  - '7'
+  - '3'
+  prog_paesse:
+  - '45'
+  - '38'
+  passquote:
+  - '87'
+  - '90'
+  flankenquote:
+  - '15'
+  - '26'
+  fouls:
+  - '4'
+  - '8'
+  gelb:
+  - '0'
+  - '3'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '128'
+  - '126'
+  notenschnitt:
+  - 7,4
+  - 6,5
+aufstellung:
+- slot: TW
+  spieler: Hein
+  uid: 28121290
+  rolle: TW
+- slot: RV
+  spieler: Arthur
+  uid: 2000073449
+  rolle: FV
+  vorlagen: 2
+- slot: IV r
+  spieler: Gechter
+  uid: 2000071246
+  rolle: SpIV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+- slot: LV
+  spieler: N'Diaye
+  uid: 12083698
+  rolle: FV
+- slot: DM
+  spieler: Román
+  uid: 2000230119
+- slot: M zr
+  spieler: Stage
+  uid: 27104982
+- slot: M z
+  spieler: Chuki
+  uid: 2000139344
+  rolle: OM
+  tore: 1
+- slot: M zl
+  spieler: Amatucci
+  uid: 2000025303
+- slot: ST r
+  spieler: Guliashvili
+  uid: 59138345
+  rolle: HRS
+  tore: 1
+- slot: ST l
+  spieler: Manneh
+  uid: 2000195393
+  rolle: HRS
+  tore: 1
+  vorlagen: 1

@@ -1,0 +1,93 @@
+# Automatisch aus F3-Export 20261213_110331_784.json und SpielLogger-Mitschnitt 2026-11-28_benevento.jsonl.gz
+datum: 2026-11-28
+gegner: Benevento
+ort: H
+wettbewerb: Serie B
+taktik_slot: null
+werte:
+  tore:
+  - '1'
+  - '0'
+  ballbesitz:
+  - '64'
+  - '36'
+  schuesse:
+  - '9'
+  - '4'
+  schuesse_aufs_tor:
+  - '3'
+  - '1'
+  xg:
+  - 1,27
+  - 0,08
+  ppda:
+  - 10,30
+  - 22,70
+  grosschancen:
+  - '1'
+  - '0'
+  ecken:
+  - '2'
+  - '1'
+  prog_paesse:
+  - '64'
+  - '19'
+  passquote:
+  - '91'
+  - '86'
+  flankenquote:
+  - '0'
+  - '7'
+  fouls:
+  - '9'
+  - '6'
+  gelb:
+  - '1'
+  - '2'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '127'
+  - '123'
+  notenschnitt:
+  - 7,1
+  - 6,6
+aufstellung:
+- slot: TW
+  spieler: Perin
+  uid: 43044345
+  rolle: TW
+- slot: IV r
+  spieler: Cassandro
+  uid: 43296005
+- slot: IV z
+  spieler: Bani
+  uid: 43091093
+  rolle: SpIV
+- slot: IV l
+  spieler: Ceccaroni
+  uid: 43113705
+- slot: DM r
+  spieler: Segre
+  uid: 43153083
+  rolle: DM
+- slot: DM l
+  spieler: Ranocchia
+  uid: 43375253
+  tore: 1
+- slot: FV l
+  spieler: Augello
+  uid: 43096264
+  rolle: FV
+- slot: OM r
+  spieler: Johnsen
+  uid: 53116120
+  rolle: AS
+- slot: OM l
+  spieler: Strefezza
+  uid: 19223093
+  rolle: IAS
+- slot: ST
+  spieler: Pohjanpalo
+  uid: 33027508

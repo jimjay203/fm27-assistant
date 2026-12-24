@@ -1,4 +1,4 @@
-"""Ergebnisbildschirm aus dem F9-Export des SpielLoggers lesen -> Daten im YAML-Format von spiel_erfassen.py.
+"""Ergebnisbildschirm aus dem F3-Export des SpielLoggers lesen -> Daten im YAML-Format von spiel_erfassen.py.
 
 Zugeordnet wird über die Elementnamen der Spieloberfläche (z. B. .../Possession/bar/Left-frame), nicht über Texte
 in einer Sprache. Fehlende Werte werden benannt, nicht geschätzt.
@@ -18,8 +18,9 @@ STATS = {
     "RedCards": "rot", "DistanceCovered": "laufleistung", "AvgRating": "notenschnitt",
 }  # fmt: skip
 SLOTS = {
-    "GK": "TW", "DL": "LV", "DCL": "IV l", "DCR": "IV r", "DR": "RV", "DML": "DM l", "DMR": "DM r", "DMC": "DM",
-    "AML": "OM l", "AMC": "OM z", "AMR": "OM r", "ST": "ST",
+    "GK": "TW", "DL": "LV", "DCL": "IV l", "DCR": "IV r", "DR": "RV", "DC": "IV z", "WBL": "FV l", "WBR": "FV r", "DML": "DM l", "DMR": "DM r", "DMC": "DM",
+    "ML": "M l", "MR": "M r", "MCL": "M zl", "MC": "M z", "MCR": "M zr", "STL": "ST l", "STR": "ST r", "AML": "OM l", "AMC": "OM z", "AMR": "OM r", "ST": "ST",
+    "AMCL": "OM zl", "AMCR": "OM zr",
 }  # fmt: skip
 MONATE = ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
           "November", "Dezember")  # fmt: skip
@@ -52,8 +53,10 @@ def lesen(pfad: Path) -> dict | None:
         if any("MatchResult" in p for p in pfad_t):
             if m := DATUM.search(t["text"]):
                 bericht["datum"] = f"{m[3]}-{MONATE.index(m[2]) + 1:02d}-{int(m[1]):02d}"
-            if m := re.fullmatch(r"(\d+) - (\d+)", t["text"]):
+            # Zusatz hinter dem Ergebnis (gesehen: "2 - 2 e" bei einem Pokalspiel) bleibt als `zusatz` erhalten
+            if m := re.fullmatch(r"(\d+) - (\d+)(?: (\D{1,12}))?", t["text"]):
                 werte["tore"] = [m[1], m[2]]
+                bericht["zusatz"] = m[3]
             if pfad_t[-1] == "ClubText" or "ClubText" in pfad_t[-3:]:
                 bericht["wettbewerb"] = bericht["wettbewerb"] or t["text"]
     if len(werte) < 5 or not bericht["heim"] or not bericht["gast"]:

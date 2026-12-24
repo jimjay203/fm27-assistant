@@ -1,0 +1,98 @@
+# Automatisch aus F9-Export 20261126_151157_699.json und SpielLogger-Mitschnitt 2028-01-23_rb-leipzig.jsonl.gz
+datum: 2028-01-23
+gegner: RB Leipzig
+ort: H
+wettbewerb: Bundesliga
+taktik_slot: Standard 2027/28
+werte:
+  tore:
+  - '0'
+  - '1'
+  ballbesitz:
+  - '54'
+  - '46'
+  schuesse:
+  - '8'
+  - '7'
+  schuesse_aufs_tor:
+  - '3'
+  - '5'
+  xg:
+  - 0,90
+  - 1,23
+  ppda:
+  - 11,42
+  - 16,45
+  grosschancen:
+  - '1'
+  - '1'
+  ecken:
+  - '9'
+  - '7'
+  prog_paesse:
+  - '55'
+  - '53'
+  passquote:
+  - '89'
+  - '85'
+  flankenquote:
+  - '9'
+  - '9'
+  fouls:
+  - '9'
+  - '8'
+  gelb:
+  - '3'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '127'
+  - '127'
+  notenschnitt:
+  - 6,7
+  - 7,0
+aufstellung:
+- slot: TW
+  spieler: Hein
+  uid: 28121290
+- slot: RV
+  spieler: Gechter
+  uid: 2000071246
+  rolle: IFV
+- slot: IV r
+  spieler: Pfeiffer
+  uid: 91184447
+  rolle: IV
+- slot: IV l
+  spieler: Andrade
+  uid: 80030203
+  rolle: IV
+- slot: LV
+  spieler: N'Diaye
+  uid: 12083698
+  rolle: FV
+- slot: DM r
+  spieler: Stage
+  uid: 27104982
+  rolle: B2B
+- slot: DM l
+  spieler: Lynen
+  uid: 18096574
+  rolle: DM
+- slot: OM r
+  spieler: Gulliksen
+  uid: 53167331
+  rolle: FL
+- slot: OM z
+  spieler: Svanberg
+  uid: 93065023
+  rolle: VSm
+- slot: OM l
+  spieler: Grüll
+  uid: 16195163
+- slot: ST
+  spieler: Manneh
+  uid: 2000195393
+  rolle: HRS

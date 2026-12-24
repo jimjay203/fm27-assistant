@@ -1,0 +1,98 @@
+# Automatisch aus F3-Export 20261213_063703_538.json und SpielLogger-Mitschnitt 2026-10-28_pisa.jsonl.gz
+datum: 2026-10-28
+gegner: Pisa
+ort: A
+wettbewerb: Serie B
+taktik_slot: null
+werte:
+  tore:
+  - '1'
+  - '0'
+  ballbesitz:
+  - '47'
+  - '53'
+  schuesse:
+  - '10'
+  - '9'
+  schuesse_aufs_tor:
+  - '4'
+  - '2'
+  xg:
+  - 0,82
+  - 0,75
+  ppda:
+  - 16,72
+  - 15,20
+  grosschancen:
+  - '1'
+  - '0'
+  ecken:
+  - '4'
+  - '9'
+  prog_paesse:
+  - '47'
+  - '44'
+  passquote:
+  - '90'
+  - '92'
+  flankenquote:
+  - '17'
+  - '17'
+  fouls:
+  - '7'
+  - '8'
+  gelb:
+  - '0'
+  - '2'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '120'
+  - '121'
+  notenschnitt:
+  - 7,1
+  - 6,6
+aufstellung:
+- slot: TW
+  spieler: Perin
+  uid: 43044345
+  rolle: TW
+- slot: IV r
+  spieler: Peda
+  uid: 96122121
+- slot: IV z
+  spieler: Bani
+  uid: 43091093
+  rolle: SpIV
+- slot: IV l
+  spieler: Ceccaroni
+  uid: 43113705
+  vorlagen: 1
+- slot: FV r
+  spieler: Pierozzi
+  uid: 43392081
+  rolle: FV
+- slot: DM r
+  spieler: Segre
+  uid: 43153083
+  rolle: DM
+- slot: DM l
+  spieler: Ranocchia
+  uid: 43375253
+- slot: FV l
+  spieler: Augello
+  uid: 43096264
+  rolle: FV
+- slot: OM zr
+  spieler: Johnsen
+  uid: 53116120
+  rolle: OM
+  tore: 1
+- slot: OM zl
+  spieler: Palumbo
+  uid: 43161989
+  rolle: ZwS
+- slot: ST
+  spieler: Pohjanpalo
+  uid: 33027508

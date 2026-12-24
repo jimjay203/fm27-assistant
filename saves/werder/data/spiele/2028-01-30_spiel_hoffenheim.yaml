@@ -1,0 +1,100 @@
+# Automatisch aus F9-Export 20261126_184841_748.json und SpielLogger-Mitschnitt 2028-01-30_hoffenheim.jsonl.gz
+datum: 2028-01-30
+gegner: Hoffenheim
+ort: H
+wettbewerb: Bundesliga
+taktik_slot: Standard 2027/28
+werte:
+  tore:
+  - '2'
+  - '1'
+  ballbesitz:
+  - '39'
+  - '61'
+  schuesse:
+  - '6'
+  - '5'
+  schuesse_aufs_tor:
+  - '3'
+  - '1'
+  xg:
+  - 2,01
+  - 0,48
+  ppda:
+  - 19,81
+  - 13,12
+  grosschancen:
+  - '2'
+  - '0'
+  ecken:
+  - '6'
+  - '4'
+  prog_paesse:
+  - '33'
+  - '61'
+  passquote:
+  - '89'
+  - '92'
+  flankenquote:
+  - '13'
+  - '0'
+  fouls:
+  - '5'
+  - '13'
+  gelb:
+  - '0'
+  - '3'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '130'
+  - '127'
+  notenschnitt:
+  - 6,9
+  - 6,6
+aufstellung:
+- slot: TW
+  spieler: Hein
+  uid: 28121290
+- slot: RV
+  spieler: Keidel
+  uid: 2000069240
+  rolle: IFV
+- slot: IV r
+  spieler: Gechter
+  uid: 2000071246
+  rolle: IV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+- slot: LV
+  spieler: N'Diaye
+  uid: 12083698
+  rolle: FV
+  vorlagen: 1
+- slot: DM r
+  spieler: Stage
+  uid: 27104982
+  rolle: B2B
+- slot: DM l
+  spieler: Stark
+  uid: 91109615
+  rolle: DM
+- slot: M r
+  spieler: Gulliksen
+  uid: 53167331
+  rolle: FL
+- slot: M l
+  spieler: Grüll
+  uid: 16195163
+- slot: OM z
+  spieler: Chuki
+  uid: 2000139344
+  rolle: VSm
+- slot: ST
+  spieler: Ilenikhena
+  uid: 2000214136
+  rolle: HRS
+  tore: 1

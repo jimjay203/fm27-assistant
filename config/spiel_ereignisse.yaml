@@ -4,6 +4,10 @@
 kategorien:
   tor: ['^GoalScored']
   kommentar:
+    - '^DefenderSolidInAir'
+    - '^DismalSecondHalf'
+    - '^TeamLosingAgain'
+    - '^MistakePlayerReprieved'
     - '^(Great|GoodTeamGoal|Silent|Thrilling|Landmark|FirstEver|DummyCommentary|HighlightMarker|InstantReply)'
     - '^(GoalOne|PlayerSecondGoal|ScrappyGoal|PromisingPosition|CloseOffsideCall|TimeAddedOn)'
     - '^(RefereeCallsPlayerOver|RefereePlayedAdvantage|RefereeWavesPlayOn|TickingOff|MakingChange)'
@@ -11,7 +15,7 @@ kategorien:
     - '^Player(TakesTimeWithSetPiece|TimeWasting)'
     - '^(Wait$|MissedInterception|MissedHeader|FindsAGap)'
     - '^(PlayerPutsBallOutOfPlayForInjury|PlayerNeedsOnFieldTreatment|PlayerInjured|PlayerTakesHisTime)'
-    - '^(PlayerError|SoloGoalMissed|FreeKickChanceCentral|HalfTime)'
+    - '^(ScoredOnHisDebut|PlayerBookedMissesNextMatch|LateEqualiser|IllegalGoal|GoalDisallowed|ScoredOnBirthday|FinalWhistle|ShootForTopCorner|BackFromTwoGoalsDown|PlayerError|SoloGoalMissed|FreeKickChanceCentral|HalfTime|PpmPlacesShots|TeamHaveWorkCutOutNow|MistakePlayerReprievedMissedHeader|EntertainingSecondHalf|VarPreDecision|TeamDrawingEvenHalf|ScoredAgainstFormerClub|EntertainingMatch|ScoredPenaltyPlaced|HttIndividualPositiveReaction|HatTrick|HarshDecision)'
     - '^(StumbleOverAfterSkillMove|PlayerTakesTimeWith|GoalkeeperGoesForward|Team(Hanging|Having)|FullTime)'
     - '^(TwoGoals|VarDecision|VarResult|ReplacingInjured|FansLeaving|PlayerLooksMotivated|RefereePlaysAdvantage)'
     - '^(CleanThrough|TeamHadBetterOfHalf)'
@@ -20,24 +24,35 @@ kategorien:
     - '^(BadPassInOwnArea|DismalMatch)'
     - '^(PlayerConcedesCorner|Equaliser)'
     - '^(AlmostAFlukeGoal|EntertainingHalf|PpmGetsForwardWheneverPossibleContext|GoodStrike|SubbedOffPlayerOnHattrick|TeamHadBetterOfMatch)'
+    - '^(BallRicochetsToPlayer|PlayerNeedsOffFieldTreatment)'
+    - '^(PerfectGoalieSmotherAtFeet|IntoSideNetting)'
+    - '^(AlmostAnOwnGoal|DismalHalf|PpmCurledShotContextReflectiveGoal|PpmShootsWithPowerContextReflectiveGoal)'
+    - '^(MissedEasyChanceClose|PlayerNervous|HttTeamPositiveReaction|WinningGoal)'
+    - '^(LookedLikeADive|GoalieDropsBall|TeamDominatedMatchWon)'
+    - '^HawkeyeProvesItDidNotCrossLine'
+    - '^(FirstGoalAfterLongInjury|TeamNotExpectingToWinDoingOkHalfTime|PlayerStakesHisClaim|GoodMoveGoodStrike|OwnGoal$)'
+    - '^SubbedOnNewSigningDebut'
+    - '^(AnnouncePenalties|Shootout|MissedInShootout|PenaltyHitsPost|NeedsToScore|ScoreToWin|WinTheShootout|ScoredPenalty|GoalkeeperConcedesAtNearPost)'
+    - '^(SavesPenalty|SavedPenalty|PromotionClashKickoff)'
+    - '^(ScoredAfterMediumTermInjuryAbsence|MissedEasyChanceNotClose|PoorStart)'
   lauf: ['^PlayerLooksToLatchOnto']
   zuruf: ['^TouchlineShout']
   konter: ['^TeamOnCounter']
-  wechsel: ['Substitution', '^ChangeFormation']
+  wechsel: ['Substitution', '^ChangeFormation', '^MassChanges']
   karte: ['Card$']
   elfmeter: ['LeadsToPenalty', '^(Take|Restart)Penalty']
   foul: ['^Foul', '^HandBall']
   abseits: ['Offside']
-  standard: ['^ThrowReturnPossession', '^Take(ShortCorner|Corner|ThrowIn|FreeKick|GoalKick)', '^KickOff', '^StartMatch']
+  standard: ['^ThrowReturnPossession', '^Take(ShortCorner|Corner|ThrowIn|FreeKick|GoalKick)', '^KickOff', '^TitleClashKickOff', '^StartMatch']
   pfiff: ['^Restart']
-  block: ['^BlockShot']
-  parade: ['^GoodSave', '^GoalkeeperBlock', '^GoalkeeperParry', '^GoalkeeperTippedOver', '^Goalkeeper(TippedWide|Held|Punch)', '^GoalieCatchBall']
+  block: ['^BlockShot', '^WallBlocksFreeKickAttempt']
+  parade: ['^GoodSave', '^GoalkeeperBlock', '^GoalkeeperParry', '^GoalkeeperTippedOver', '^Goalkeeper(TippedWide|Held|Punch)', '^GoalieCatchBall', '^GoalieChipSave']
   torwart: ['^Goalkeeper(ClearBall|ClearanceFromHeld|ThrowPass)', '^PickUpFreeBall']
-  schuss: ['^DefaultShot', '^Shot', '^Header(Over|JustOver|HitsPost|HitsBar|Wide)']
+  schuss: ['^DefaultShot', '^Shot', '^Header(Over|JustOver|HitsPost|HitsBar|ClipsBar|Wide|JustWide)']
   flanke: ['^Cross']
   dribbling: ['^(RunPastOpponent|CreateSpaceWithSkillMove|PlayBallAheadAndRunOnto)']
   abfangen: ['Intercept']
   zweikampf: ['Tackle', '^KeyChallenge', '^Robs']
   luftduell: ['^WinsJumpforball', '^PlayersRaceForLongBall', '^LooseBall']
-  klaerung: ['^(ClearBall|ClearForThrow|HeadClear|HeadsBallBehind|WinsBallInAirAndClears|HeadIt)']
+  klaerung: ['^(ClearedOffLine|ClearBall|ClearForThrow|HeadClear|PoorHeadClear|HeadsBallBehind|WinsBallInAirAndClears|HeadIt)']
   pass: ['^(KnockdownHeader|SquarePass|LaysBallOff|AttemptPass|Pass|HeadedPass|HeaderPass|HeaderBackToKeeper|OneTwoPass|LongBall|PpmMoves)']

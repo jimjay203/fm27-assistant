@@ -124,6 +124,16 @@ def verein_aus_kader(players: pd.DataFrame, kader_id: int | None) -> str | None:
     return None if clubs.empty else str(clubs.mode().iat[0])
 
 
+def snapshot_kader(conn, snapshot_id: int) -> pd.DataFrame:
+    """player_uid und Verein aller Zeilen eines Snapshots, direkt aus der DB. Nötig, weil die Saisonbasis je Spieler
+    nur eine Zeile behält: ein neuerer Live- oder Such-Stand ersetzt die snapshot_id des Kader-Exports."""
+    df = pd.read_sql_query(
+        "SELECT snapshot_id, player_uid, club FROM players WHERE snapshot_id = ?", conn, params=[int(snapshot_id)]
+    )
+    df["player_uid"] = df["player_uid"].astype(str)
+    return df
+
+
 VERFUEGBAR = ("kader", "leihe_ein")  # verliehene eigene Spieler (leihe_aus) stehen nicht zur Verfügung
 
 
@@ -268,7 +278,7 @@ def main(argv=None) -> None:
     status = squad_status(players, conn, a.verein, stichtag)
     if status.notna().sum() == 0 and not a.verein:  # kein Live-Flag: Verein aus dem Kader-Snapshot
         kader = per90.letzter_snapshot(conn, save, "kader")
-        verein = verein_aus_kader(players, kader[0] if kader else None)
+        verein = verein_aus_kader(snapshot_kader(conn, kader[0]), kader[0]) if kader else None
         if verein:
             print(f"Eigener Verein: {verein} (häufigster Verein im Kader-Snapshot vom {kader[1]}; "
                   'Override: --verein "<Name>")', file=sys.stderr)  # fmt: skip
@@ -277,7 +287,7 @@ def main(argv=None) -> None:
     # ihre damaligen Leihen vorbei.
     sid = eigener_snapshot(players)
     if sid is not None and "snapshot_id" in players:
-        status = status.where(players["snapshot_id"] == sid)
+        status = status.where(players["player_uid"].astype(str).isin(snapshot_kader(conn, sid)["player_uid"]))
     if status.notna().sum() == 0:
         common.die(
             "Keine eigenen Spieler erkannt: weder Live-Snapshot noch Kader-Export "

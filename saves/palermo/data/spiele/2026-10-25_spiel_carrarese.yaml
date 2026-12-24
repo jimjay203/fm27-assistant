@@ -1,0 +1,96 @@
+# Automatisch aus F3-Export 20261213_063658_534.json und SpielLogger-Mitschnitt 2026-10-25_carrarese.jsonl.gz
+datum: 2026-10-25
+gegner: Carrarese
+ort: H
+wettbewerb: Serie B
+taktik_slot: null
+werte:
+  tore:
+  - '2'
+  - '0'
+  ballbesitz:
+  - '62'
+  - '38'
+  schuesse:
+  - '6'
+  - '5'
+  schuesse_aufs_tor:
+  - '3'
+  - '3'
+  xg:
+  - 1,03
+  - 0,31
+  ppda:
+  - 13,23
+  - 16,47
+  grosschancen:
+  - '1'
+  - '0'
+  ecken:
+  - '1'
+  - '4'
+  prog_paesse:
+  - '46'
+  - '33'
+  passquote:
+  - '90'
+  - '85'
+  flankenquote:
+  - '10'
+  - '10'
+  fouls:
+  - '4'
+  - '13'
+  gelb:
+  - '3'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '115'
+  - '116'
+  notenschnitt:
+  - 6,9
+  - 6,4
+aufstellung:
+- slot: TW
+  spieler: Perin
+  uid: 43044345
+  rolle: TW
+- slot: IV r
+  spieler: Cassandro
+  uid: 43296005
+- slot: IV z
+  spieler: Bani
+  uid: 43091093
+  rolle: SpIV
+- slot: IV l
+  spieler: Ceccaroni
+  uid: 43113705
+- slot: FV r
+  spieler: Pierozzi
+  uid: 43392081
+  rolle: FV
+- slot: DM r
+  spieler: Segre
+  uid: 43153083
+  rolle: DM
+- slot: DM l
+  spieler: Ranocchia
+  uid: 43375253
+- slot: FV l
+  spieler: Augello
+  uid: 43096264
+  rolle: FV
+- slot: OM zr
+  spieler: Hernani Jr
+  uid: 19163503
+  rolle: OM
+  tore: 1
+- slot: OM zl
+  spieler: Strefezza
+  uid: 19223093
+- slot: ST
+  spieler: Pohjanpalo
+  uid: 33027508

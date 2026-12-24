@@ -1,0 +1,96 @@
+# Automatisch aus F3-Export 20261205_123447_704.json und SpielLogger-Mitschnitt 2028-03-11_wrexham.jsonl.gz
+datum: 2028-03-11
+gegner: Wrexham
+ort: H
+wettbewerb: Adran Premier
+taktik_slot: null
+werte:
+  tore:
+  - '2'
+  - '1'
+  ballbesitz:
+  - '42'
+  - '58'
+  schuesse:
+  - '11'
+  - '9'
+  schuesse_aufs_tor:
+  - '4'
+  - '5'
+  xg:
+  - 0,42
+  - 1,58
+  ppda:
+  - 16,59
+  - 17,17
+  grosschancen:
+  - '0'
+  - '3'
+  ecken:
+  - '2'
+  - '6'
+  prog_paesse:
+  - '34'
+  - '44'
+  passquote:
+  - '89'
+  - '91'
+  flankenquote:
+  - '21'
+  - '21'
+  fouls:
+  - '10'
+  - '9'
+  gelb:
+  - '1'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '112'
+  - '116'
+  notenschnitt:
+  - 6,9
+  - 6,7
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+  vorlagen: 1
+- slot: IV l
+  spieler: Morphet
+  uid: '2000169036'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM r
+  spieler: Murray
+  uid: '2000382290'
+  rolle: DM
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+  rolle: DM
+- slot: FV l
+  spieler: Dunkerley
+  uid: '2000346298'
+  rolle: FV
+- slot: OM zl
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: OM
+  tore: 1
+- slot: ST
+  spieler: Isaac
+  uid: '2000293563'
+  tore: 1

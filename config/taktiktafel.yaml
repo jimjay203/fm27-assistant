@@ -1,0 +1,72 @@
+# Taktiktafel (scripts/taktiktafel.py). Koordinaten in Prozent aus Sicht der Mannschaft: x 0 = links,
+# 100 = rechts; y 0 = gegnerisches Tor, 100 = eigenes Tor. Alles hier ist eigene Festlegung, keine FM-Daten.
+
+# FM-Positionscodes (wie in der Spieloberfläche) -> Grundlage der Vorlagen. TW y=93, Abwehrlinie y=75, Sturm y=16.
+codes:
+  GK: [50, 93]
+  DL: [13, 75]
+  DCL: [32, 77]
+  DC: [50, 78]
+  DCR: [68, 77]
+  DR: [87, 75]
+  WBL: [9, 67]
+  DML: [39, 61]
+  DMC: [50, 62]
+  DMR: [61, 61]
+  WBR: [91, 67]
+  ML: [12, 47]
+  MCL: [34, 47]
+  MC: [50, 47]
+  MCR: [66, 47]
+  MR: [88, 47]
+  AML: [14, 30]
+  AMCL: [34, 30]
+  AMC: [50, 30]
+  AMCR: [66, 30]
+  AMR: [86, 30]
+  STL: [39, 16]
+  ST: [50, 16]
+  STR: [61, 16]
+
+# Vorlagen: Namen wie im FM-Gegnerbericht, dazu die üblichen Kurzformen.
+vorlagen:
+  "4-2-3-1 DM OM Breit": [GK, DL, DCL, DCR, DR, DML, DMR, AML, AMC, AMR, ST]
+  "4-3-3 DM Breit":      [GK, DL, DCL, DCR, DR, DMC, MCL, MCR, AML, AMR, ST]
+  "4-4-2":               [GK, DL, DCL, DCR, DR, ML, MCL, MCR, MR, STL, STR]
+  "4-4-2 2DM":           [GK, DL, DCL, DCR, DR, ML, DML, DMR, MR, STL, STR]
+  "4-2-4 DM Breit":      [GK, DL, DCL, DCR, DR, DML, DMR, AML, AMR, STL, STR]
+  "4-1-4-1 DM Breit":    [GK, DL, DCL, DCR, DR, DMC, ML, MCL, MCR, MR, ST]
+  "4-1-3-2 DM":          [GK, DL, DCL, DCR, DR, DMC, MCL, MC, MCR, STL, STR]
+  "4-3-1-2 Raute":       [GK, DL, DCL, DCR, DR, DMC, MCL, MCR, AMC, STL, STR]
+  "4-4-1-1":             [GK, DL, DCL, DCR, DR, ML, MCL, MCR, MR, AMC, ST]
+  "5-3-2 DM":            [GK, WBL, DCL, DC, DCR, WBR, DMC, MCL, MCR, STL, STR]
+  "5-3-2 DM FV":         [GK, WBL, DCL, DC, DCR, WBR, DMC, MCL, MCR, STL, STR]
+  "4-1-4-1 DM":          [GK, DL, DCL, DCR, DR, DMC, ML, MCL, MCR, MR, ST]
+  "4-4-1-1 2DM":         [GK, DL, DCL, DCR, DR, ML, DML, DMR, MR, AMC, ST]
+  "5-2-3 DM Breit":      [GK, WBL, DCL, DC, DCR, WBR, DML, DMR, AML, AMR, ST]
+  "5-2-2-1 DM OM":       [GK, WBL, DCL, DC, DCR, WBR, DML, DMR, AMCL, AMCR, ST]
+  "5-4-1":               [GK, WBL, DCL, DC, DCR, WBR, ML, MCL, MCR, MR, ST]
+  "3-4-1-2":             [GK, DCL, DC, DCR, ML, MCL, MCR, MR, AMC, STL, STR]
+  "3-4-3 DM":            [GK, DCL, DC, DCR, WBL, DML, DMR, WBR, AML, AMR, ST]
+  "3-5-2 DM":            [GK, DCL, DC, DCR, WBL, DMC, MCL, MCR, WBR, STL, STR]
+  "3-2-5 DM 2OM Breit":  [GK, DCL, DC, DCR, DML, DMR, AML, AMCL, AMCR, AMR, ST]
+  "3-2-4-1 DM OM":       [GK, DCL, DC, DCR, DML, DMR, ML, AMCL, AMCR, MR, ST]
+
+# Höhe und Breite der Blöcke je Ballzone (aus Sicht der Mannschaft mit Ball). Eigene Annahme:
+# tw/hinten/vorne = y von Torwart, Abwehrlinie und vorderster Linie; breite = Faktor um die Mitte.
+baender:
+  mit:
+    aufbau:  {tw: 94, hinten: 82, vorne: 46, breite: 1.0}
+    mitte:   {tw: 88, hinten: 62, vorne: 30, breite: 1.0}
+    angriff: {tw: 78, hinten: 47, vorne: 12, breite: 1.0}
+  ohne:
+    aufbau:  {tw: 88, hinten: 55, vorne: 24, breite: 0.85}
+    mitte:   {tw: 92, hinten: 68, vorne: 42, breite: 0.8}
+    angriff: {tw: 95, hinten: 82, vorne: 56, breite: 0.75}
+
+# Schwellen der Auswertung (Meter)
+schwellen:
+  frei_ab_m: 9          # Angreifer ohne Gegner in diesem Umkreis = "frei"
+  linie_neu_ab_m: 6     # Höhenunterschied, ab dem eine neue Linie beginnt
+  linien_abstand_m: 18  # größerer Abstand zwischen zwei Linien = Lücke
+  ball_radius_m: 15     # Umkreis um den Ball für die Überzahl-Zählung

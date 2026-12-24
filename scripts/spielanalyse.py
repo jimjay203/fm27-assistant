@@ -1,4 +1,4 @@
-"""Spielanalyse aus dem SpielLogger-Mitschnitt: Torbeschreibungen mit Spielfeld-Grafik.
+"""Spielanalyse aus dem SpielLogger-Mitschnitt: Torbeschreibungen mit animierter Spielfeld-Ansicht (GIF).
 
 Ereignisse, Spieler und Positionen stammen aus dem Spiel; Auslöser, Konter, Abstände, Linienhöhe und Tempo sind
 EIGENE ABLEITUNGEN. Gezeigt wird nur, was bereits gespielt/gesehen wurde (--alles hebt das auf).
@@ -26,6 +26,8 @@ from spieldaten import JE_SEKUNDE, Ereignis, Spiel
 TORLINIE, HALBE_BREITE = 52.5, 34.0
 KONTROLLE = {"pass", "flanke", "dribbling", "torwart", "schuss"}  # Gegner damit = unser Angriff beginnt danach
 STUMM = {"kommentar", "pfiff", "zuruf", "wechsel"}
+# Ballkontakte ohne Ballkontrolle, als Auslöser eines gegnerischen Angriffs
+BALLKONTAKT = {"klaerung": "Klärung", "abfangen": "Abfangen", "zweikampf": "Zweikampf", "block": "Block", "parade": "Parade"}
 STANDARDS = {
     "TakeShortCorner": "kurze Ecke", "TakeCorner": "Ecke", "TakeThrowIn": "Einwurf", "TakeFreeKick": "Freistoß",
     "TakeGoalKick": "Abstoß", "KickOff": "Anstoß", "StartMatch": "Anstoß",
@@ -171,6 +173,16 @@ def _torteam(spiel: Spiel, t: Ereignis) -> int:
     return spiel.team_von(t) or 0
 
 
+def _letzte_gegneraktion(spiel: Spiel, team: int, kette, vor_kette, gewinner) -> Ereignis | None:
+    """Letzter Ballkontakt der verteidigenden Mannschaft vor der ersten Aktion von `gewinner`. Klärungen, Blocks
+    usw. stehen innerhalb der Kette und gehen dem letzten kontrollierten Ball (vor_kette) vor."""
+    davor = kette[: kette.index(gewinner)] if gewinner else []
+    for e in reversed([vor_kette, *davor] if vor_kette else davor):
+        if e.kat in KONTROLLE | {"standard"} | BALLKONTAKT.keys() and e.uids and spiel.team(e.uids[0]) != team:
+            return e
+    return None
+
+
 def ausloeser(spiel: Spiel, team: int, kette, vor_kette, abschluss) -> str:
     if not kette:
         return "unklar"
@@ -184,8 +196,10 @@ def ausloeser(spiel: Spiel, team: int, kette, vor_kette, abschluss) -> str:
     eigener = next((e for e in kette if e.uids and spiel.team(e.uids[0]) == team), None)
     wer = f" durch {spiel.name(eigener.uids[0])}" if eigener else ""
     verlust = ""
-    if vor_kette and spiel.team(vor_kette.uids[0]) != team:
-        verlust = f" nach {aktion(spiel, vor_kette)} von {spiel.name(vor_kette.uids[0])}"
+    letzte = _letzte_gegneraktion(spiel, team, kette, vor_kette, eigener)
+    if letzte:
+        was = BALLKONTAKT.get(letzte.kat) or aktion(spiel, letzte)
+        verlust = f" nach {was} von {spiel.name(letzte.uids[0])}"
     # Konter: vom Spiel gemeldet oder viel Raum in kurzer Zeit (mind. 35 m in höchstens 20 s, im Schnitt 3 m/s)
     schnell = raum is not None and raum >= 35 and dauer <= 20 and raum / max(dauer, 1) >= 3
     konter = any(e.kat == "konter" for e in kette) or schnell
@@ -318,77 +332,64 @@ def _feld(ax) -> None:
     ax.set_yticks([])
 
 
-def momente(spiel: Spiel, t: Tor) -> list[tuple[int, str]]:
-    """Ausgangslage, Aufbau, Vorlage (bzw. 3 s vorher) und Abschluss, zeitlich geordnet.
-
-    Aufbau = der weiteste Pass dazwischen, sonst die Mitte. Sehr kurze Angriffe: Blick vor den Angriffsbeginn."""
-    vorlage = next((e for e in reversed(t.kette) if t.vorlage and e.uids[:1] == [t.vorlage]), None)
-    dritter = vorlage.ts if vorlage else t.abschluss.ts - 3 * JE_SEKUNDE
-    beginn = t.kette[0].ts if t.kette else t.abschluss.ts
-    erster = max(0, min(beginn, dritter - 4 * JE_SEKUNDE))
-    dazwischen = [
-        e for e in t.kette
-        if e.kat in ("pass", "flanke") and erster + JE_SEKUNDE < e.ts < dritter - JE_SEKUNDE
-    ]  # fmt: skip
-    zweiter = max(dazwischen, key=lambda e: e.laenge).ts if dazwischen else (erster + dritter) // 2
-    return [
-        (erster, "Ausgangslage" if erster == beginn else "kurz vor Angriffsbeginn"),
-        (zweiter, "Aufbau"),
-        (dritter, "Vorlage" if vorlage else "3 s vor dem Abschluss"),
-        (t.abschluss.ts, "Abschluss"),
-    ]
-
-
-def grafik(spiel: Spiel, t: Tor, titel: str, pfad: Path, wir: int, zeitpunkte: list[tuple[int, str]]) -> None:
-    """Je Zeitpunkt ein Feld mit allen Spielern und dem Ballweg bis dahin."""
+def animation(spiel: Spiel, t: Tor, titel: str, pfad: Path, wir: int, fps: int = 8) -> None:
+    """GIF der Szene in Echtzeit: 1 s vor Angriffsbeginn (mind. 5 s vor dem Abschluss) bis 1,5 s danach."""
     import matplotlib
 
     matplotlib.use("Agg")
     from matplotlib import pyplot as plt
+    from matplotlib.animation import FuncAnimation, PillowWriter
 
-    start = zeitpunkte[0][0] if zeitpunkte else t.abschluss.ts
-    start = min(start, t.kette[0].ts if t.kette else start)
-    fig, achsen = plt.subplots(1, len(zeitpunkte), figsize=(6.5 * len(zeitpunkte), 10.5))
-    for ax, (ts, name) in zip(achsen, zeitpunkte, strict=True):
-        _feld(ax)
-        weg = [spiel.lage(t.team, x, spiel.ball[x]) for x in sorted(spiel.ball) if start <= x <= ts]
-        if weg:
-            ax.plot(*zip(*weg, strict=True), color="#ffd54f", linewidth=1.5, alpha=0.9, zorder=2)
-        for n, e in enumerate(t.kette, 1):
-            p = spiel.ball_bei(e.ts)
-            if p and e.ts <= ts:
-                x, y = spiel.lage(t.team, e.ts, p)
-                ax.text(x, y, str(n), fontsize=7, ha="center", va="center", zorder=5,
-                        bbox={"boxstyle": "circle,pad=0.15", "fc": "#ffd54f", "ec": "none"})  # fmt: skip
-        pos = spiel.positionen(ts)
-        for uid, p in pos.items():
-            x, y = spiel.lage(t.team, ts, p)
-            farbe = "#009655" if spiel.team(uid) == wir else "#d9d9d9"
-            rand = "black" if uid in (t.schuetze, t.vorlage) else "white"
-            ax.scatter(x, y, s=110, c=farbe, edgecolors=rand, linewidths=1.6, zorder=3)
-            ax.text(x, y - 2.4, spiel.name(uid), fontsize=7, color="white", ha="center", zorder=4)
+    ende = t.abschluss.ts + 3 * JE_SEKUNDE // 2
+    start = min(t.kette[0].ts if t.kette else t.abschluss.ts, t.abschluss.ts - 4 * JE_SEKUNDE)
+    start = max(0, start - JE_SEKUNDE)
+    schritt = JE_SEKUNDE / fps  # Zeitscheiben je Bild; dazwischen wird interpoliert
+    zeiten = [start + i * schritt for i in range(int((ende - start) / schritt) + 1)]
+    zeiten += [zeiten[-1]] * fps  # 1 s Standbild, bevor die Schleife neu beginnt
+
+    fig, ax = plt.subplots(figsize=(7, 11))
+    _feld(ax)
+    fig.suptitle(f"{titel}\ngrün = wir · grau = Gegner · Angriffsrichtung nach oben", fontsize=10)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    (spur,) = ax.plot([], [], color="#ffd54f", linewidth=1.5, alpha=0.9, zorder=2)
+    punkte = ax.scatter([], [], s=130, linewidths=1.6, zorder=3)
+    ball = ax.scatter([], [], s=45, c="white", edgecolors="black", zorder=6)
+    namen: dict[int, object] = {}
+
+    def bild(ts: float):
+        ort = {u: spiel.lage(t.team, int(ts), p) for u, p in spiel.positionen(ts).items()}
+        if ort:  # ohne Messung bleibt das letzte Bild stehen
+            punkte.set_offsets(list(ort.values()))
+            punkte.set_facecolor(["#009655" if spiel.team(u) == wir else "#d9d9d9" for u in ort])
+            punkte.set_edgecolor(["black" if u in (t.schuetze, t.vorlage) else "white" for u in ort])
+            for u, (x, y) in ort.items():
+                if u not in namen:
+                    namen[u] = ax.text(0, 0, spiel.name(u), fontsize=7, color="white", ha="center", zorder=4)
+                namen[u].set_position((x, y - 2.4))
+            for u, text in namen.items():
+                text.set_visible(u in ort)
         b = spiel.ball_bei(ts)
         if b:
-            x, y = spiel.lage(t.team, ts, b)
-            ax.scatter(x, y, s=40, c="white", edgecolors="black", zorder=6)
-        ohne = "" if pos else " · keine Positionsmessung"
-        ax.set_title(f"{name} ({spiel.uhr(ts)}){ohne}", fontsize=10)
-    fig.suptitle(f"{titel}\ngrün = wir · grau = Gegner · Angriffsrichtung nach oben · gelb = Ballweg", fontsize=11)
+            ball.set_offsets([spiel.lage(t.team, int(ts), b)])
+        weg = [spiel.lage(t.team, x, spiel.ball[x]) for x in sorted(spiel.ball) if start <= x <= ts]
+        if weg:
+            spur.set_data(*zip(*weg, strict=True))
+        e = next((e for e in reversed(t.kette) if e.ts <= ts and e.uids), None)
+        was = f" · {spiel.name(e.uids[0])}: {aktion(spiel, e)}" if e else ""
+        ax.set_title(f"{spiel.uhr(int(ts))}{was}", fontsize=9)
+
     pfad.parent.mkdir(parents=True, exist_ok=True)
-    fig.tight_layout(rect=(0, 0, 1, 0.95))
-    fig.savefig(pfad, dpi=110)
+    FuncAnimation(fig, bild, frames=zeiten, init_func=lambda: None, repeat=False).save(
+        pfad, writer=PillowWriter(fps=fps), dpi=80
+    )
     plt.close(fig)
 
 
 def grafiken(spiel: Spiel, t: Tor, titel: str, basis: Path, wir: int) -> list[Path]:
-    """<basis>_1.png: Ausgangslage + Aufbau, <basis>_2.png: Vorlage + Abschluss."""
-    vier = momente(spiel, t)
-    ziele = []
-    for n, paar in enumerate((vier[:2], vier[2:]), 1):
-        ziel = basis.with_name(f"{basis.name}_{n}.png")
-        grafik(spiel, t, titel, ziel, wir, paar)
-        ziele.append(ziel)
-    return ziele
+    """<basis>.gif: die Szene als Animation."""
+    ziel = basis.with_name(f"{basis.name}.gif")
+    animation(spiel, t, titel, ziel, wir)
+    return [ziel]
 
 
 # ---------------------------------------------------------------------- Aufruf

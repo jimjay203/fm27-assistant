@@ -75,7 +75,7 @@ def load_wide(conn, save: str, view: str | None = None, snapshot_ids: list[int] 
     q = (
         "SELECT p.*, s.ingame_date, s.view_type, lr.rang AS liga_rang, lr.ansehen AS liga_ansehen "
         "FROM players p JOIN snapshots s ON s.id = p.snapshot_id "
-        "LEFT JOIN league_ranking lr ON lr.league = p.league AND lr.country = p.club_country "
+        f"LEFT JOIN {common.rang_tabelle(save)} lr ON lr.league = p.league AND lr.country = p.club_country "
         "WHERE s.save = ?"
     )
     args: list = [save]
@@ -90,15 +90,21 @@ def load_wide(conn, save: str, view: str | None = None, snapshot_ids: list[int] 
         args.extend(int(i) for i in snapshot_ids)
     players = pd.read_sql_query(q + " ORDER BY s.ingame_date, s.id", conn, params=args)
     players = players.drop_duplicates("player_uid", keep="last").reset_index(drop=True)
+    import ligen  # erst hier (wie unten)
+
+    players = ligen.nur_save_geschlecht(players, conn, save, uid="player_uid")
     if players.empty:
         return players, players.copy()
     keys = players[["snapshot_id", "player_uid"]]
-    stats = pd.read_sql_query("SELECT * FROM player_stats", conn)
+    # nur die geladenen Snapshots: die Tabellen haben je Live-Pool Millionen Zeilen
+    ids = sorted({int(i) for i in players["snapshot_id"]})
+    nur = f" WHERE snapshot_id IN ({','.join('?' * len(ids))})"
+    stats = pd.read_sql_query("SELECT * FROM player_stats" + nur, conn, params=ids)
     stats = stats.merge(keys, on=["snapshot_id", "player_uid"])
     stats = stats.pivot_table(
         index=["snapshot_id", "player_uid"], columns="stat", values="value", aggfunc="last"
     ).reset_index()
-    attrs = pd.read_sql_query("SELECT * FROM player_attributes", conn)
+    attrs = pd.read_sql_query("SELECT * FROM player_attributes" + nur, conn, params=ids)
     attrs = attrs.merge(keys, on=["snapshot_id", "player_uid"])
     attrs = (
         attrs.pivot_table(
@@ -127,7 +133,7 @@ SAISON_VIEWS = ("kader", "suche", "live")
 # Zusatzspalten der Saisonbasis (kombinieren): keine Statistiken
 SAISON_SPALTEN = ("min_neu", "min_vs", "w_vs", "min_vs_w", "league_vs", "club_vs", "minuten_text",
                   "stand_datum", "club_roh")
-NICHT_STATS = {"view_type", "uid", "own", "eigen", "team", "datenbasis", "in_suche", "quelle",
+NICHT_STATS = {"view_type", "uid", "own", "eigen", "team", "datenbasis", "in_suche", "quelle", "attr_live",
                *SAISON_SPALTEN}  # fmt: skip
 RATEN = ("_pct", "_avg", "_p90")  # minutengewichtet; alles andere (auch _n) sind Zählwerte
 RATEN_KERN = ("team_possession",)  # Kernfeld, das wie eine Rate kombiniert wird
@@ -321,7 +327,7 @@ def aktueller_stand(conn, save: str, df: pd.DataFrame, aktuell: str, grenze: str
     q = (
         "SELECT p.*, s.ingame_date, s.view_type, lr.rang AS liga_rang, lr.ansehen AS liga_ansehen "
         "FROM players p JOIN snapshots s ON s.id = p.snapshot_id "
-        "LEFT JOIN league_ranking lr ON lr.league = p.league AND lr.country = p.club_country "
+        f"LEFT JOIN {common.rang_tabelle(save)} lr ON lr.league = p.league AND lr.country = p.club_country "
         f"WHERE s.save = ? AND s.view_type IN ({','.join('?' * len(SAISON_VIEWS))}) ORDER BY s.ingame_date, s.id"
     )
     alle = pd.read_sql_query(q, conn, params=[save, *SAISON_VIEWS])

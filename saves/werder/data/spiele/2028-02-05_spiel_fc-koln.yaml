@@ -1,0 +1,100 @@
+# Automatisch aus F9-Export 20261127_004859_595.json und SpielLogger-Mitschnitt 2028-02-05_fc-koln.jsonl.gz
+datum: 2028-02-05
+gegner: FC Köln
+ort: A
+wettbewerb: Bundesliga
+taktik_slot: Standard 2027/28
+werte:
+  tore:
+  - '1'
+  - '1'
+  ballbesitz:
+  - '50'
+  - '50'
+  schuesse:
+  - '7'
+  - '12'
+  schuesse_aufs_tor:
+  - '4'
+  - '4'
+  xg:
+  - 1,14
+  - 0,97
+  ppda:
+  - 16,78
+  - 15,53
+  grosschancen:
+  - '1'
+  - '0'
+  ecken:
+  - '4'
+  - '12'
+  prog_paesse:
+  - '48'
+  - '47'
+  passquote:
+  - '88'
+  - '88'
+  flankenquote:
+  - '5'
+  - '20'
+  fouls:
+  - '5'
+  - '12'
+  gelb:
+  - '1'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '122'
+  - '123'
+  notenschnitt:
+  - 6,8
+  - 6,7
+aufstellung:
+- slot: TW
+  spieler: Hein
+  uid: 28121290
+- slot: RV
+  spieler: Gechter
+  uid: 2000071246
+  rolle: IFV
+- slot: IV r
+  spieler: Pfeiffer
+  uid: 91184447
+  rolle: IV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+- slot: LV
+  spieler: N'Diaye
+  uid: 12083698
+  rolle: FV
+- slot: DM r
+  spieler: Stage
+  uid: 27104982
+  rolle: B2B
+  vorlagen: 1
+- slot: DM l
+  spieler: Lynen
+  uid: 18096574
+  rolle: DM
+- slot: M r
+  spieler: Gulliksen
+  uid: 53167331
+  rolle: FL
+- slot: M l
+  spieler: Grüll
+  uid: 16195163
+- slot: OM z
+  spieler: Chuki
+  uid: 2000139344
+  rolle: VSm
+- slot: ST
+  spieler: Ilenikhena
+  uid: 2000214136
+  rolle: HRS
+  tore: 1

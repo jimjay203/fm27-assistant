@@ -1,0 +1,89 @@
+# Automatisch aus F3-Export 20261205_123144_587.json
+datum: 2027-08-25
+gegner: Plymouth
+ort: H
+wettbewerb: Testspiel
+taktik_slot: null
+werte:
+  tore:
+  - '2'
+  - '0'
+  ballbesitz:
+  - '55'
+  - '45'
+  schuesse:
+  - '23'
+  - '4'
+  schuesse_aufs_tor:
+  - '13'
+  - '2'
+  xg:
+  - 1,03
+  - 0,38
+  ppda:
+  - 18,78
+  - 20,70
+  grosschancen:
+  - '0'
+  - '0'
+  ecken:
+  - '14'
+  - '0'
+  prog_paesse:
+  - '42'
+  - '26'
+  passquote:
+  - '88'
+  - '87'
+  flankenquote:
+  - '8'
+  - '10'
+  fouls:
+  - '6'
+  - '9'
+  gelb:
+  - '0'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '108'
+  - '103'
+  notenschnitt:
+  - 6,9
+  - 6,6
+aufstellung:
+- slot: TW
+  spieler: Forkings
+  uid: '2000306196'
+  rolle: TW
+- slot: IV z
+  spieler: Jarrett
+  uid: '2000337007'
+  rolle: IV
+- slot: IV l
+  spieler: Seaborne
+  uid: '2000317007'
+- slot: FV r
+  spieler: Wheeler
+  uid: '2000316310'
+  rolle: FV
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+- slot: FV l
+  spieler: Dunkerley
+  uid: '2000346298'
+  rolle: FV
+- slot: OM zr
+  spieler: Davies
+  uid: '2000386107'
+  rolle: OM
+- slot: OM zl
+  spieler: Richards
+  uid: '2000396224'
+  rolle: OM
+- slot: ST
+  spieler: Stokes
+  uid: '2000450105'

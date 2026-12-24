@@ -1,0 +1,93 @@
+# Automatisch aus F3-Export 20261205_122945_869.json und SpielLogger-Mitschnitt 2027-07-25_airbus-uk.jsonl.gz
+datum: 2027-07-25
+gegner: Airbus UK
+ort: H
+wettbewerb: Testspiel
+taktik_slot: null
+werte:
+  tore:
+  - '4'
+  - '0'
+  ballbesitz:
+  - '66'
+  - '34'
+  schuesse:
+  - '14'
+  - '3'
+  schuesse_aufs_tor:
+  - '8'
+  - '1'
+  xg:
+  - 2,60
+  - 0,13
+  ppda:
+  - 18,29
+  - 26,74
+  grosschancen:
+  - '3'
+  - '0'
+  ecken:
+  - '5'
+  - '1'
+  prog_paesse:
+  - '62'
+  - '19'
+  passquote:
+  - '90'
+  - '81'
+  flankenquote:
+  - '16'
+  - '0'
+  fouls:
+  - '5'
+  - '8'
+  gelb:
+  - '1'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '109'
+  - '104'
+  notenschnitt:
+  - 7,5
+  - 6,3
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: IV l
+  spieler: Jarrett
+  uid: '2000337007'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+  vorlagen: 1
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+  rolle: B2B
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: OM
+  tore: 2
+- slot: ST
+  spieler: Deacon
+  uid: '2000311146'
+  rolle: HRS
+  tore: 2

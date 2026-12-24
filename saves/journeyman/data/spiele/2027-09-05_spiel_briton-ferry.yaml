@@ -1,0 +1,89 @@
+# Automatisch aus F3-Export 20261205_123219_900.json und SpielLogger-Mitschnitt 2027-09-05_briton-ferry.jsonl.gz
+datum: 2027-09-05
+gegner: Briton Ferry
+ort: A
+wettbewerb: Adran Premier
+taktik_slot: null
+werte:
+  tore:
+  - '1'
+  - '1'
+  ballbesitz:
+  - '65'
+  - '35'
+  schuesse:
+  - '15'
+  - '15'
+  schuesse_aufs_tor:
+  - '7'
+  - '4'
+  xg:
+  - 1,46
+  - 1,33
+  ppda:
+  - 8,64
+  - 24,58
+  grosschancen:
+  - '0'
+  - '1'
+  ecken:
+  - '7'
+  - '6'
+  prog_paesse:
+  - '50'
+  - '21'
+  passquote:
+  - '89'
+  - '83'
+  flankenquote:
+  - '24'
+  - '11'
+  fouls:
+  - '11'
+  - '6'
+  gelb:
+  - '0'
+  - '0'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '112'
+  - '111'
+  notenschnitt:
+  - 7,0
+  - 6,6
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: IV l
+  spieler: Jarrett
+  uid: '2000337007'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: OM
+  tore: 1
+- slot: ST
+  spieler: Deacon
+  uid: '2000311146'

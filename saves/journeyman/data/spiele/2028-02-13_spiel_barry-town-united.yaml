@@ -1,0 +1,93 @@
+# Automatisch aus F3-Export 20261205_123425_532.json und SpielLogger-Mitschnitt 2028-02-13_barry-town-united.jsonl.gz
+datum: 2028-02-13
+gegner: Barry Town United
+ort: H
+wettbewerb: Adran Premier
+taktik_slot: null
+werte:
+  tore:
+  - '1'
+  - '0'
+  ballbesitz:
+  - '67'
+  - '33'
+  schuesse:
+  - '9'
+  - '6'
+  schuesse_aufs_tor:
+  - '8'
+  - '2'
+  xg:
+  - 0,74
+  - 0,36
+  ppda:
+  - 12,17
+  - 22,20
+  grosschancen:
+  - '0'
+  - '0'
+  ecken:
+  - '3'
+  - '2'
+  prog_paesse:
+  - '56'
+  - '22'
+  passquote:
+  - '90'
+  - '82'
+  flankenquote:
+  - '10'
+  - '4'
+  fouls:
+  - '6'
+  - '9'
+  gelb:
+  - '0'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '120'
+  - '117'
+  notenschnitt:
+  - 7,1
+  - 6,5
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+- slot: RV
+  spieler: Lake
+  uid: '2000312497'
+  rolle: AV
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+  rolle: IV
+- slot: IV l
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: LV
+  spieler: Morphet
+  uid: '2000169036'
+  rolle: AV
+- slot: DM
+  spieler: Rowe
+  uid: '2000109362'
+- slot: M zr
+  spieler: Murray
+  uid: '2000382290'
+- slot: M z
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: OM
+  tore: 1
+- slot: ST r
+  spieler: Cassanova
+  uid: '2002096270'
+  rolle: HRS
+- slot: ST l
+  spieler: Deacon
+  uid: '2000311146'

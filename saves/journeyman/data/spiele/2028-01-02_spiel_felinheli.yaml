@@ -1,0 +1,88 @@
+# Automatisch aus F3-Export 20261205_123359_460.json und SpielLogger-Mitschnitt 2028-01-02_felinheli.jsonl.gz
+datum: 2028-01-02
+gegner: Felinheli
+ort: H
+wettbewerb: Adran Premier
+taktik_slot: null
+werte:
+  tore:
+  - '0'
+  - '1'
+  ballbesitz:
+  - '58'
+  - '42'
+  schuesse:
+  - '27'
+  - '6'
+  schuesse_aufs_tor:
+  - '11'
+  - '4'
+  xg:
+  - 2,35
+  - 0,60
+  ppda:
+  - 14,96
+  - 17,46
+  grosschancen:
+  - '2'
+  - '1'
+  ecken:
+  - '11'
+  - '2'
+  prog_paesse:
+  - '44'
+  - '28'
+  passquote:
+  - '89'
+  - '82'
+  flankenquote:
+  - '13'
+  - '15'
+  fouls:
+  - '8'
+  - '10'
+  gelb:
+  - '3'
+  - '3'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '115'
+  - '112'
+  notenschnitt:
+  - 6,7
+  - 6,9
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: SpIV
+- slot: IV l
+  spieler: Morphet
+  uid: '2000169036'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+  rolle: B2B
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+- slot: ST
+  spieler: Deacon
+  uid: '2000311146'

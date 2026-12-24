@@ -1,0 +1,89 @@
+# Automatisch aus F3-Export 20261205_123114_643.json
+datum: 2027-08-08
+gegner: Feds
+ort: H
+wettbewerb: Testspiel
+taktik_slot: null
+werte:
+  tore:
+  - '2'
+  - '1'
+  ballbesitz:
+  - '64'
+  - '36'
+  schuesse:
+  - '19'
+  - '6'
+  schuesse_aufs_tor:
+  - '8'
+  - '1'
+  xg:
+  - 2,32
+  - 0,41
+  ppda:
+  - 12,94
+  - 26,38
+  grosschancen:
+  - '2'
+  - '0'
+  ecken:
+  - '7'
+  - '1'
+  prog_paesse:
+  - '44'
+  - '18'
+  passquote:
+  - '89'
+  - '78'
+  flankenquote:
+  - '20'
+  - '0'
+  fouls:
+  - '9'
+  - '2'
+  gelb:
+  - '2'
+  - '2'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '108'
+  - '107'
+  notenschnitt:
+  - 7,0
+  - 6,5
+aufstellung:
+- slot: TW
+  spieler: Forkings
+  uid: '2000306196'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Kerfoot-Robson
+  uid: '2002150252'
+  rolle: IV
+- slot: IV l
+  spieler: Seaborne
+  uid: '2000317007'
+- slot: FV r
+  spieler: Davies
+  uid: '2000386107'
+  rolle: FV
+- slot: DM r
+  spieler: Murray
+  uid: '2000382290'
+  rolle: DM
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+- slot: FV l
+  spieler: Dunkerley
+  uid: '2000346298'
+  rolle: FV
+- slot: OM zr
+  spieler: Richards
+  uid: '2000396224'
+  rolle: OM

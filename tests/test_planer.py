@@ -16,7 +16,7 @@ from conftest import mini_rk
 
 RK = common.load_yaml("rollen_kpis.yaml")
 FORM = common.load_yaml("formationen.yaml")
-SLOTS = common.load_yaml("taktik_slots.yaml")["slots"]
+SLOTS = common.load_taktik("werder")["slots"]
 POS = common.load_yaml("rollen_positionen.yaml")["positionen"]
 FIX = Path(__file__).parent / "fixtures" / "echt"
 
@@ -56,10 +56,10 @@ def test_zm_hat_die_rollen_aus_fm27():
         assert n in zm
 
 
-def test_vorbelegung_4231_kommt_aus_taktik_slots():
+def test_vorbelegung_standard_kommt_aus_taktik_slots():
     ctx = SimpleNamespace(rk=RK, formationen=FORM, slots_taktik=SLOTS, positionen=POS)
     meta = planer.formationen_meta(ctx)
-    slots = meta["4-2-3-1"]["slots"]
+    slots = meta[FORM["standard"]]["slots"]
     assert set(slots) == set(SLOTS)
     for sn, s in SLOTS.items():
         assert (slots[sn]["mit"], slots[sn]["ohne"]) == (s["mit"], s["ohne"]), sn
@@ -389,3 +389,10 @@ def test_attribute_fuer_laedt_aus_der_db_und_merkt_sich_fehlende(key_ctx, tmp_pa
     assert a["k5"]["Passen"][1:] == (11, 15) and a["k6"] is None
     assert key_ctx.attr_datum["k5"] == "2027-05-31"
     assert "k6" in key_ctx.attrs  # Cache auch für Spieler ohne Attribute
+
+
+def test_formation_des_saves_wird_standard_und_bekommt_die_slots():
+    f = planer.formationen_des_saves(FORM, {"formation": "3-4-1-2"})
+    assert f["standard"] == "3-4-1-2"
+    assert [n for n, v in f["formationen"].items() if v.get("vorbelegung_aus")] == ["3-4-1-2"]
+    assert planer.formationen_des_saves(FORM, {}) is FORM

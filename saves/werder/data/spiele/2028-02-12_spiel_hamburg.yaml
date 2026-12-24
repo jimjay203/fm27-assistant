@@ -1,0 +1,99 @@
+# Automatisch aus F9-Export 20261127_015552_990.json und SpielLogger-Mitschnitt 2028-02-12_hamburg.jsonl.gz
+datum: 2028-02-12
+gegner: Hamburg
+ort: H
+wettbewerb: Bundesliga
+taktik_slot: Standard 2027/28
+werte:
+  tore:
+  - '1'
+  - '0'
+  ballbesitz:
+  - '38'
+  - '62'
+  schuesse:
+  - '12'
+  - '8'
+  schuesse_aufs_tor:
+  - '4'
+  - '2'
+  xg:
+  - 0,77
+  - 0,80
+  ppda:
+  - 18,14
+  - 17,78
+  grosschancen:
+  - '0'
+  - '0'
+  ecken:
+  - '9'
+  - '3'
+  prog_paesse:
+  - '35'
+  - '50'
+  passquote:
+  - '90'
+  - '91'
+  flankenquote:
+  - '9'
+  - '10'
+  fouls:
+  - '8'
+  - '3'
+  gelb:
+  - '1'
+  - '2'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '125'
+  - '124'
+  notenschnitt:
+  - 7,0
+  - 6,6
+aufstellung:
+- slot: TW
+  spieler: Hein
+  uid: 28121290
+- slot: RV
+  spieler: Arthur
+  uid: 2000073449
+  rolle: IFV
+- slot: IV r
+  spieler: Gechter
+  uid: 2000071246
+  rolle: IV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+- slot: LV
+  spieler: N'Diaye
+  uid: 12083698
+  rolle: FV
+- slot: DM r
+  spieler: Stage
+  uid: 27104982
+  rolle: B2B
+- slot: DM l
+  spieler: Amatucci
+  uid: 2000025303
+  rolle: DM
+- slot: M r
+  spieler: Medina
+  uid: 14241925
+  rolle: FL
+- slot: M l
+  spieler: Grüll
+  uid: 16195163
+- slot: OM z
+  spieler: Chuki
+  uid: 2000139344
+  rolle: VSm
+  vorlagen: 1
+- slot: ST
+  spieler: Ilenikhena
+  uid: 2000214136
+  rolle: HRS

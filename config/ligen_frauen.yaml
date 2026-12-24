@@ -1,0 +1,279 @@
+# Frauen-Ligen: Ranking aus der FM27-Ansicht der Wettbewerbe, Reiter "Frauen" (5 Screenshots von Jimmy,
+# abgetippt von Claude, In-Game 19.03.2028). Gilt für Saves mit `geschlecht: frauen` (saves/<save>/save.yaml).
+# Aufbau wie config/ligen.yaml; geladen in die DB-Tabelle `league_ranking_frauen`.
+# TODO: Die Ansicht zeigte nur UEFA-Ligen (Pos. 1-128). Außereuropäische Ligen (NWSL, Liga MX Femenil, WE League,
+# A-League Women, Brasileirão Feminino ...) haben deshalb KEINE Stufe: nicht im Anker-Pool, kein Liga-Gewicht.
+
+ranking:
+  # --- Exzellent ---
+  - {liga: "WSL", land: "England", ansehen: "Exzellent", pos: 1}
+  - {liga: "Liga F", land: "Spanien", ansehen: "Exzellent", pos: 2}
+  - {liga: "Première Ligue", land: "Frankreich", ansehen: "Exzellent", pos: 3}
+  - {liga: "Frauen-Bundesliga", land: "Deutschland", ansehen: "Exzellent", pos: 4}
+  # --- Beeindruckend ---
+  - {liga: "Serie A Women", land: "Italien", ansehen: "Beeindruckend", pos: 5}
+  - {liga: "Campeonato Nacional Feminino", land: "Portugal", ansehen: "Beeindruckend", pos: 6}
+  - {liga: "Damallsvenskan", land: "Schweden", ansehen: "Beeindruckend", pos: 7}
+  # --- Gut ---
+  - {liga: "Vrouwen Eredivisie", land: "Niederlande", ansehen: "Gut", pos: 8}
+  - {liga: "Toppserien", land: "Norwegen", ansehen: "Gut", pos: 9}
+  - {liga: "Seconde Ligue", land: "Frankreich", ansehen: "Gut", pos: 10}
+  - {liga: "Super League", land: "Belgien", ansehen: "Gut", pos: 11}
+  # --- Recht gut ---
+  - {liga: "A-Liga", land: "Dänemark", ansehen: "Recht gut", pos: 12}
+  - {liga: "Frauen Bundesliga", land: "Österreich", ansehen: "Recht gut", pos: 13}
+  - {liga: "WSL 2", land: "England", ansehen: "Recht gut", pos: 14}
+  - {liga: "Primera Federación", land: "Spanien", ansehen: "Recht gut", pos: 15}
+  - {liga: "AWSL", land: "Schweiz", ansehen: "Recht gut", pos: 16}
+  - {liga: "1. liga žen", land: "Tschechien", ansehen: "Recht gut", pos: 17}
+  - {liga: "Elitettan", land: "Schweden", ansehen: "Recht gut", pos: 18}
+  - {liga: "2. Frauen-Bundesliga", land: "Deutschland", ansehen: "Recht gut", pos: 19}
+  - {liga: "Kadınlar Süper Ligi", land: "Türkei", ansehen: "Recht gut", pos: 20}
+  # --- Brauchbar ---
+  - {liga: "Vyscha Liha", land: "Ukraine", ansehen: "Brauchbar", pos: 21}
+  - {liga: "Serie B", land: "Italien", ansehen: "Brauchbar", pos: 22}
+  - {liga: "Besta deild kvenna", land: "Island", ansehen: "Brauchbar", pos: 23}
+  - {liga: "SWPL", land: "Schottland", ansehen: "Brauchbar", pos: 24}
+  - {liga: "1. SŽNL", land: "Slowenien", ansehen: "Brauchbar", pos: 25}
+  - {liga: "1. divisjon", land: "Norwegen", ansehen: "Brauchbar", pos: 26}
+  - {liga: "Cuperliga", land: "Russland", ansehen: "Brauchbar", pos: 27}
+  - {liga: "WNL Northern/Southern", land: "England", ansehen: "Brauchbar", pos: 28}
+  - {liga: "Kategoria Superiore Femra", land: "Albanien", ansehen: "Brauchbar", pos: 29}
+  - {liga: "Női NB I", land: "Ungarn", ansehen: "Brauchbar", pos: 30}
+  - {liga: "Women's Premier Division", land: "Irland", ansehen: "Brauchbar", pos: 31}
+  - {liga: "1e Nationale", land: "Belgien", ansehen: "Brauchbar", pos: 32}
+  - {liga: "Super liga", land: "Serbien", ansehen: "Brauchbar", pos: 33}
+  - {liga: "Liga 1", land: "Rumänien", ansehen: "Brauchbar", pos: 34}
+  - {liga: "Regionalliga", land: "Deutschland", ansehen: "Brauchbar", pos: 35}
+  - {liga: "Premijer Liga BiH (ž)", land: "Bosnien und Herzegowina", ansehen: "Brauchbar", pos: 36}
+  - {liga: "1. HNLŽ", land: "Kroatien", ansehen: "Brauchbar", pos: 37}
+  - {liga: "A´ Ethniki Katigoría", land: "Griechenland", ansehen: "Brauchbar", pos: 38}
+  - {liga: "A lyga", land: "Litauen", ansehen: "Brauchbar", pos: 39}
+  - {liga: "Protáthlima Yinaikón", land: "Zypern", ansehen: "Brauchbar", pos: 40}
+  - {liga: "Ekstraliga", land: "Polen", ansehen: "Brauchbar", pos: 41}
+  - {liga: "II Divisão Feminina", land: "Portugal", ansehen: "Brauchbar", pos: 42}
+  - {liga: "Segunda Federación", land: "Spanien", ansehen: "Brauchbar", pos: 43}
+  # --- Durchschnittlich ---
+  - {liga: "Kansallinen Liiga", land: "Finnland", ansehen: "Durchschnittlich", pos: 44}
+  - {liga: "Dames Ligue 1", land: "Luxemburg", ansehen: "Durchschnittlich", pos: 45}
+  - {liga: "1. deild kvenna", land: "Island", ansehen: "Durchschnittlich", pos: 46}
+  - {liga: "Vrouwen Eerste Divisie", land: "Niederlande", ansehen: "Durchschnittlich", pos: 47}
+  - {liga: "1. liga", land: "Slowakei", ansehen: "Durchschnittlich", pos: 48}
+  - {liga: "Sieviešu līga", land: "Lettland", ansehen: "Durchschnittlich", pos: 49}
+  - {liga: "B-Liga", land: "Dänemark", ansehen: "Durchschnittlich", pos: 50}
+  - {liga: "Äyelder Lïga", land: "Kasachstan", ansehen: "Durchschnittlich", pos: 51}
+  - {liga: "Women's League", land: "Malta", ansehen: "Durchschnittlich", pos: 52}
+  - {liga: "NLB", land: "Schweiz", ansehen: "Durchschnittlich", pos: 53}
+  - {liga: "Zhanochaya Vysheyshaya Liha", land: "Belarus", ansehen: "Durchschnittlich", pos: 54}
+  - {liga: "ŽFL", land: "Montenegro", ansehen: "Durchschnittlich", pos: 55}
+  - {liga: "Kalta Erovnuli Liga", land: "Georgien", ansehen: "Durchschnittlich", pos: 56}
+  - {liga: "1. WFL", land: "Nordmazedonien", ansehen: "Durchschnittlich", pos: 57}
+  - {liga: "D3 Féminine", land: "Frankreich", ansehen: "Durchschnittlich", pos: 58}
+  - {liga: "Ligat Nashim", land: "Israel", ansehen: "Durchschnittlich", pos: 59}
+  - {liga: "2. Frauen Bundesliga", land: "Österreich", ansehen: "Durchschnittlich", pos: 60}
+  - {liga: "C-Liga", land: "Dänemark", ansehen: "Durchschnittlich", pos: 61}
+  - {liga: "NIFL Womens Premiership", land: "Nordirland", ansehen: "Durchschnittlich", pos: 62}
+  - {liga: "Premier League 2", land: "Schottland", ansehen: "Durchschnittlich", pos: 63}
+  - {liga: "2. liga žen", land: "Tschechien", ansehen: "Durchschnittlich", pos: 64}
+  - {liga: "Div 1", land: "Schweden", ansehen: "Durchschnittlich", pos: 65}
+  - {liga: "Superliga e Femrave", land: "Kosovo", ansehen: "Durchschnittlich", pos: 66}
+  - {liga: "Naiste Meistriliiga", land: "Estland", ansehen: "Durchschnittlich", pos: 67}
+  - {liga: "Liga 2", land: "Rumänien", ansehen: "Durchschnittlich", pos: 68}
+  - {liga: "Kansallinen Ykkönen", land: "Finnland", ansehen: "Durchschnittlich", pos: 69}
+  - {liga: "Darzhavno parvenstvo zheni", land: "Bulgarien", ansehen: "Durchschnittlich", pos: 70}
+  - {liga: "Meistaradeildin kvinnur", land: "Färöer", ansehen: "Durchschnittlich", pos: 71}
+  - {liga: "2. divisjon", land: "Norwegen", ansehen: "Durchschnittlich", pos: 72}
+  - {liga: "Adran Premier", land: "Wales", ansehen: "Durchschnittlich", pos: 73}
+  - {liga: "Persha Liha", land: "Ukraine", ansehen: "Durchschnittlich", pos: 74}
+  - {liga: "Liga Națională", land: "Republik Moldau", ansehen: "Durchschnittlich", pos: 75}
+  - {liga: "WNL Division 1 North", land: "England", ansehen: "Durchschnittlich", pos: 76}
+  - {liga: "WNL Division 1 Midlands", land: "England", ansehen: "Durchschnittlich", pos: 77}
+  - {liga: "WNL Division 1 South East", land: "England", ansehen: "Durchschnittlich", pos: 78}
+  - {liga: "WNL Division 1 South West", land: "England", ansehen: "Durchschnittlich", pos: 79}
+  - {liga: "III Divisão Feminina", land: "Portugal", ansehen: "Durchschnittlich", pos: 80}
+  # --- Unterdurchschnittlich ---
+  - {liga: "Premier League", land: "Armenien", ansehen: "Unterdurchschnittlich", pos: 81}
+  - {liga: "Kadınlar 1. Ligi", land: "Türkei", ansehen: "Unterdurchschnittlich", pos: 82}
+  - {liga: "Tercera Federación", land: "Spanien", ansehen: "Unterdurchschnittlich", pos: 83}
+  - {liga: "2. HNLŽ", land: "Kroatien", ansehen: "Unterdurchschnittlich", pos: 84}
+  - {liga: "Serie C", land: "Italien", ansehen: "Unterdurchschnittlich", pos: 85}
+  - {liga: "B´ Ethnikí Katigoría", land: "Griechenland", ansehen: "Unterdurchschnittlich", pos: 86}
+  - {liga: "Yüksək Qızlar Liqası", land: "Aserbaidschan", ansehen: "Unterdurchschnittlich", pos: 87}
+  - {liga: "IV Divisão Feminina", land: "Portugal", ansehen: "Unterdurchschnittlich", pos: 88}
+  - {liga: "Sieviešu 1. līga", land: "Lettland", ansehen: "Unterdurchschnittlich", pos: 89}
+  - {liga: "1. Liga", land: "Polen", ansehen: "Unterdurchschnittlich", pos: 90}
+  - {liga: "Second Division", land: "Zypern", ansehen: "Unterdurchschnittlich", pos: 91}
+  - {liga: "NIWFA Championship", land: "Nordirland", ansehen: "Unterdurchschnittlich", pos: 92}
+  - {liga: "I lyga", land: "Litauen", ansehen: "Unterdurchschnittlich", pos: 93}
+  - {liga: "2. liga", land: "Slowakei", ansehen: "Unterdurchschnittlich", pos: 94}
+  # --- Schlecht ---
+  - {liga: "Kalta Liga 2", land: "Georgien", ansehen: "Schlecht", pos: 95}
+  - {liga: "Liga e Parë e Femrave", land: "Kosovo", ansehen: "Schlecht", pos: 96}
+  - {liga: "SWFL Championship", land: "Schottland", ansehen: "Schlecht", pos: 97}
+  - {liga: "Naiste Esiliiga", land: "Estland", ansehen: "Schlecht", pos: 98}
+  - {liga: "Div 2", land: "Schweden", ansehen: "Schlecht", pos: 99}
+  - {liga: "SWFL League One", land: "Schottland", ansehen: "Schlecht", pos: 100}
+  - {liga: "2. WFL", land: "Nordmazedonien", ansehen: "Schlecht", pos: 101}
+  - {liga: "Adran North/Adran South", land: "Wales", ansehen: "Schlecht", pos: 102}
+  - {liga: "Liga Leumit Nashim", land: "Israel", ansehen: "Schlecht", pos: 103}
+  - {liga: "Premier League", land: "Gibraltar", ansehen: "Schlecht", pos: 104}
+  - {liga: "First League", land: "Armenien", ansehen: "Schlecht", pos: 105}
+  - {liga: "Liga 3", land: "Rumänien", ansehen: "Schlecht", pos: 106}
+  - {liga: "Polens Women's Second Div", land: "Polen", ansehen: "Schlecht", pos: 107}
+  - {liga: "First Division", land: "Liechtenstein", ansehen: "Schlecht", pos: 108}
+  # --- Keine Bewertung ---
+  - {liga: "North Wales League East", land: "Wales", ansehen: "Keine Bewertung", pos: 109}
+  - {liga: "SWWGL Combined", land: "Wales", ansehen: "Keine Bewertung", pos: 110}
+  - {liga: "Central Wales North", land: "Wales", ansehen: "Keine Bewertung", pos: 111}
+  - {liga: "North Wales Coast League", land: "Wales", ansehen: "Keine Bewertung", pos: 112}
+  - {liga: "SWWGL Division One", land: "Wales", ansehen: "Keine Bewertung", pos: 113}
+  - {liga: "West Wales League", land: "Wales", ansehen: "Keine Bewertung", pos: 114}
+  - {liga: "Israels Women's State Lea", land: "Israel", ansehen: "Keine Bewertung", pos: 115}
+  - {liga: "SWFL Highlands and Islands", land: "Schottland", ansehen: "Keine Bewertung", pos: 116}
+  - {liga: "SWFL East", land: "Schottland", ansehen: "Keine Bewertung", pos: 117}
+  - {liga: "SWFL South", land: "Schottland", ansehen: "Keine Bewertung", pos: 118}
+  - {liga: "SWFL North", land: "Schottland", ansehen: "Keine Bewertung", pos: 119}
+  - {liga: "SWFL Central-West", land: "Schottland", ansehen: "Keine Bewertung", pos: 120}
+  - {liga: "Amateurliga", land: "Frankreich", ansehen: "Keine Bewertung", pos: 121}
+  - {liga: "Amateurliga", land: "Schweden", ansehen: "Keine Bewertung", pos: 122}
+  - {liga: "Women's Lower Division", land: "Norwegen", ansehen: "Keine Bewertung", pos: 123}
+  - {liga: "Amateurliga", land: "Österreich", ansehen: "Keine Bewertung", pos: 124}
+  - {liga: "Amateurligen", land: "Wales", ansehen: "Keine Bewertung", pos: 125}
+  - {liga: "Amateurliga", land: "Island", ansehen: "Keine Bewertung", pos: 126}
+  - {liga: "Naisten Kakkonen", land: "Finnland", ansehen: "Keine Bewertung", pos: 127}
+  - {liga: "Bosnian Lower Division", land: "Bosnien und Herzegowina", ansehen: "Keine Bewertung", pos: 128}
+
+# Live-Name (Spalte `Division` des FMMT-Readers) bzw. abweichender Exportname -> Eintrag in `ranking`.
+# Belegt über uid-Abgleich Export/Live (19.03.2028) oder eindeutige Namensgleichheit; Zuordnungen ohne Export-Treffer
+# sind Namensschlüsse.
+alias:
+  "1. divisjon kvinner": {liga: "1. divisjon", land: "Norwegen"}
+  "Barclays Women's Super League": {liga: "WSL", land: "England"}
+  "Liga F Moeve": {liga: "Liga F", land: "Spanien"}
+  "Arkema Première Ligue": {liga: "Première Ligue", land: "Frankreich"}
+  "Google Pixel Frauen-Bundesliga": {liga: "Frauen-Bundesliga", land: "Deutschland"}
+  "Serie A Women Athora": {liga: "Serie A Women", land: "Italien"}
+  "Liga BPI": {liga: "Campeonato Nacional Feminino", land: "Portugal"}
+  "OBOS Damallsvenskan": {liga: "Damallsvenskan", land: "Schweden"}
+  "Eurojackpot Vrouwen Eredivisie": {liga: "Vrouwen Eredivisie", land: "Niederlande"}
+  "Toppserien": {liga: "Toppserien", land: "Norwegen"}
+  "Seconde Ligue": {liga: "Seconde Ligue", land: "Frankreich"}
+  "Belgiens Super League": {liga: "Super League", land: "Belgien"}
+  "A-Liga": {liga: "A-Liga", land: "Dänemark"}
+  "ADMIRAL Frauen Bundesliga": {liga: "Frauen Bundesliga", land: "Österreich"}
+  "Barclays Women's Super League 2": {liga: "WSL 2", land: "England"}
+  "Primera Federación Iberdrola": {liga: "Primera Federación", land: "Spanien"}
+  "AXA Women's Super League": {liga: "AWSL", land: "Schweiz"}
+  "FORTUNA=LIGA": {liga: "1. liga žen", land: "Tschechien"}
+  "Elitettan": {liga: "Elitettan", land: "Schweden"}
+  "2. Frauen-Bundesliga": {liga: "2. Frauen-Bundesliga", land: "Deutschland"}
+  "Turkcell Kadın Futbol Süper Ligi": {liga: "Kadınlar Süper Ligi", land: "Türkei"}
+  "Zhinochyi Futbol Vyshcha Liha": {liga: "Vyscha Liha", land: "Ukraine"}
+  "Serie B Femminile": {liga: "Serie B", land: "Italien"}
+  "Besta deild kvenna": {liga: "Besta deild kvenna", land: "Island"}
+  "Scottish Women's Premier League": {liga: "SWPL", land: "Schottland"}
+  "Ženska nogometna liga Triglav": {liga: "1. SŽNL", land: "Slowenien"}
+  "WINLINE Cuperliga": {liga: "Cuperliga", land: "Russland"}
+  "FA Women's National Northern Premier": {liga: "WNL Northern/Southern", land: "England"}
+  "FA Women's National Southern Premier": {liga: "WNL Northern/Southern", land: "England"}
+  "WNL Northern Premier Division (England)": {liga: "WNL Northern/Southern", land: "England"}
+  "WNL Southern Premier Division (England)": {liga: "WNL Northern/Southern", land: "England"}
+  "Abissnet Superiore Femra": {liga: "Kategoria Superiore Femra", land: "Albanien"}
+  "Simple Női Liga": {liga: "Női NB I", land: "Ungarn"}
+  "SSE Airtricity Women's Premier Division": {liga: "Women's Premier Division", land: "Irland"}
+  "Eerste Nationale": {liga: "1e Nationale", land: "Belgien"}
+  "Super liga Srbije (ž)": {liga: "Super liga", land: "Serbien"}
+  "SuperLiga Romania Feminin": {liga: "Liga 1", land: "Rumänien"}
+  "Premijer Ženska Liga BiH": {liga: "Premijer Liga BiH (ž)", land: "Bosnien und Herzegowina"}
+  "Magenta liga": {liga: "1. HNLŽ", land: "Kroatien"}
+  "A΄ Ethnikí Katigoría Yinaikón": {liga: "A´ Ethniki Katigoría", land: "Griechenland"}
+  "Moterų A lyga": {liga: "A lyga", land: "Litauen"}
+  "Pankýprio Protáthlima Yinaikón": {liga: "Protáthlima Yinaikón", land: "Zypern"}
+  "Orlen Ekstraliga": {liga: "Ekstraliga", land: "Polen"}
+  "Briotech Kansallinen Liiga": {liga: "Kansallinen Liiga", land: "Finnland"}
+  "Dames Ligue 1": {liga: "Dames Ligue 1", land: "Luxemburg"}
+  "Vrouwen Eerste Divisie": {liga: "Vrouwen Eerste Divisie", land: "Niederlande"}
+  "B-Liga": {liga: "B-Liga", land: "Dänemark"}
+  "Äyelder arasındağı Qazaqstan Çempïonatı": {liga: "Äyelder Lïga", land: "Kasachstan"}
+  "Assikura Women's League": {liga: "Women's League", land: "Malta"}
+  "Nationalliga B": {liga: "NLB", land: "Schweiz"}
+  "Ženska fudbalska liga Crne Gore": {liga: "ŽFL", land: "Montenegro"}
+  "Ligat Nashim": {liga: "Ligat Nashim", land: "Israel"}
+  "2. Frauen Bundesliga": {liga: "2. Frauen Bundesliga", land: "Österreich"}
+  "BOYLE Sports Women's Premiership": {liga: "NIFL Womens Premiership", land: "Nordirland"}
+  "Scottish Women's Premier League 2": {liga: "Premier League 2", land: "Schottland"}
+  "2. liga žen": {liga: "2. liga žen", land: "Tschechien"}
+  "SIGURIA Superliga e Femrave": {liga: "Superliga e Femrave", land: "Kosovo"}
+  "Genero Adran Premier": {liga: "Adran Premier", land: "Wales"}
+  "Zhinochyi Futbol Persha Liha": {liga: "Persha Liha", land: "Ukraine"}
+  "FA Women's National Division 1 North": {liga: "WNL Division 1 North", land: "England"}
+  "FA Women's National Division 1 Midlands": {liga: "WNL Division 1 Midlands", land: "England"}
+  "FA Women's National Division 1 South East": {liga: "WNL Division 1 South East", land: "England"}
+  "FA Women's National Division 1 South West": {liga: "WNL Division 1 South West", land: "England"}
+  "Campeonato Nacional Feminino III Divisão": {liga: "III Divisão Feminina", land: "Portugal"}
+  "Campeonato Nacional Feminino IV Divisão": {liga: "IV Divisão Feminina", land: "Portugal"}
+  "TFF Kadınlar 1. Ligi": {liga: "Kadınlar 1. Ligi", land: "Türkei"}
+  "Serie C Femminile": {liga: "Serie C", land: "Italien"}
+  "AFFA Yüksək Qızlar Liqası": {liga: "Yüksək Qızlar Liqası", land: "Aserbaidschan"}
+  "Liga e Parë e Femrave": {liga: "Liga e Parë e Femrave", land: "Kosovo"}
+  "Liga Leumit Nashim": {liga: "Liga Leumit Nashim", land: "Israel"}
+  "Gibraltars Women's Premier League": {liga: "Premier League", land: "Gibraltar"}
+  "North Wales Women's League East": {liga: "North Wales League East", land: "Wales"}
+  "North Wales Coast Women's League": {liga: "North Wales Coast League", land: "Wales"}
+  "SWWGL Women's Combined": {liga: "SWWGL Combined", land: "Wales"}
+  "SWWGL Women's Division One": {liga: "SWWGL Division One", land: "Wales"}
+  "Central Wales Northern League": {liga: "Central Wales North", land: "Wales"}
+  "Israels Women's State League": {liga: "Israels Women's State Lea", land: "Israel"}
+  "Frankreichs Amateurliga": {liga: "Amateurliga", land: "Frankreich"}
+  "Wales‘ Amateurligen": {liga: "Amateurligen", land: "Wales"}
+
+alias_regeln:
+  - {muster: '^(Genero )?Adran (North|South)', liga: "Adran North/Adran South", land: "Wales"}
+  - {muster: '^(Championnat de France Féminin de )?D3 (Féminine )?Poule', liga: "D3 Féminine", land: "Frankreich"}
+  - {muster: '^(Campeonato Nacional Feminino )?II Divisão (Feminina|Série)', liga: "II Divisão Feminina", land: "Portugal"}
+  - {muster: '^Segunda Federación (FutFem Group \d|\d+ \(Spanien\))', liga: "Segunda Federación", land: "Spanien"}
+  - {muster: '^Tercera Federación (FutFem Group \d|\d+ \(Spanien\))', liga: "Tercera Federación", land: "Spanien"}
+  - {muster: '^Frauen-Regionalliga ', liga: "Regionalliga", land: "Deutschland"}
+  - {muster: '^(Div 1|Division 1)( (Mellersta|Norra|Södra))?( \(Schweden\))?$', liga: "Div 1", land: "Schweden"}
+  - {muster: '^Division 2( \(Schweden\))?$', liga: "Div 2", land: "Schweden"}
+
+# Woran eine Live-Division ohne Ranking-Eintrag als Frauenliga erkannt wird (Regex, Groß/klein egal). Geprüft an der
+# Körpergröße je Division im Live-Stand 19.03.2028; neue Ligen im Save ggf. ergänzen.
+frauen_muster:
+  - 'women|femin|fémin|femen|femra|frauen|nashim|kvenn|dames|wanita|wanawake|nadeshiko|kvinn|ženy|žien|\bžen|ženska'
+  - '^(SOMPO WE League|WE League|WK League|Northern Super League|Gainbridge Super League|USL W League|NWSL|USLS|USLW|NSL)( \(|$)'
+  - '^(Hollywoodbets Super League|Moterų A lyga|Lower Leagues|Kanadas Amateurliga|Englands Amateurligen|Belgiens Amateurliga|Canada League One Ontario|TAHITI D1 Fare Rata)'
+
+# Gewichte wie in ligen.yaml (Setzung, kein Messwert): Basis Exzellent = 1,00; Schritte nach unten fortgesetzt.
+# "Keine Bewertung" hat kein Gewicht.
+gewichtung_standard: standard
+stufen_gewichte:
+  standard:
+    "Exzellent": 1.00
+    "Beeindruckend": 0.94
+    "Gut": 0.88
+    "Recht gut": 0.82
+    "Brauchbar": 0.76
+    "Durchschnittlich": 0.70
+    "Unterdurchschnittlich": 0.64
+    "Schlecht": 0.58
+  mild:
+    "Exzellent": 1.00
+    "Beeindruckend": 0.97
+    "Gut": 0.94
+    "Recht gut": 0.91
+    "Brauchbar": 0.88
+    "Durchschnittlich": 0.85
+    "Unterdurchschnittlich": 0.82
+    "Schlecht": 0.79
+  steil:
+    "Exzellent": 1.00
+    "Beeindruckend": 0.90
+    "Gut": 0.80
+    "Recht gut": 0.70
+    "Brauchbar": 0.60
+    "Durchschnittlich": 0.50
+    "Unterdurchschnittlich": 0.40
+    "Schlecht": 0.30
+
+ligen: {}

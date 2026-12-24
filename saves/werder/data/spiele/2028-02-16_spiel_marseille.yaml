@@ -1,0 +1,102 @@
+# Automatisch aus F9-Export 20261127_022029_237.json und SpielLogger-Mitschnitt 2028-02-16_marseille.jsonl.gz
+datum: 2028-02-16
+gegner: Marseille
+ort: H
+wettbewerb: UEFA Europa League
+taktik_slot: Standard 2027/28
+werte:
+  tore:
+  - '2'
+  - '1'
+  ballbesitz:
+  - '57'
+  - '43'
+  schuesse:
+  - '13'
+  - '4'
+  schuesse_aufs_tor:
+  - '5'
+  - '2'
+  xg:
+  - 1,69
+  - 0,41
+  ppda:
+  - 18,86
+  - 16,48
+  grosschancen:
+  - '3'
+  - '0'
+  ecken:
+  - '5'
+  - '4'
+  prog_paesse:
+  - '52'
+  - '34'
+  passquote:
+  - '91'
+  - '88'
+  flankenquote:
+  - '23'
+  - '6'
+  fouls:
+  - '7'
+  - '4'
+  gelb:
+  - '2'
+  - '0'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '125'
+  - '118'
+  notenschnitt:
+  - 7,0
+  - 6,6
+aufstellung:
+- slot: TW
+  spieler: Hein
+  uid: 28121290
+- slot: RV
+  spieler: Keidel
+  uid: 2000069240
+  rolle: IFV
+- slot: IV r
+  spieler: Gechter
+  uid: 2000071246
+  rolle: IV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+- slot: LV
+  spieler: N'Diaye
+  uid: 12083698
+  rolle: FV
+  vorlagen: 1
+- slot: DM r
+  spieler: Stage
+  uid: 27104982
+  rolle: B2B
+- slot: DM l
+  spieler: Lynen
+  uid: 18096574
+  rolle: DM
+- slot: M r
+  spieler: Arthur
+  uid: 2000073449
+  rolle: FL
+  vorlagen: 1
+- slot: M l
+  spieler: Grüll
+  uid: 16195163
+  tore: 1
+- slot: OM z
+  spieler: Chuki
+  uid: 2000139344
+  rolle: VSm
+- slot: ST
+  spieler: Ilenikhena
+  uid: 2000214136
+  rolle: HRS
+  tore: 1

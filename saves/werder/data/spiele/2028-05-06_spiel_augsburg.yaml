@@ -1,0 +1,96 @@
+# Automatisch aus F9-Export 20261127_204255_201.json und SpielLogger-Mitschnitt 2028-05-06_augsburg.jsonl.gz
+datum: 2028-05-06
+gegner: Augsburg
+ort: H
+wettbewerb: Bundesliga
+taktik_slot: Standard 2027/28
+werte:
+  tore:
+  - '2'
+  - '2'
+  ballbesitz:
+  - '52'
+  - '48'
+  schuesse:
+  - '13'
+  - '5'
+  schuesse_aufs_tor:
+  - '8'
+  - '3'
+  xg:
+  - 2,16
+  - 0,22
+  ppda:
+  - 15,71
+  - 15,93
+  grosschancen:
+  - '3'
+  - '0'
+  ecken:
+  - '6'
+  - '2'
+  prog_paesse:
+  - '45'
+  - '50'
+  passquote:
+  - '88'
+  - '87'
+  flankenquote:
+  - '12'
+  - '3'
+  fouls:
+  - '7'
+  - '7'
+  gelb:
+  - '1'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '132'
+  - '135'
+  notenschnitt:
+  - 6,8
+  - 6,7
+aufstellung:
+- slot: TW
+  spieler: Hein
+  uid: 28121290
+  rolle: TW
+- slot: RV
+  spieler: Arthur
+  uid: 2000073449
+  rolle: AV
+- slot: IV r
+  spieler: Gechter
+  uid: 2000071246
+  rolle: IV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+- slot: LV
+  spieler: N'Diaye
+  uid: 12083698
+  rolle: AV
+- slot: DM
+  spieler: Lynen
+  uid: 18096574
+- slot: M zr
+  spieler: Gulliksen
+  uid: 53167331
+- slot: M z
+  spieler: Chuki
+  uid: 2000139344
+  rolle: OM
+  tore: 1
+- slot: M zl
+  spieler: Stage
+  uid: 27104982
+- slot: ST r
+  spieler: Manneh
+  uid: 2000195393
+- slot: ST l
+  spieler: Ilenikhena
+  uid: 2000214136

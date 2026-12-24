@@ -1,0 +1,99 @@
+# Automatisch aus F9-Export 20261127_155810_856.json und SpielLogger-Mitschnitt 2028-03-22_union-berlin.jsonl.gz
+datum: 2028-03-22
+gegner: Union Berlin
+ort: H
+wettbewerb: Bundesliga
+taktik_slot: 4-4-2 (Test ab 22.03.)
+werte:
+  tore:
+  - '1'
+  - '1'
+  ballbesitz:
+  - '51'
+  - '49'
+  schuesse:
+  - '10'
+  - '7'
+  schuesse_aufs_tor:
+  - '5'
+  - '4'
+  xg:
+  - 1,02
+  - 0,76
+  ppda:
+  - 14,21
+  - 11,58
+  grosschancen:
+  - '1'
+  - '2'
+  ecken:
+  - '6'
+  - '6'
+  prog_paesse:
+  - '51'
+  - '44'
+  passquote:
+  - '86'
+  - '87'
+  flankenquote:
+  - '7'
+  - '12'
+  fouls:
+  - '6'
+  - '10'
+  gelb:
+  - '3'
+  - '5'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '134'
+  - '133'
+  notenschnitt:
+  - 6,8
+  - 6,7
+aufstellung:
+- slot: TW
+  spieler: Hein
+  uid: 28121290
+- slot: RV
+  spieler: Arthur
+  uid: 2000073449
+  rolle: AV
+  vorlagen: 1
+- slot: IV r
+  spieler: Gechter
+  uid: 2000071246
+  rolle: SpIV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+- slot: LV
+  spieler: Oppie
+  uid: 91204749
+  rolle: FV
+- slot: DM r
+  spieler: Stage
+  uid: 27104982
+  rolle: B2B
+  tore: 1
+- slot: DM l
+  spieler: Lynen
+  uid: 18096574
+  rolle: DM
+- slot: M r
+  spieler: Gulliksen
+  uid: 53167331
+  rolle: FL
+- slot: M l
+  spieler: Grüll
+  uid: 16195163
+- slot: ST r
+  spieler: Manneh
+  uid: 2000195393
+- slot: ST l
+  spieler: Ilenikhena
+  uid: 2000214136
+  rolle: HRS

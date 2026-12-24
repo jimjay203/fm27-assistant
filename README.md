@@ -39,7 +39,7 @@ uv run python scripts/per90.py --rolle stuermer_abschluss      # Per-90 + Perzen
 uv run python scripts/value.py --rolle stuermer_abschluss --max-alter 31 --top 20
 uv run python scripts/team.py --ab 2027-02-01                  # Team-KPIs, Vorher/Nachher
 uv run python scripts/stand.py                                 # Datenstand aller Quellen
-uv run python scripts/live.py                                  # Live-Import aus FM27 (FMMT-27)
+uv run python scripts/live.py                                  # Stand holen: Kader + Spielerpool aus FM27 (FMMT-27)
 uv run python scripts/rollen.py --alle --top 5                 # Rollen-Score je Slot (--slot, --detail NAME)
 uv run python scripts/benchmark.py --profil stuermer_torjaeger # absolute Maßstäbe (--detail NAME)
 uv run python scripts/value.py --rolle gruppe_st --sort fv --nur-moneyball   # Fair Value

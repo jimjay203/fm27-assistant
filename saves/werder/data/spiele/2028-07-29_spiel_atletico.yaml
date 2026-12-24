@@ -1,0 +1,97 @@
+# Automatisch aus F9-Export 20261128_225121_369.json und SpielLogger-Mitschnitt 2028-07-29_atletico.jsonl.gz
+datum: 2028-07-29
+gegner: Atlético
+ort: H
+wettbewerb: Testspiel
+taktik_slot: 4-1-3-2 BTN Konter
+werte:
+  tore:
+  - '2'
+  - '2'
+  ballbesitz:
+  - '53'
+  - '47'
+  schuesse:
+  - '21'
+  - '8'
+  schuesse_aufs_tor:
+  - '10'
+  - '4'
+  xg:
+  - 3,33
+  - 1,29
+  ppda:
+  - 17,36
+  - 24,84
+  grosschancen:
+  - '4'
+  - '2'
+  ecken:
+  - '9'
+  - '8'
+  prog_paesse:
+  - '56'
+  - '29'
+  passquote:
+  - '92'
+  - '89'
+  flankenquote:
+  - '32'
+  - '9'
+  fouls:
+  - '2'
+  - '6'
+  gelb:
+  - '0'
+  - '1'
+  rot:
+  - '0'
+  - '1'
+  laufleistung:
+  - '127'
+  - '117'
+  notenschnitt:
+  - 7,0
+  - 6,9
+aufstellung:
+- slot: TW
+  spieler: Reichert
+  uid: 91194602
+- slot: RV
+  spieler: Arthur
+  uid: 2000073449
+  rolle: AV
+  vorlagen: 1
+- slot: IV r
+  spieler: Gechter
+  uid: 2000071246
+  rolle: IV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+- slot: LV
+  spieler: N'Diaye
+  uid: 12083698
+  rolle: AV
+- slot: DM
+  spieler: Román
+  uid: 2000230119
+- slot: M zr
+  spieler: Escobar
+  uid: 2000254654
+- slot: M z
+  spieler: Chuki
+  uid: 2000139344
+  rolle: OM
+- slot: M zl
+  spieler: Amatucci
+  uid: 2000025303
+- slot: ST r
+  spieler: Kaars
+  uid: 37063647
+  tore: 1
+- slot: ST l
+  spieler: Manneh
+  uid: 2000195393
+  vorlagen: 1

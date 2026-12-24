@@ -205,3 +205,13 @@ def test_entwicklung_endpoints(tmp_path):
     d = c.get("/api/entwicklung/A")
     assert d.status_code == 200 and d.json()["attribute"][0]["attribute"][0]["delta"] == 2
     assert c.get("/api/entwicklung/k1").status_code == 404  # kein eigener Spieler
+
+
+def test_taktiktafel_endpoints(client):
+    daten = client.get("/api/taktiktafel").json()
+    form = daten["formen"]["4-4-2"]["mit"]["mitte"]
+    assert len(form) == 11
+    r = client.post("/api/taktiktafel/analyse", json={"wir": form, "gegner": form, "ball_bei": "wir"})
+    assert r.status_code == 200 and len(r.json()["zonen"]) == 15
+    zu_viele = {"wir": form + form, "gegner": [], "ball_bei": "wir"}
+    assert client.post("/api/taktiktafel/analyse", json=zu_viele).status_code == 422

@@ -1,0 +1,102 @@
+# Automatisch aus F3-Export 20261213_063613_449.json und SpielLogger-Mitschnitt 2026-09-07_sampdoria.jsonl.gz
+datum: 2026-09-07
+gegner: Sampdoria
+ort: H
+wettbewerb: Serie B
+taktik_slot: null
+werte:
+  tore:
+  - '4'
+  - '1'
+  ballbesitz:
+  - '62'
+  - '38'
+  schuesse:
+  - '17'
+  - '13'
+  schuesse_aufs_tor:
+  - '10'
+  - '5'
+  xg:
+  - 2,25
+  - 1,43
+  ppda:
+  - 10,24
+  - 17,00
+  grosschancen:
+  - '3'
+  - '2'
+  ecken:
+  - '13'
+  - '9'
+  prog_paesse:
+  - '56'
+  - '34'
+  passquote:
+  - '89'
+  - '86'
+  flankenquote:
+  - '13'
+  - '18'
+  fouls:
+  - '2'
+  - '9'
+  gelb:
+  - '2'
+  - '2'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '119'
+  - '119'
+  notenschnitt:
+  - 7,4
+  - 6,7
+aufstellung:
+- slot: TW
+  spieler: Perin
+  uid: 43044345
+  rolle: TW
+- slot: IV r
+  spieler: Cassandro
+  uid: 43296005
+- slot: IV z
+  spieler: Bani
+  uid: 43091093
+  rolle: SpIV
+- slot: IV l
+  spieler: Ceccaroni
+  uid: 43113705
+- slot: FV r
+  spieler: Pierozzi
+  uid: 43392081
+  rolle: FV
+- slot: DM r
+  spieler: Estévez
+  uid: 14131343
+  rolle: DM
+- slot: DM l
+  spieler: Ranocchia
+  uid: 43375253
+- slot: FV l
+  spieler: Augello
+  uid: 43096264
+  rolle: FV
+  vorlagen: 1
+- slot: OM zr
+  spieler: Johnsen
+  uid: 53116120
+  rolle: OM
+  tore: 1
+  vorlagen: 1
+- slot: OM zl
+  spieler: Palumbo
+  uid: 43161989
+  rolle: ZwS
+  tore: 1
+- slot: ST
+  spieler: Pohjanpalo
+  uid: 33027508
+  tore: 2
+  vorlagen: 1

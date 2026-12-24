@@ -1,0 +1,96 @@
+# Automatisch aus F3-Export 20261213_063553_566.json und SpielLogger-Mitschnitt 2026-08-14_sudtirol.jsonl.gz
+datum: 2026-08-14
+gegner: Südtirol
+ort: H
+wettbewerb: Coppa Italia
+taktik_slot: null
+werte:
+  tore:
+  - '1'
+  - '1'
+  ballbesitz:
+  - '56'
+  - '44'
+  schuesse:
+  - '9'
+  - '8'
+  schuesse_aufs_tor:
+  - '3'
+  - '6'
+  xg:
+  - 1,53
+  - 1,24
+  ppda:
+  - 11,44
+  - 25,36
+  grosschancen:
+  - '1'
+  - '2'
+  ecken:
+  - '5'
+  - '5'
+  prog_paesse:
+  - '54'
+  - '32'
+  passquote:
+  - '91'
+  - '89'
+  flankenquote:
+  - '10'
+  - '23'
+  fouls:
+  - '10'
+  - '3'
+  gelb:
+  - '1'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '121'
+  - '117'
+  notenschnitt:
+  - 6,7
+  - 6,9
+aufstellung:
+- slot: TW
+  spieler: Perin
+  uid: 43044345
+  rolle: TW
+- slot: IV r
+  spieler: Cassandro
+  uid: 43296005
+- slot: IV z
+  spieler: Bani
+  uid: 43091093
+  rolle: IV
+- slot: IV l
+  spieler: Ceccaroni
+  uid: 43113705
+- slot: FV r
+  spieler: Pierozzi
+  uid: 43392081
+  rolle: FV
+- slot: DM r
+  spieler: Segre
+  uid: 43153083
+  rolle: DM
+- slot: DM l
+  spieler: Ranocchia
+  uid: 43375253
+- slot: FV l
+  spieler: Augello
+  uid: 43096264
+  rolle: FV
+- slot: OM zr
+  spieler: Hernani Jr
+  uid: 19163503
+  rolle: OM
+- slot: OM zl
+  spieler: Palumbo
+  uid: 43161989
+  rolle: ZwS
+- slot: ST
+  spieler: Pohjanpalo
+  uid: 33027508

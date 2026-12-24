@@ -10,6 +10,10 @@ Gruppiert nach Formation (tactic_slot, sonst Zeiträume aus saves/<save>/formati
 Gegnerdaten (Teamtabelle der Liga: Spiele, xG, xG gegen) kommen aus einer CSV:
   uv run python scripts/formation.py --save palermo --import tabelle.csv --datum 2027-02-13
   Spalten: Team;Spiele;xG;xG gegen   (Komma oder Punkt als Dezimaltrenner)
+Oder direkt aus dem F3-Export der Ansicht "xG-Tabelle" (SpielLogger, BepInEx\\SpielLogger\\bildschirm\\*.json):
+  uv run python scripts/formation.py --save palermo --import-f3 DATEI.json --datum 2027-02-17
+  Die xG-Tabelle hat keine Spalte "Spiele": sie wird mit Spiele = 0 (unbekannt) gespeichert; die Bereinigung läuft erst,
+  wenn die Spiele je Team vorliegen (CSV mit Spalte Spiele, --import, oder F3 auf der Ligatabelle).
 Auswertung:
   uv run python scripts/formation.py --save palermo [--seit 2026-10-01] [--min-spiele 5]
 """
@@ -50,6 +54,85 @@ def importiere(conn, save: str, datei: Path, datum: str) -> int:
     )
     conn.commit()
     return len(rows)
+
+
+def _tag_frei(t: str) -> str:
+    import re
+
+    return re.sub(r"<[^>]+>", "", t).strip()
+
+
+def lese_xg_tabelle_f3(pfad: Path) -> list[dict]:
+    """Zeilen {team, pos, xpts_platz, xg_for, xg_against, xpts} aus dem F3-Export der Ansicht "xG-Tabelle".
+    Die Spalten hinter xG/xGA/xPTS sind Differenzen zu den echten Werten (xG − Tore usw.) und werden hier nicht gebraucht."""
+    import json
+
+    d = json.loads(Path(pfad).read_text(encoding="utf-8-sig"))
+    # nur Elemente der Tabelle selbst: die Ansicht liegt über anderen Bildschirmen, deren Zahlen sich überlagern
+    tx = [x for x in d.get("texte", []) if "xg-table" in x["pfad"]]
+    if not tx:
+        raise ValueError("Kein F3-Export der Ansicht 'xG-Tabelle' (Element xg-table fehlt).")
+    teams = [x for x in tx if "ClubVisible" in x["pfad"] and x["y"] >= 180]
+    zahl = lambda t: float(_tag_frei(t).replace(",", "."))  # noqa: E731
+    out = []
+    for t in sorted(teams, key=lambda x: x["y"]):
+        werte = sorted((x for x in tx if x["x"] > 1000 and -8 <= x["y"] - t["y"] <= 2), key=lambda x: x["x"])
+        if len(werte) != 6:
+            raise ValueError(f"{_tag_frei(t['text'])}: erwartet 6 Zahlen (xG, Δ, xGA, Δ, XPTS, Δ), gefunden {len(werte)}.")
+        v = [zahl(x["text"]) for x in werte]
+        pos = next((x for x in tx if x["x"] < 100 and abs(x["y"] - t["y"]) <= 2), None)
+        out.append({"team": _tag_frei(t["text"]), "pos": int(zahl(pos["text"])) if pos else None,
+                    "xg_for": v[0], "xg_against": v[2], "xpts": v[4]})
+    return out
+
+
+def lese_tabelle_f3(pfad: Path) -> dict[str, int]:
+    """{Team: Spiele} aus dem F3-Export der Ligatabelle (Spalten Pos, Team, Sp, S, U, N, Tor, Ggt, Diff, Pkt)."""
+    import json
+
+    d = json.loads(Path(pfad).read_text(encoding="utf-8-sig"))
+    tx = [x for x in d.get("texte", []) if "table" in x["pfad"] and "has-no-groups" in x["pfad"]]
+    kopf = {_tag_frei(x["text"]): x["x"] for x in tx if x["y"] < 180}
+    if "Sp" not in kopf:
+        raise ValueError("Kein F3-Export der Ligatabelle (Spalte 'Sp' fehlt).")
+    teams = [x for x in d["texte"] if "ClubLink" in x["pfad"] and "table" in x["pfad"] and 180 <= x["y"] < 1000]
+    out = {}
+    for t in teams:
+        sp = [x for x in tx if abs(x["x"] - kopf["Sp"]) <= 20 and abs(x["y"] - t["y"]) <= 4
+              and _tag_frei(x["text"]).isdigit() and "ClubLink" not in x["pfad"]]
+        if len(sp) != 1:
+            raise ValueError(f"{_tag_frei(t['text'])}: Spiele nicht eindeutig ({len(sp)} Treffer).")
+        out[_tag_frei(t["text"])] = int(_tag_frei(sp[0]["text"]))
+    return out
+
+
+def spiele_eintragen(conn, save: str, pfad: Path, datum: str | None = None) -> tuple[int, list[str]]:
+    """Trägt die Spiele aus der Ligatabelle in liga_team_saison ein (neuester oder angegebener Stand).
+    Rückgabe: (aktualisierte Teams, Teams der xG-Tabelle ohne Treffer)."""
+    sp = lese_tabelle_f3(pfad)
+    d = datum or conn.execute("SELECT MAX(datum) FROM liga_team_saison WHERE save=?", (save,)).fetchone()[0]
+    if not d:
+        raise ValueError("Keine xG-Tabelle gespeichert: zuerst --import-f3.")
+    teams = [r[0] for r in conn.execute("SELECT team FROM liga_team_saison WHERE save=? AND datum=?", (save, d))]
+    fehlt = [t for t in teams if t not in sp]
+    for t in teams:
+        if t in sp:
+            conn.execute("UPDATE liga_team_saison SET spiele=? WHERE save=? AND datum=? AND team=?", (sp[t], save, d, t))
+    conn.commit()
+    return len(teams) - len(fehlt), fehlt
+
+
+def importiere_f3(conn, save: str, pfad: Path, datum: str) -> int:
+    """Speichert die xG-Tabelle; Spiele je Team bleiben, falls schon bekannt, sonst 0 (= unbekannt)."""
+    zeilen = lese_xg_tabelle_f3(pfad)
+    alt = {r[0]: r[1] for r in conn.execute(
+        "SELECT team, spiele FROM liga_team_saison WHERE save=? AND datum=?", (save, datum))}
+    conn.execute("DELETE FROM liga_team_saison WHERE save=? AND datum=?", (save, datum))
+    conn.executemany(
+        "INSERT INTO liga_team_saison VALUES(?,?,?,?,?,?)",
+        [(save, datum, z["team"], alt.get(z["team"], 0), z["xg_for"], z["xg_against"]) for z in zeilen])
+    conn.commit()
+    return len(zeilen)
 
 
 def bereinigen(spiele: pd.DataFrame, tabelle: pd.DataFrame) -> pd.DataFrame:
@@ -118,12 +201,33 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     common.add_common_args(ap)
     ap.add_argument("--import", dest="imp", type=Path, help="Teamtabelle-CSV importieren")
+    ap.add_argument("--import-f3", dest="imp_f3", type=Path, help="F3-Export der Ansicht 'xG-Tabelle' importieren")
+    ap.add_argument("--spiele-f3", dest="sp_f3", type=Path, help="F3-Export der Ligatabelle: Spiele je Team eintragen")
     ap.add_argument("--datum", help="In-Game-Datum der Tabelle (zum Import; sonst neuester Stand)")
     ap.add_argument("--seit", help="nur Spiele ab diesem In-Game-Datum")
+    ap.add_argument("--wettbewerb", help="nur dieser Wettbewerb (Standard: der häufigste, passend zur Liga-Tabelle)")
     ap.add_argument("--min-spiele", type=int, default=MIN_SPIELE)
     a = ap.parse_args(argv)
     save = common.resolve_save(a.save)
     conn = common.connect(a.db)
+    if a.sp_f3:
+        try:
+            n, fehlt = spiele_eintragen(conn, save, a.sp_f3, a.datum)
+        except ValueError as e:
+            common.die(str(e))
+        print(f"Spiele für {n} Teams eingetragen." + (f" Ohne Treffer: {', '.join(fehlt)}" if fehlt else ""))
+        return
+    if a.imp_f3:
+        if not a.datum:
+            common.die("--import-f3 braucht --datum (In-Game-Datum der Tabelle).")
+        try:
+            n = importiere_f3(conn, save, a.imp_f3, a.datum)
+        except ValueError as e:
+            common.die(str(e))
+        print(f"{n} Teams gespeichert ({a.datum}); Spiele je Team fehlen noch." if conn.execute(
+            "SELECT 1 FROM liga_team_saison WHERE save=? AND datum=? AND spiele=0", (save, a.datum)).fetchone()
+            else f"{n} Teams gespeichert ({a.datum}).")
+        return
     if a.imp:
         if not a.datum:
             common.die("--import braucht --datum (In-Game-Datum der Tabelle).")
@@ -133,9 +237,16 @@ def main(argv=None) -> None:
     if tab.empty:
         common.die("Keine Gegnerdaten: fehlt die Liga-Teamtabelle (Spiele, xG, xG gegen) – "
                    "als CSV exportieren und mit --import … --datum … laden.")
+    if (tab["spiele"] <= 1).all():
+        common.die(f"Gegnerdaten vom {stand} ohne Spiele je Team (xG-Tabelle hat die Spalte nicht): "
+                   "CSV mit Spalte Spiele importieren oder die Ligatabelle (Spalte Sp.) per F3 laden.")
     df = team_mod.load_matches(conn, save)
     if a.seit:
         df = df[df["ingame_date"] >= pd.Timestamp(a.seit)]
+    wb = a.wettbewerb or (df["competition"].mode().iloc[0] if df["competition"].notna().any() else None)
+    if wb:  # Pokal/Testspiele haben andere Gegner- und Spielzahl-Basis als die Liga-Tabelle
+        print(f"Wettbewerb: {wb} ({int((df['competition'] != wb).sum())} andere Spiele ausgenommen)")
+        df = df[df["competition"] == wb]
     df = bereinigen(formation_zuordnen(df, save), tab)
     from tabulate import tabulate
 

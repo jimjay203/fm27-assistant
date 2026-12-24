@@ -1,0 +1,98 @@
+# Automatisch aus F3-Export 20261214_213629_354.json und SpielLogger-Mitschnitt 2027-02-06_vicenza.jsonl.gz
+datum: 2027-02-06
+gegner: Vicenza
+ort: A
+wettbewerb: Serie B
+taktik_slot: null
+werte:
+  tore:
+  - '2'
+  - '0'
+  ballbesitz:
+  - '60'
+  - '40'
+  schuesse:
+  - '10'
+  - '7'
+  schuesse_aufs_tor:
+  - '6'
+  - '2'
+  xg:
+  - 1,11
+  - 0,79
+  ppda:
+  - 26,21
+  - 15,82
+  grosschancen:
+  - '1'
+  - '1'
+  ecken:
+  - '2'
+  - '9'
+  prog_paesse:
+  - '51'
+  - '41'
+  passquote:
+  - '89'
+  - '89'
+  flankenquote:
+  - '10'
+  - '10'
+  fouls:
+  - '3'
+  - '11'
+  gelb:
+  - '0'
+  - '4'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '119'
+  - '117'
+  notenschnitt:
+  - 7,2
+  - 6,5
+aufstellung:
+- slot: TW
+  spieler: Perin
+  uid: 43044345
+- slot: RV
+  spieler: Pierozzi
+  uid: 43392081
+  rolle: AV
+- slot: IV r
+  spieler: Cassandro
+  uid: 43296005
+  rolle: IV
+- slot: IV l
+  spieler: Ceccaroni
+  uid: 43113705
+  rolle: IV
+- slot: LV
+  spieler: Augello
+  uid: 43096264
+  rolle: AV
+- slot: DM
+  spieler: Mazzitelli
+  uid: 43093356
+- slot: M zr
+  spieler: Ranocchia
+  uid: 43375253
+- slot: M z
+  spieler: Kike Pérez
+  uid: 67213140
+  rolle: OM
+- slot: M zl
+  spieler: Palumbo
+  uid: 43161989
+  vorlagen: 1
+- slot: ST r
+  spieler: Pohjanpalo
+  uid: 33027508
+  tore: 1
+- slot: ST l
+  spieler: Anísio
+  uid: 2000411042
+  tore: 1
+  vorlagen: 1

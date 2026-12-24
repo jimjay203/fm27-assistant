@@ -112,7 +112,7 @@ def szenen(spiel: Spiel) -> list[tuple[sa.Tor, dict]]:
         ))  # fmt: skip
         namen_danach = " ".join(x.name for x in danach)
         ausgang = next((text for teil, text in (
-            ("GoalScored", "TOR"), ("GoalkeeperTippedWide", "pariert"), ("GoalieCatch", "gehalten"),
+            ("IllegalGoalScored", "aberkannt"), ("GoalScored", "TOR"), ("GoalkeeperTippedWide", "pariert"), ("GoalieCatch", "gehalten"),
             ("GoalkeeperHeld", "gehalten"), ("GoalkeeperPunch", "pariert"), ("BlockShot", "geblockt"),
             ("HitsPost", "Pfosten"), ("ShotWide", "vorbei"), ("Over", "drüber"),
         ) if teil in namen_danach), "offen")  # fmt: skip

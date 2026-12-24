@@ -81,7 +81,7 @@ def test_squad_status_from_live_flag_and_from_club_name():
     conn = common.connect(":memory:")
     cfg = common.load_yaml("live_spalten.yaml") | {"gehalt": {"periode": "woche", "faktor": 1.0}, "wert": {"faktor": 1.0}}
     mk = lambda uid, club_id, owner_id, club="X": {
-        "UID": uid, "Name": str(uid), "Club": club, "Division": "L", "Position": "ST (C)",
+        "UID": uid, "Name": str(uid), "Club": club, "Division": "Bundesliga", "Position": "ST (C)",
         "Age": 25, "Mins": 900, "Wage": 1, "Transfer Value": "£1M", "Expires": "30/06/2029",
         "Team": "Senior Team", "Club ID": club_id, "Loaned From": "Werder" if owner_id else "",
         "Loaned From ID": owner_id,
@@ -126,6 +126,7 @@ def test_main_without_live_detects_own_club(monkeypatch, capsys):
     monkeypatch.setattr(sellkeep.per90, "load_saison", lambda *a, **k: (players, pd.DataFrame()))
     monkeypatch.setattr(sellkeep.per90, "letzter_snapshot", lambda conn, save, v: (1, "2027-07-01"))
     monkeypatch.setattr(sellkeep, "squad_status", fake_status)
+    monkeypatch.setattr(sellkeep, "snapshot_kader", lambda conn, sid: players[players["snapshot_id"] == sid])
 
     class Stop(Exception):
         pass

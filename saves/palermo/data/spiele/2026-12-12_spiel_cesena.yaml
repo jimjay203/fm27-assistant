@@ -1,0 +1,98 @@
+# Automatisch aus F3-Export 20261213_135009_724.json und SpielLogger-Mitschnitt 2026-12-12_cesena.jsonl.gz
+datum: 2026-12-12
+gegner: Cesena
+ort: A
+wettbewerb: Serie B
+taktik_slot: null
+werte:
+  tore:
+  - '1'
+  - '1'
+  ballbesitz:
+  - '51'
+  - '49'
+  schuesse:
+  - '17'
+  - '13'
+  schuesse_aufs_tor:
+  - '5'
+  - '5'
+  xg:
+  - 0,93
+  - 1,09
+  ppda:
+  - 22,19
+  - 11,36
+  grosschancen:
+  - '0'
+  - '1'
+  ecken:
+  - '6'
+  - '8'
+  prog_paesse:
+  - '49'
+  - '58'
+  passquote:
+  - '88'
+  - '86'
+  flankenquote:
+  - '11'
+  - '13'
+  fouls:
+  - '4'
+  - '9'
+  gelb:
+  - '0'
+  - '0'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '125'
+  - '125'
+  notenschnitt:
+  - 6,9
+  - 6,8
+aufstellung:
+- slot: TW
+  spieler: Perin
+  uid: 43044345
+  rolle: TW
+- slot: IV r
+  spieler: Cassandro
+  uid: 43296005
+- slot: IV z
+  spieler: Bani
+  uid: 43091093
+  rolle: SpIV
+- slot: IV l
+  spieler: Ceccaroni
+  uid: 43113705
+- slot: FV r
+  spieler: Pierozzi
+  uid: 43392081
+  rolle: FV
+- slot: DM r
+  spieler: Segre
+  uid: 43153083
+  rolle: DM
+- slot: DM l
+  spieler: Hernani Jr
+  uid: 19163503
+  tore: 1
+- slot: FV l
+  spieler: Bozzolan
+  uid: 2000019146
+  rolle: FV
+- slot: OM r
+  spieler: Johnsen
+  uid: 53116120
+  rolle: AS
+  vorlagen: 1
+- slot: OM l
+  spieler: Vavassori
+  uid: 2000145303
+  rolle: IAS
+- slot: ST
+  spieler: Pohjanpalo
+  uid: 33027508

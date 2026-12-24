@@ -343,6 +343,30 @@ alias:
   "Major League Soccer": {liga: "MLS", land: "United States"}
   "USL Championship": {liga: "USLC", land: "United States"}
   "Campeonato Brasileiro Série D": {liga: "Brasileirão Série D", land: Brasilien}
+  # Name ohne Sponsor = Name im Ranking (Stand 2026-12-24, an den Vereinen geprüft). Bewusst keine Automatik:
+  # z. B. heißt Georgiens dritte Liga live auch "Liga 3".
+  "Primera Nacional": {liga: "Primera Nacional", land: "Argentinien"}
+  "Allsvenskan": {liga: "Allsvenskan", land: "Schweden"}
+  "Superettan": {liga: "Superettan", land: "Schweden"}
+  "Eliteserien": {liga: "Eliteserien", land: "Norwegen"}
+  "Veikkausliiga": {liga: "Veikkausliiga", land: "Finnland"}
+  "Ykkösliiga": {liga: "Ykkösliiga", land: "Finnland"}
+  "Ykkönen": {liga: "Ykkönen", land: "Finnland"}
+  "Besta deild karla": {liga: "Besta deild karla", land: "Island"}
+  "Meistaradeildin menn": {liga: "Meistaradeildin menn", land: "Färöer"}
+  "Libyana Premier League": {liga: "Libyana Premier League", land: "Libyen"}
+  "División Profesional": {liga: "División Profesional", land: "Bolivien"}
+  "2. SNL": {liga: "2. SNL", land: "Slowenien"}
+  "Campeonato de Portugal": {liga: "Campeonato de Portugal", land: "Portugal"}
+  "Tweede Divisie": {liga: "Tweede Divisie", land: "Niederlande"}
+  "Tochikiston Vyschaya Liga": {liga: "Tochikiston Vyschaya Liga", land: "Tadschikistan"}
+  "Liga FUTVE 2": {liga: "Liga FUTVE 2", land: "Venezuela"}
+  "Ägyptens Second Division": {liga: "Ägyptens Second Division", land: "Ägypten"}
+  "TT Pro League": {liga: "TT Pro League", land: "Trinidad und Tobago"}
+  "Azadegan League": {liga: "Azadegan League", land: "Iran"}
+  "Sudani Premier League": {liga: "Sudani Premier League", land: "Sudan"}
+  "Liga Leumit": {liga: "Liga Leumit", land: "Israel"}
+  "Hoofdklasse": {liga: "Hoofdklasse", land: "Suriname"}
 
 # Regeln für Familien gleich benannter Staffeln (Regex gegen den Live-Namen, Groß-/Kleinschreibung egal).
 # Erst `alias` (exakt), dann diese Regeln in der Reihenfolge.

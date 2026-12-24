@@ -471,7 +471,7 @@ def kontext_cli(conn, save: str, config_dir=None):
     return SimpleNamespace(
         df=planer.daten_db(conn, save).rename(columns={"player_uid": "uid"}), save=save,
         ra=rollen_attr.laden(config_dir), rk=common.load_yaml("rollen_kpis.yaml", config_dir),
-        slots_taktik=common.load_yaml("taktik_slots.yaml", config_dir).get("slots") or {},
+        slots_taktik=common.load_taktik(save).get("slots") or {},
         attr_schwelle=None, attr_stufe=None,
     )  # fmt: skip
 

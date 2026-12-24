@@ -1,0 +1,96 @@
+# Automatisch aus F3-Export 20261213_063529_342.json und SpielLogger-Mitschnitt 2026-07-25_winterthur.jsonl.gz
+datum: 2026-07-25
+gegner: Winterthur
+ort: A
+wettbewerb: Testspiel
+taktik_slot: null
+werte:
+  tore:
+  - '0'
+  - '0'
+  ballbesitz:
+  - '55'
+  - '45'
+  schuesse:
+  - '9'
+  - '3'
+  schuesse_aufs_tor:
+  - '3'
+  - '0'
+  xg:
+  - 0,41
+  - 0,51
+  ppda:
+  - 14,84
+  - 20,58
+  grosschancen:
+  - '0'
+  - '0'
+  ecken:
+  - '6'
+  - '3'
+  prog_paesse:
+  - '44'
+  - '40'
+  passquote:
+  - '92'
+  - '90'
+  flankenquote:
+  - '11'
+  - '23'
+  fouls:
+  - '10'
+  - '5'
+  gelb:
+  - '1'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '118'
+  - '114'
+  notenschnitt:
+  - 6,7
+  - 6,7
+aufstellung:
+- slot: TW
+  spieler: Perin
+  uid: 43044345
+  rolle: TW
+- slot: IV r
+  spieler: Cassandro
+  uid: 43296005
+- slot: IV z
+  spieler: Bani
+  uid: 43091093
+  rolle: IV
+- slot: IV l
+  spieler: Ceccaroni
+  uid: 43113705
+- slot: FV r
+  spieler: Pierozzi
+  uid: 43392081
+  rolle: FV
+- slot: DM r
+  spieler: Segre
+  uid: 43153083
+  rolle: DM
+- slot: DM l
+  spieler: Ranocchia
+  uid: 43375253
+- slot: FV l
+  spieler: Augello
+  uid: 43096264
+  rolle: FV
+- slot: OM zr
+  spieler: Hernani Jr
+  uid: 19163503
+  rolle: VSm
+- slot: OM zl
+  spieler: Palumbo
+  uid: 43161989
+  rolle: ZwS
+- slot: ST
+  spieler: Pohjanpalo
+  uid: 33027508

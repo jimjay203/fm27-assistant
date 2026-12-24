@@ -1,0 +1,90 @@
+# Automatisch aus F3-Export 20261205_123413_552.json und SpielLogger-Mitschnitt 2028-01-23_wrexham.jsonl.gz
+# Zusatz hinter dem Ergebnis im Spiel: e
+datum: 2028-01-23
+gegner: Wrexham
+ort: A
+wettbewerb: Adran Trophy
+taktik_slot: null
+werte:
+  tore:
+  - '2'
+  - '2'
+  ballbesitz:
+  - '40'
+  - '60'
+  schuesse:
+  - '8'
+  - '15'
+  schuesse_aufs_tor:
+  - '4'
+  - '10'
+  xg:
+  - 2,15
+  - 2,46
+  ppda:
+  - 14,68
+  - 14,66
+  grosschancen:
+  - '4'
+  - '2'
+  ecken:
+  - '5'
+  - '5'
+  prog_paesse:
+  - '45'
+  - '79'
+  passquote:
+  - '88'
+  - '92'
+  flankenquote:
+  - '21'
+  - '20'
+  fouls:
+  - '21'
+  - '13'
+  gelb:
+  - '3'
+  - '3'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '154'
+  - '156'
+  notenschnitt:
+  - 7,0
+  - 6,9
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Jarrett
+  uid: '2000337007'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: SpIV
+- slot: IV l
+  spieler: Morphet
+  uid: '2000169036'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+  rolle: B2B
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+- slot: ST
+  spieler: Deacon
+  uid: '2000311146'
+  tore: 1

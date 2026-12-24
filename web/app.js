@@ -1415,7 +1415,7 @@ function entwicklungListe() {
       (z.eigen === "leihe_aus" && !z.team ? ' <span class="e-chip">verliehen</span>' : "") + `${zeitraum(z)}</span></span>` },
     { k: "alter", l: "Alter", num: true },
     ...(r.teams?.length ? [{ k: "team", l: "Team", f: (z) => esc(z.team || "–"), titel: "Team laut FMMT-Reader (live)" }] : []),
-    { k: "slot", l: "Slot", f: (z) => esc(z.slot || "–"), titel: "Slot laut config/taktik_slots.yaml (stamm)" },
+    { k: "slot", l: "Slot", f: (z) => esc(z.slot || "–"), titel: "Slot laut taktik_slots.yaml des Saves (stamm)" },
     { k: "delta", l: "Δ gesamt", num: true, f: (z) => deltaHtml(z.delta), titel: "Summe der Veränderungen aller Attribute (Feldspieler ohne Torwart-Attribute)" },
     { k: "delta_key", l: "Δ Key", num: true, f: (z) => deltaHtml(z.delta_key, z.n_key ? `${z.n_key} Key-Attribute des Slots` : ""),
       titel: "Summe der Veränderungen der Key-Attribute der Slot-Rollen (config/rollen_attribute.yaml)" },
@@ -1744,6 +1744,23 @@ function init() {
     planAnfordern();
   });
   $("#erfassen").addEventListener("click", () => (erfassung ? erfassungStoppen() : erfassungStarten()));
+  $("#stand_holen").addEventListener("click", async () => {
+    const knopf = $("#stand_holen");
+    knopf.disabled = true;
+    meldung("Lese den Stand aus FM27 und speichere ihn (1-3 Minuten) …");
+    try {
+      const r = await api("/api/stand_holen", {});
+      await metaHolen();
+      $("#quelle").value = META.einstellungen.quelle;
+      entwicklungDaten = null;
+      if (!$("#entwicklung").hidden) entwicklungHolen();
+      meldung(`Stand ${r.date} gespeichert: ${r.eigene} eigene, ${r.pool} weitere Spieler.`);
+    } catch (e) {
+      meldung(e.message, true);
+    } finally {
+      knopf.disabled = false;
+    }
+  });
   $("#neu_laden").addEventListener("click", async () => {
     const knopf = $("#neu_laden");
     knopf.disabled = true;

@@ -71,6 +71,24 @@ def test_goal_has_scorer_assist_trigger_and_distances(mitschnitt):
     assert "Manneh (Vorlage Arthur)" in spielanalyse.beschreibung(spiel, tor, 1, wir=0)
 
 
+def test_trigger_names_clearance_after_last_controlled_pass(tmp_path):
+    zeilen = [
+        {"t": "kopf", "spiel_id": 7},
+        *_spieler(),
+        _ereignis(0, 4, "PassShortForward", FLUEGEL, STUERMER),
+        _ereignis(1, 8, "ClearBall", STUERMER),
+        _ereignis(2, 12, "HeadedPassForward", IV_GEG, TW_GEG, seite="Away"),
+        _ereignis(3, 24, "DefaultShot", TW_GEG, TW_WIR, seite="Away"),
+        _ereignis(4, 28, "GoalScored", TW_GEG, IV_GEG, seite="Away"),
+        *[_frame(ts, z) for ts, z in ((4, 5), (8, 0), (12, -5), (24, -44), (28, -53))],
+        {"t": "zaehler", "stufe": 4, "ereignisse": 5, "ts": 28, "gesehen": 28},
+    ]
+    pfad = tmp_path / "20260101_000000_7.jsonl"
+    pfad.write_text("\n".join(json.dumps(z) for z in zeilen), encoding="utf-8")
+    (tor,) = spielanalyse.tore(spieldaten.laden(pfad))
+    assert tor.ausloeser == "Konter, Ballgewinn durch Baum nach Klärung von Manneh"
+
+
 def test_date_comes_from_setup():
     assert spieldaten.datum_aus_setup({"info": {"competitionYear": "2027"}, "wetter": {"day": "311"}}) == "2027-11-07"
     assert spieldaten.datum_aus_setup({"info": {"competitionYear": "2028"}, "wetter": {"day": "8"}}) == "2028-01-08"
@@ -106,6 +124,12 @@ def test_result_screen_is_read_by_element_names(tmp_path):
     assert b["werte"]["ballbesitz"] == ["42", "58"] and b["werte"]["tore"] == ["1", "0"]
     assert [p["spieler"] for p in b["aufstellung"][0]] == ["Hein", "Manneh", "Arthur"]
     assert b["aufstellung"][0][0]["rolle"] == "HRS"
+    for x, element in ((20, "ML"), (60, "MR"), (100, "MC"), (140, "STL")):
+        d = json.loads((tmp_path / "a.json").read_text(encoding="utf-8"))
+        d["texte"].append(_text(f"Spieler {element}", x, 300, element, "Player", "Name"))
+        (tmp_path / "a.json").write_text(json.dumps(d), encoding="utf-8")
+    breit = spielbericht.lesen(tmp_path / "a.json")["aufstellung"][0]
+    assert {"M l", "M r", "M z", "ST l"} <= {p["slot"] for p in breit}
     (tmp_path / "b.json").write_text('{"texte": []}', encoding="utf-8")
     assert spielbericht.lesen(tmp_path / "b.json") is None
 
@@ -136,10 +160,26 @@ def test_shots_team_and_player_views(mitschnitt, tmp_path):
     assert "Flanken angekommen | 1/1" in text
     assert "1:0" in spielkennzahlen.halbzeit_text(spiel, 0, None)
     pfade = spielanalyse.grafiken(spiel, szene, "Test", tmp_path / "tor_1", 0)
-    assert [p.name for p in pfade] == ["tor_1_1.png", "tor_1_2.png"] and all(p.exists() for p in pfade)
+    assert [p.name for p in pfade] == ["tor_1.gif"] and all(p.exists() for p in pfade)
 
 
 def test_ball_is_interpolated_between_close_samples(mitschnitt):
     spiel = spieldaten.laden(mitschnitt)
     assert spiel.ball_bei(6) == [0, 0, -17.5]
     assert spiel.ball_bei(100) is None
+
+
+def test_disallowed_goal_is_not_a_goal(tmp_path):
+    zeilen = [
+        {"t": "kopf", "spiel_id": 7},
+        *_spieler(),
+        _ereignis(0, 4, "DefaultShot", STUERMER, TW_GEG),
+        _ereignis(1, 6, "IllegalGoalScored", STUERMER, FLUEGEL),
+        *[_frame(ts, z) for ts, z in ((4, 44), (8, 53))],
+        {"t": "zaehler", "stufe": 4, "ereignisse": 2, "ts": 8, "gesehen": 8},
+    ]
+    pfad = tmp_path / "20260101_000000_7.jsonl"
+    pfad.write_text("\n".join(json.dumps(z) for z in zeilen), encoding="utf-8")
+    spiel = spieldaten.laden(pfad)
+    ((_, info),) = spielkennzahlen.szenen(spiel)
+    assert info["ausgang"] == "aberkannt" and spielanalyse.tore(spiel) == []

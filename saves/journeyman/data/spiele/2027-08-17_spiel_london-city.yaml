@@ -1,0 +1,85 @@
+# Automatisch aus F3-Export 20261205_123130_274.json und SpielLogger-Mitschnitt 2027-08-17_london-city.jsonl.gz
+datum: 2027-08-17
+gegner: London City
+ort: H
+wettbewerb: Testspiel
+taktik_slot: null
+werte:
+  tore:
+  - '0'
+  - '3'
+  ballbesitz:
+  - '44'
+  - '56'
+  schuesse:
+  - '10'
+  - '11'
+  schuesse_aufs_tor:
+  - '3'
+  - '5'
+  xg:
+  - 1,16
+  - 2,66
+  ppda:
+  - 17,68
+  - 23,44
+  grosschancen:
+  - '2'
+  - '3'
+  ecken:
+  - '2'
+  - '6'
+  prog_paesse:
+  - '38'
+  - '46'
+  passquote:
+  - '88'
+  - '90'
+  flankenquote:
+  - '23'
+  - '6'
+  fouls:
+  - '13'
+  - '5'
+  gelb:
+  - '1'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '112'
+  - '111'
+  notenschnitt:
+  - 6,5
+  - 7,1
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: IV l
+  spieler: Jarrett
+  uid: '2000337007'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: OM

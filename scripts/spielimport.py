@@ -1,5 +1,5 @@
 """SpielLogger-Mitschnitt übernehmen: Archiv, DB (spiel_logs, spiel_ereignisse, spiel_spieler_kpis) und – wenn
-ein F9-Export des Ergebnisbildschirms vorliegt – Spielbericht (YAML + team_matches) wie spiel_erfassen.py.
+ein F3-Export des Ergebnisbildschirms vorliegt – Spielbericht (YAML + team_matches) wie spiel_erfassen.py.
 
 Zählungen aus Ereignissen sind EIGENE ABLEITUNGEN; die Gegenprobe mit dem Spielbericht wird ausgegeben. Ein
 erneuter Import desselben Spiels (Datum + Gegner) ersetzt die alten Zeilen.
@@ -179,7 +179,7 @@ def importieren(conn, save: str, spiel: Spiel, datum: str | None = None, gegner:
     d, g = zuordnung(conn, save, spiel, wir, ordner)
     datum, gegner = datum or d, gegner or g
     if not datum:
-        raise ValueError("Datum unbekannt: F9 auf dem Ergebnisbildschirm drücken oder --datum angeben.")
+        raise ValueError("Datum unbekannt: F3 auf dem Ergebnisbildschirm drücken oder --datum angeben.")
     archiv = archiv or common.save_dir(save) / "data" / "raw" / "spiellog"
     archiv.mkdir(parents=True, exist_ok=True)
     ziel = archiv / f"{slug(datum, gegner)}.jsonl.gz"
@@ -246,7 +246,7 @@ def main(argv=None) -> None:
     if a.ohne_bericht:
         return
     if not b:
-        print("Spielbericht fehlt: auf dem Ergebnisbildschirm F9 drücken und erneut importieren.")
+        print("Spielbericht fehlt: auf dem Ergebnisbildschirm F3 drücken und erneut importieren.")
         return
     ziel = common.save_dir(save) / "data" / "spiele"
     vorhanden = [f for f in ziel.glob(f"{r['datum']}_*.yaml")]
@@ -255,7 +255,7 @@ def main(argv=None) -> None:
         return
     d = bericht_yaml(conn, save, spiel, wir, b, r["datum"], r["gegner"])
     datei = ziel / f"{r['datum']}_spiel_{slug(r['datum'], r['gegner']).split('_', 1)[1]}.yaml"
-    kopf = f"# Automatisch aus F9-Export {b['datei']} und SpielLogger-Mitschnitt {r['archiv'].name}\n"
+    kopf = f"# Automatisch aus F3-Export {b['datei']} und SpielLogger-Mitschnitt {r['archiv'].name}\n"
     datei.write_text(kopf + yaml.safe_dump(d, allow_unicode=True, sort_keys=False, width=110), encoding="utf-8")
     e = spiel_erfassen.erfassen(conn, save, datei, config_dir=a.config_dir)
     fehlt = sorted(set(spiel_erfassen.WERTE) - set(d["werte"]))

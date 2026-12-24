@@ -1,0 +1,97 @@
+# Automatisch aus F3-Export 20261214_213613_308.json und SpielLogger-Mitschnitt 2027-01-16_pisa.jsonl.gz
+datum: 2027-01-16
+gegner: Pisa
+ort: H
+wettbewerb: Serie B
+taktik_slot: null
+werte:
+  tore:
+  - '1'
+  - '0'
+  ballbesitz:
+  - '58'
+  - '42'
+  schuesse:
+  - '19'
+  - '8'
+  schuesse_aufs_tor:
+  - '9'
+  - '3'
+  xg:
+  - 1,53
+  - 1,43
+  ppda:
+  - 13,53
+  - 22,87
+  grosschancen:
+  - '0'
+  - '2'
+  ecken:
+  - '9'
+  - '4'
+  prog_paesse:
+  - '57'
+  - '39'
+  passquote:
+  - '92'
+  - '89'
+  flankenquote:
+  - '16'
+  - '25'
+  fouls:
+  - '11'
+  - '4'
+  gelb:
+  - '2'
+  - '2'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '122'
+  - '121'
+  notenschnitt:
+  - 7,0
+  - 6,6
+aufstellung:
+- slot: TW
+  spieler: Perin
+  uid: 43044345
+  rolle: TW
+- slot: IV r
+  spieler: Peda
+  uid: 96122121
+- slot: IV z
+  spieler: Bani
+  uid: 43091093
+  rolle: SpIV
+- slot: IV l
+  spieler: Barba
+  uid: 43067335
+- slot: FV r
+  spieler: Pierozzi
+  uid: 43392081
+  rolle: FV
+- slot: DM r
+  spieler: Estévez
+  uid: 14131343
+  rolle: DM
+- slot: DM l
+  spieler: Palumbo
+  uid: 43161989
+- slot: FV l
+  spieler: Augello
+  uid: 43096264
+  rolle: FV
+- slot: OM zr
+  spieler: Kike Pérez
+  uid: 67213140
+  rolle: OM
+- slot: OM zl
+  spieler: Vavassori
+  uid: 2000145303
+  rolle: ZwS
+  vorlagen: 1
+- slot: ST
+  spieler: Moerstedt
+  uid: 2000230641

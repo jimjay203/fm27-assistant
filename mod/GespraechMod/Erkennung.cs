@@ -1,6 +1,6 @@
 // Sprachunabhängige Erkennung der Gesprächs-Einträge im Kontextmenü eines Spielers.
 //
-// Jeder Menüeintrag des Spielers hat als Klick-Handler eine Closure (PluginContextMenuContributor+<>c__DisplayClass47_0)
+// Jeder Menüeintrag des Spielers hat als Klick-Handler eine Closure (PluginContextMenuContributor+<>c__DisplayClass48_0)
 // mit der ActionID des Spiels. Daraus der Typ:
 //   PraisePlayerConduct -> lob_verhalten, PraisePlayerTrainingDevelopment -> lob_training, analog Warn* -> kritik_*.
 //   PraisePlayerPerformance / WarnPlayerPerformance gibt es ZWEIMAL ("Form …" und "Leistung im letzten Spiel …",
@@ -128,8 +128,8 @@ namespace GespraechMod
                 try { h = e._HandleInteraction_k__BackingField; text = e._Name_k__BackingField; } catch { }
                 if (h == null) continue;
                 r.MitHandler++;
-                PluginContextMenuContributor.__c__DisplayClass47_0 c = null;
-                try { c = h.Target?.TryCast<PluginContextMenuContributor.__c__DisplayClass47_0>(); } catch { }
+                PluginContextMenuContributor.__c__DisplayClass48_0 c = null;
+                try { c = h.Target?.TryCast<PluginContextMenuContributor.__c__DisplayClass48_0>(); } catch { }
                 if (c == null) continue;
                 var aid = c.actionID;
                 if (EigenIds.Contains(aid)) r.Eigen = true;

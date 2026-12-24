@@ -1,0 +1,98 @@
+# Automatisch aus F3-Export 20261205_123349_128.json und SpielLogger-Mitschnitt 2027-12-19_felinheli.jsonl.gz
+datum: 2027-12-19
+gegner: Felinheli
+ort: A
+wettbewerb: Adran Trophy
+taktik_slot: null
+werte:
+  tore:
+  - '4'
+  - '1'
+  ballbesitz:
+  - '65'
+  - '35'
+  schuesse:
+  - '14'
+  - '14'
+  schuesse_aufs_tor:
+  - '6'
+  - '6'
+  xg:
+  - 1,85
+  - 0,98
+  ppda:
+  - 14,08
+  - 21,65
+  grosschancen:
+  - '2'
+  - '0'
+  ecken:
+  - '5'
+  - '7'
+  prog_paesse:
+  - '53'
+  - '34'
+  passquote:
+  - '90'
+  - '84'
+  flankenquote:
+  - '20'
+  - '15'
+  fouls:
+  - '7'
+  - '8'
+  gelb:
+  - '1'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '115'
+  - '114'
+  notenschnitt:
+  - 7,2
+  - 6,5
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: SpIV
+- slot: IV l
+  spieler: Morphet
+  uid: '2000169036'
+- slot: FV r
+  spieler: Wheeler
+  uid: '2000316310'
+  rolle: FV
+- slot: DM l
+  spieler: Murray
+  uid: '2000382290'
+  rolle: B2B
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: VSm
+  tore: 2
+  vorlagen: 1
+- slot: OM zl
+  spieler: Richards
+  uid: '2000396224'
+  rolle: OM
+  vorlagen: 1
+- slot: ST
+  spieler: Cassanova
+  uid: '2002096270'
+  tore: 1
+  vorlagen: 1

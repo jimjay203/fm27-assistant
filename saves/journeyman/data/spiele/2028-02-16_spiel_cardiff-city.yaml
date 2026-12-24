@@ -1,0 +1,95 @@
+# Automatisch aus F3-Export 20261205_123430_529.json und SpielLogger-Mitschnitt 2028-02-16_cardiff-city.jsonl.gz
+datum: 2028-02-16
+gegner: Cardiff City
+ort: H
+wettbewerb: Adran Premier
+taktik_slot: null
+werte:
+  tore:
+  - '0'
+  - '1'
+  ballbesitz:
+  - '67'
+  - '33'
+  schuesse:
+  - '10'
+  - '11'
+  schuesse_aufs_tor:
+  - '6'
+  - '4'
+  xg:
+  - 0,81
+  - 0,55
+  ppda:
+  - 14,64
+  - 16,89
+  grosschancen:
+  - '1'
+  - '0'
+  ecken:
+  - '4'
+  - '8'
+  prog_paesse:
+  - '53'
+  - '36'
+  passquote:
+  - '90'
+  - '81'
+  flankenquote:
+  - '17'
+  - '10'
+  fouls:
+  - '8'
+  - '16'
+  gelb:
+  - '2'
+  - '2'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '119'
+  - '116'
+  notenschnitt:
+  - 6,6
+  - 6,8
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+- slot: RV
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: AV
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+  rolle: IV
+- slot: IV l
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: LV
+  spieler: Morphet
+  uid: '2000169036'
+  rolle: AV
+- slot: DM
+  spieler: Rowe
+  uid: '2000109362'
+- slot: M zr
+  spieler: Murray
+  uid: '2000382290'
+- slot: M z
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: OM
+- slot: M zl
+  spieler: Richards
+  uid: '2000396224'
+- slot: ST r
+  spieler: Cassanova
+  uid: '2002096270'
+  rolle: HRS
+- slot: ST l
+  spieler: Jones
+  uid: '2000511647'

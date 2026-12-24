@@ -1,0 +1,96 @@
+# Automatisch aus F3-Export 20261205_123443_787.json und SpielLogger-Mitschnitt 2028-03-05_cardiff-met.jsonl.gz
+datum: 2028-03-05
+gegner: Cardiff Met
+ort: H
+wettbewerb: Adran Trophy
+taktik_slot: null
+werte:
+  tore:
+  - '3'
+  - '1'
+  ballbesitz:
+  - '51'
+  - '49'
+  schuesse:
+  - '17'
+  - '8'
+  schuesse_aufs_tor:
+  - '9'
+  - '4'
+  xg:
+  - 2,27
+  - 0,44
+  ppda:
+  - 13,13
+  - 14,08
+  grosschancen:
+  - '3'
+  - '0'
+  ecken:
+  - '14'
+  - '5'
+  prog_paesse:
+  - '54'
+  - '21'
+  passquote:
+  - '87'
+  - '86'
+  flankenquote:
+  - '8'
+  - '13'
+  fouls:
+  - '11'
+  - '10'
+  gelb:
+  - '1'
+  - '3'
+  rot:
+  - '0'
+  - '1'
+  laufleistung:
+  - '111'
+  - '102'
+  notenschnitt:
+  - 7,2
+  - 6,6
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: IV l
+  spieler: Morphet
+  uid: '2000169036'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM r
+  spieler: Murray
+  uid: '2000382290'
+  rolle: DM
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+  rolle: DM
+- slot: FV l
+  spieler: Dunkerley
+  uid: '2000346298'
+  rolle: FV
+  vorlagen: 1
+- slot: OM zl
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: OM
+  tore: 2
+- slot: ST
+  spieler: Isaac
+  uid: '2000293563'
+  vorlagen: 1

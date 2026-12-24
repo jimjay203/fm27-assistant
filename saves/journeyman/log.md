@@ -1,0 +1,6 @@
+# Log
+
+| In-Game-Datum | Bereich | Entscheidung | Messkriterium | Prüfen am | Ergebnis |
+|---|---|---|---|---|---|
+| 19.03.2028 | Taktik (Neue Saison) | Wechsel von schneller Kontertaktik zu langsamerer Ballbesitztaktik. Ziele: weniger Ballverluste, intensivere Rückeroberung, weniger Weitschüsse, bessere Schussqualität. Taktik baut Jimmy selbst. | Basis Liga 2027/28 (19 Sp.), Zielwerte sind Vorschlag, noch unbestätigt: Ballverluste/Sp. 91 → ≤80; im eigenen Drittel 7,8 → ≤7; PPDA 14,0 → ≤12; Pässe je gegnerischer Ballphase 3,4 → ≤3,0; Schüsse außerhalb Strafraum (ohne Freistöße) 44 % → ≤35 %; xG/Schuss 0,101 → ≥0,12; Kontrolle: xG 1,27 nicht darunter, xGA 0,83 nicht darüber. Verluste, Phasen, Schussorte = eigene Ableitung aus Mitschnitten | nach 10 Ligaspielen 2028/29 |  |
+| 27.08.2028 | Kader (Ausmisten vor Saisonstart) | Annabel Stokes, Taite Trivett und Amelia Herbert werden abgegeben (alle ohne Vertrag). Für Caitlin Seaborne, Lauren Davies und Maddy Murray (mit Vertrag) liegen keine Angebote vor; vorerst weiter im Kader. | Im nächsten Kader-Export fehlen die drei Abgänge; für Seaborne, Davies, Murray erneut über Abgabe oder Leihe entscheiden (Einsatzminuten ansehen) | nach 10 Ligaspielen 2028/29 |  |

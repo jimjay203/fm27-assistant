@@ -4,10 +4,10 @@
 |---|---|
 | Verein | Werder Bremen |
 | Liga | Bundesliga |
-| Saison / In-Game-Datum | 2027/28, Stand 17.07.2027 (Vorbereitung) |
+| Saison / In-Game-Datum | 2028/29, Stand 30.07.2028 (Vorbereitung) |
 | Board-Erwartungen | TODO |
-| Transferbudget | 20,5 Mio. € übrig (Angabe Jimmy, 17.07.2027; nach Verkäufen Malatini, Soylu, Mbangula und Kauf Medina). Vorher: 24 Mio. € Winter 2026/27 |
-| Gehaltsbudget | 7,6 Mio. € übrig (Angabe Jimmy, 17.07.2027; Einheit vermutlich pro Jahr, im Spiel prüfen) |
+| Transferbudget | 23 Mio. € übrig (Angabe Jimmy, 30.07.2028). ÜBERHOLT: 20,5 Mio. € übrig (Angabe Jimmy, 17.07.2027; nach Verkäufen Malatini, Soylu, Mbangula und Kauf Medina). Vorher: 24 Mio. € Winter 2026/27 |
+| Gehaltsbudget | 8,3 Mio. € übrig (Angabe Jimmy, 30.07.2028; laut Spielansicht pro Jahr). ÜBERHOLT: 7,6 Mio. € übrig (Angabe Jimmy, 17.07.2027; Einheit vermutlich pro Jahr, im Spiel prüfen) |
 | Vereinsphilosophie | TODO |
 | Geladene Ligen + Detailgrad | TODO |
 

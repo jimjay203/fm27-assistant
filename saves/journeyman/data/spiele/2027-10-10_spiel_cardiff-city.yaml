@@ -1,0 +1,89 @@
+# Automatisch aus F3-Export 20261205_123247_390.json und SpielLogger-Mitschnitt 2027-10-10_cardiff-city.jsonl.gz
+datum: 2027-10-10
+gegner: Cardiff City
+ort: H
+wettbewerb: Adran Premier
+taktik_slot: null
+werte:
+  tore:
+  - '0'
+  - '0'
+  ballbesitz:
+  - '63'
+  - '37'
+  schuesse:
+  - '9'
+  - '9'
+  schuesse_aufs_tor:
+  - '3'
+  - '4'
+  xg:
+  - 0,81
+  - 0,39
+  ppda:
+  - 12,03
+  - 20,72
+  grosschancen:
+  - '0'
+  - '0'
+  ecken:
+  - '4'
+  - '2'
+  prog_paesse:
+  - '54'
+  - '36'
+  passquote:
+  - '91'
+  - '82'
+  flankenquote:
+  - '26'
+  - '14'
+  fouls:
+  - '8'
+  - '10'
+  gelb:
+  - '1'
+  - '3'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '116'
+  - '114'
+  notenschnitt:
+  - 6,9
+  - 6,8
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: IV l
+  spieler: Jarrett
+  uid: '2000337007'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+  rolle: DM
+- slot: FV l
+  spieler: Dunkerley
+  uid: '2000346298'
+  rolle: FV
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: VSm
+- slot: ST
+  spieler: Cassanova
+  uid: '2002096270'

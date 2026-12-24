@@ -1,0 +1,100 @@
+# Automatisch aus F9-Export 20261127_122934_463.json und SpielLogger-Mitschnitt 2028-03-04_sc-paderborn.jsonl.gz
+datum: 2028-03-04
+gegner: SC Paderborn
+ort: A
+wettbewerb: Bundesliga
+taktik_slot: Standard 2027/28
+werte:
+  tore:
+  - '1'
+  - '2'
+  ballbesitz:
+  - '35'
+  - '65'
+  schuesse:
+  - '4'
+  - '13'
+  schuesse_aufs_tor:
+  - '3'
+  - '9'
+  xg:
+  - 0,90
+  - 1,61
+  ppda:
+  - 18,69
+  - 8,78
+  grosschancen:
+  - '0'
+  - '2'
+  ecken:
+  - '2'
+  - '12'
+  prog_paesse:
+  - '30'
+  - '54'
+  passquote:
+  - '81'
+  - '90'
+  flankenquote:
+  - '5'
+  - '10'
+  fouls:
+  - '6'
+  - '12'
+  gelb:
+  - '0'
+  - '3'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '134'
+  - '133'
+  notenschnitt:
+  - 6,7
+  - 7,2
+aufstellung:
+- slot: TW
+  spieler: Hein
+  uid: 28121290
+- slot: RV
+  spieler: Arthur
+  uid: 2000073449
+  rolle: AV
+- slot: IV r
+  spieler: Gechter
+  uid: 2000071246
+  rolle: SpIV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+- slot: LV
+  spieler: N'Diaye
+  uid: 12083698
+  rolle: FV
+- slot: DM r
+  spieler: Stage
+  uid: 27104982
+  rolle: B2B
+- slot: DM l
+  spieler: Amatucci
+  uid: 2000025303
+  rolle: DM
+- slot: M r
+  spieler: Erevbenagie
+  uid: 2000327141
+  rolle: FL
+- slot: M l
+  spieler: Medina
+  uid: 14241925
+- slot: OM z
+  spieler: Chuki
+  uid: 2000139344
+  rolle: VSm
+  vorlagen: 1
+- slot: ST
+  spieler: Ilenikhena
+  uid: 2000214136
+  rolle: HRS
+  tore: 1

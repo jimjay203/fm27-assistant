@@ -1,0 +1,98 @@
+# Automatisch aus F3-Export 20261213_093221_094.json und SpielLogger-Mitschnitt 2026-11-24_sudtirol.jsonl.gz
+datum: 2026-11-24
+gegner: Südtirol
+ort: H
+wettbewerb: Serie B
+taktik_slot: null
+werte:
+  tore:
+  - '1'
+  - '1'
+  ballbesitz:
+  - '47'
+  - '53'
+  schuesse:
+  - '10'
+  - '6'
+  schuesse_aufs_tor:
+  - '2'
+  - '2'
+  xg:
+  - 0,85
+  - 0,22
+  ppda:
+  - 13,76
+  - 21,23
+  grosschancen:
+  - '0'
+  - '0'
+  ecken:
+  - '9'
+  - '6'
+  prog_paesse:
+  - '42'
+  - '31'
+  passquote:
+  - '88'
+  - '91'
+  flankenquote:
+  - '3'
+  - '0'
+  fouls:
+  - '12'
+  - '6'
+  gelb:
+  - '3'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '117'
+  - '116'
+  notenschnitt:
+  - 6,6
+  - 6,8
+aufstellung:
+- slot: TW
+  spieler: Perin
+  uid: 43044345
+  rolle: TW
+- slot: IV r
+  spieler: Cassandro
+  uid: 43296005
+- slot: IV z
+  spieler: Bani
+  uid: 43091093
+  rolle: SpIV
+  vorlagen: 1
+- slot: IV l
+  spieler: Ceccaroni
+  uid: 43113705
+- slot: FV r
+  spieler: Pierozzi
+  uid: 43392081
+  rolle: FV
+- slot: DM r
+  spieler: Segre
+  uid: 43153083
+  rolle: DM
+- slot: DM l
+  spieler: Ranocchia
+  uid: 43375253
+- slot: FV l
+  spieler: Augello
+  uid: 43096264
+  rolle: FV
+  tore: 1
+- slot: OM r
+  spieler: Johnsen
+  uid: 53116120
+  rolle: AS
+- slot: OM l
+  spieler: Vavassori
+  uid: 2000145303
+  rolle: IAS
+- slot: ST
+  spieler: Pohjanpalo
+  uid: 33027508

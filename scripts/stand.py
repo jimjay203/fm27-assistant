@@ -1,7 +1,7 @@
 """Datenstand: was für Taktik-, Entwicklungs- und Transferfragen vorliegt, wie frisch es ist und was fehlt.
 
 Schreibt nichts. Zeigt je Quelle das letzte In-Game-Datum und den Abstand zum neuesten Stand im Save, ob der
-FMMT-27-Reader (live) erreichbar ist, nicht importierte Rohdateien, ob config/taktik_slots.yaml älter als
+FMMT-27-Reader (live) erreichbar ist, nicht importierte Rohdateien, ob saves/<save>/taktik_slots.yaml älter als
 taktik.md ist, Teil-Dateien des letzten Such-Snapshots (Zeilen je Teil, Warnung am Exporter-Limit 10.000), offene TODO-Felder in kontext.md, Einträge in log.md ohne Ergebnis und die Saisonbasis der
 Per-90-Werte (Snapshots der laufenden Saison und der Vorsaison, Gewicht w; config/saison.yaml) sowie noch nicht
 importierte SpielLogger-Mitschnitte.
@@ -114,11 +114,13 @@ def such_teile(conn, save: str) -> dict | None:
 
 
 def taktik_drift(taktik_md: Path, slots_yaml: Path) -> str | None:
-    """Hinweis, wenn taktik.md nach config/taktik_slots.yaml geändert wurde (Rollen-Score rechnet mit der Kopie)."""
-    if not taktik_md.exists() or not slots_yaml.exists():
+    """Hinweis, wenn taktik.md nach taktik_slots.yaml desselben Saves geändert wurde (Rollen-Score rechnet mit der Kopie)."""
+    if not taktik_md.exists():
         return None
+    if not slots_yaml.exists():
+        return "taktik_slots.yaml fehlt im Save - Rollen-Scores und Kaderplaner ohne eigene Slots"
     if taktik_md.stat().st_mtime > slots_yaml.stat().st_mtime + 60:
-        return "taktik.md ist neuer als config/taktik_slots.yaml - Slots/Rollen prüfen und nachziehen"
+        return "taktik.md ist neuer als taktik_slots.yaml - Slots/Rollen prüfen und nachziehen"
     return None
 
 
@@ -195,7 +197,7 @@ def _kurz(s: str, n: int = 70) -> str:
 def ausgeben(save: str, quellen: list[dict], reader: dict | None, live_geprueft: bool, raw: list[str],
              drift: str | None, todos: list[str], offen: list[dict],
              saison: dict | None = None, teile: dict | None = None,
-             mitschnitte: list[str] | None = None) -> None:  # fmt: skip
+             mitschnitte: list[str] | None = None, pool_datum: str | None = None) -> None:  # fmt: skip
     neuestes = max((d for q in quellen if (d := _datum(q["letztes"]))), default=None)
     print(f"Datenstand Save '{save}' (neuestes In-Game-Datum in der DB: {neuestes or '-'})\n")
     print(f"{'Quelle':<16}{'Anzahl':>8}{'letztes':>12}{'Tage zurück':>13}{'Zeilen':>9}")
@@ -224,12 +226,15 @@ def ausgeben(save: str, quellen: list[dict], reader: dict | None, live_geprueft:
     elif not reader.get("ok"):
         print("Reader läuft, FM27 nicht lesbar -> DB-Stand nutzen und Datum nennen")
     else:
-        print("bereit (exakte Marktwerte/Gehälter, Attribute eigener Spieler)")
+        print("bereit -> 'Stand holen': scripts/live.py (fremde Attribute nur als Stufen)")
 
+    such_datum = next((q["letztes"] for q in quellen if q["quelle"] == "suche"), None)
+    pool_neuer = bool(such_datum and pool_datum and pool_datum >= such_datum)
     hinweise = [
         f"{q['quelle']} endet {q['letztes']}, {(neuestes - d).days} Tage vor dem neuesten Stand"
         for q in quellen
         if (d := _datum(q["letztes"])) and neuestes and (neuestes - d).days > VERALTET_TAGE
+        and not (q["quelle"] == "suche" and pool_neuer)  # "Stand holen" ersetzt den Such-Export
     ]
     if teile and (voll := [t["datei"] for t in teile["teile"] if t["limit"]]):
         hinweise.append(
@@ -265,15 +270,16 @@ def main(argv=None) -> None:
     a = ap.parse_args(argv)
     save = common.resolve_save(a.save)
     sdir = common.save_dir(save)
-    cfg_dir = a.config_dir or common.ROOT / "config"
     conn = common.connect(a.db)
     quellen = snapshots(conn, save) + [team(conn, save), einsaetze(conn, save)]
     reader = None if a.ohne_live else fmmt.status(a.url)
     ausgeben(
         save, quellen, reader, not a.ohne_live, nicht_importiert(conn, save, sdir / "data" / "raw"),
-        taktik_drift(sdir / "taktik.md", cfg_dir / "taktik_slots.yaml"),
+        taktik_drift(sdir / "taktik.md", sdir / "taktik_slots.yaml"),
         kontext_todos(sdir / "kontext.md"), log_offen(sdir / "log.md"), saisonbasis(conn, save, a.config_dir),
         such_teile(conn, save), mitschnitte_offen(conn, save, LOG_ORDNER),
+        conn.execute("select max(ingame_date) from snapshots where save=? and source_file like 'live_pool_%'",
+                     (save,)).fetchone()[0],
     )  # fmt: skip
 
 

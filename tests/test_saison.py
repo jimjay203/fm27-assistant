@@ -192,6 +192,21 @@ def test_db_quelle_markiert_nur_den_neuen_kader_als_eigen():
     assert df.attrs["snapshots"] == {"kader": "2027-07-01", "suche": "2027-05-31"}
 
 
+def test_neuerer_live_stand_laesst_eigene_spieler_erkennbar():
+    conn = _db()
+    conn.execute("INSERT INTO snapshots VALUES(5, 'w', '2027-07-17', 'f5', 'live', 'x')")
+    for uid, club in (("eigen", "Werder Bremen"), ("neu_eigen", "Werder Bremen"), ("kand", "Y")):
+        conn.execute(
+            "INSERT INTO players(snapshot_id, player_uid, name, club, league, club_country, position, "
+            "minutes, value) VALUES(5,?,?,?,?,?,?,?,?)",
+            (uid, uid, club, "Bundesliga", "Deutschland", "ST (Z)", 0, 1e6),
+        )
+    df = b.load_db(conn, "w", eigene=True).set_index("uid")
+    assert df.loc["eigen", "snapshot_id"] == 5  # Zeile kommt vom neueren Live-Stand
+    assert set(df.index[df["own"]]) == {"eigen", "neu_eigen"}
+    assert df.loc["neu_eigen", "eigen"] == "kader"
+
+
 def test_live_mit_vorsaison_aus_der_db():
     live = pd.DataFrame({"uid": ["eigen", "kand", "neu"], "minutes": [270, 0, 90], "tore": [1.0, 0.0, 1.0],
                          "league": "Bundesliga", "own": [True, False, False]})  # fmt: skip

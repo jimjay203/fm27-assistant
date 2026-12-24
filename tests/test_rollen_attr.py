@@ -10,7 +10,7 @@ import spielerprofil
 
 RA = common.load_yaml("rollen_attribute.yaml")
 RK = common.load_yaml("rollen_kpis.yaml")
-SLOTS = common.load_yaml("taktik_slots.yaml")["slots"]
+SLOTS = common.load_taktik("werder")["slots"]
 LG = ligen.Ligen.laden()
 
 MIT = {"key": ["Passen", "Technik", "Teamwork"], "preferred": ["Dribbling", "Flanken"]}
@@ -171,7 +171,8 @@ def test_om_fix_leaves_other_groups_untouched():
     zm = RK["positionsgruppen"]["zm"]
     assert b.position_ok("DM, M (Z)", zm) and b.position_ok("M (Z)", zm)
     assert all(r["gruppe"] != "om" for n, r in RK["rollen"].items() if n in {
-        s["mit"] for s in SLOTS.values() if s["mit"] != "Vorgeschobener Spielmacher"
+        s["mit"] for s in SLOTS.values()
+        if s["mit"] not in ("Vorgeschobener Spielmacher", "Offensiver Mittelfeldspieler")
     })  # fmt: skip
 
 

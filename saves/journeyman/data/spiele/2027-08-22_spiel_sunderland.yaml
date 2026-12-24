@@ -1,0 +1,87 @@
+# Automatisch aus F3-Export 20261205_123135_576.json und SpielLogger-Mitschnitt 2027-08-22_sunderland.jsonl.gz
+datum: 2027-08-22
+gegner: Sunderland
+ort: H
+wettbewerb: Testspiel
+taktik_slot: null
+werte:
+  tore:
+  - '2'
+  - '1'
+  ballbesitz:
+  - '35'
+  - '65'
+  schuesse:
+  - '11'
+  - '15'
+  schuesse_aufs_tor:
+  - '5'
+  - '7'
+  xg:
+  - 0,98
+  - 1,25
+  ppda:
+  - 23,14
+  - 11,14
+  grosschancen:
+  - '0'
+  - '2'
+  ecken:
+  - '8'
+  - '6'
+  prog_paesse:
+  - '24'
+  - '46'
+  passquote:
+  - '79'
+  - '90'
+  flankenquote:
+  - '18'
+  - '17'
+  fouls:
+  - '8'
+  - '9'
+  gelb:
+  - '1'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '107'
+  - '107'
+  notenschnitt:
+  - 6,7
+  - 6,7
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: IV l
+  spieler: Jarrett
+  uid: '2000337007'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM l
+  spieler: Murray
+  uid: '2000382290'
+  rolle: DM
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+  vorlagen: 1
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: OM
+  tore: 1

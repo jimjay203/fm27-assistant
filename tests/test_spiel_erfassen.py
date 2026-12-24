@@ -157,7 +157,7 @@ def test_fehler_werden_benannt(tmp_path):
 
 
 def test_alle_slots_aus_taktik_slots_haben_positionsbits():
-    for slot in common.load_yaml("taktik_slots.yaml")["slots"]:
+    for slot in common.load_taktik("werder")["slots"]:
         assert se.SLOT_ALIAS.get(slot, slot) in se.SLOT_BITS, slot
 
 
@@ -226,6 +226,13 @@ def test_live_tabelle_bekommt_land_und_exportnamen(tmp_path):
                          "club": ["Werder Bremen", "Rapid Wien"], "league": ["Bundesliga", "ADMIRAL Bundesliga"]})  # fmt: skip
     live.attrs["date"] = "2027-09-05"
     out = b.live_angleichen(live, conn, "t")
-    assert out["league"].tolist() == ["Bundesliga (Deutschland)", "ADMIRAL Bundesliga"]
+    assert out["league"].tolist() == ["Bundesliga (Deutschland)", "Bundesliga (Österreich)"]
     assert out["name"].iloc[0] == "Marco Grüll" and out.attrs["date"] == "2027-09-05"
     assert rollen_attr.ziel_stufe(out.assign(eigen="kader", team="Senior Team"), LG) == "Exzellent"
+
+
+def test_zwei_zentrale_zehner_aus_dem_ergebnisbildschirm_haben_slot_und_bits():
+    import spielbericht
+
+    for element, slot in (("AMCL", "OM zl"), ("AMCR", "OM zr")):
+        assert spielbericht.SLOTS[element] == slot and slot in se.SLOT_BITS

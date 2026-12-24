@@ -1,0 +1,99 @@
+# Automatisch aus F9-Export 20261127_184953_827.json und SpielLogger-Mitschnitt 2028-04-22_hertha-bsc.jsonl.gz
+datum: 2028-04-22
+gegner: Hertha BSC
+ort: A
+wettbewerb: Bundesliga
+taktik_slot: Standard 2027/28
+werte:
+  tore:
+  - '1'
+  - '0'
+  ballbesitz:
+  - '52'
+  - '48'
+  schuesse:
+  - '13'
+  - '5'
+  schuesse_aufs_tor:
+  - '3'
+  - '3'
+  xg:
+  - 1,83
+  - 0,56
+  ppda:
+  - 13,91
+  - 21,86
+  grosschancen:
+  - '2'
+  - '1'
+  ecken:
+  - '9'
+  - '5'
+  prog_paesse:
+  - '40'
+  - '28'
+  passquote:
+  - '90'
+  - '89'
+  flankenquote:
+  - '15'
+  - '12'
+  fouls:
+  - '6'
+  - '8'
+  gelb:
+  - '1'
+  - '3'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '125'
+  - '123'
+  notenschnitt:
+  - 7,1
+  - 6,6
+aufstellung:
+- slot: TW
+  spieler: Hein
+  uid: 28121290
+- slot: RV
+  spieler: Keidel
+  uid: 2000069240
+  rolle: AV
+- slot: IV r
+  spieler: Gechter
+  uid: 2000071246
+  rolle: SpIV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+- slot: LV
+  spieler: Oppie
+  uid: 91204749
+  rolle: FV
+- slot: DM r
+  spieler: Svanberg
+  uid: 93065023
+  rolle: B2B
+- slot: DM l
+  spieler: Lynen
+  uid: 18096574
+  rolle: DM
+- slot: M r
+  spieler: Manneh
+  uid: 2000195393
+  rolle: FL
+- slot: M l
+  spieler: Grüll
+  uid: 16195163
+  tore: 1
+- slot: OM z
+  spieler: Yamamoto
+  uid: 45112992
+  rolle: VSm
+- slot: ST
+  spieler: Ilenikhena
+  uid: 2000214136
+  rolle: HRS

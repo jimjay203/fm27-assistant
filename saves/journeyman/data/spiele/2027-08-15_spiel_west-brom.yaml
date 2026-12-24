@@ -1,0 +1,82 @@
+# Automatisch aus F3-Export 20261205_123125_287.json
+datum: 2027-08-15
+gegner: West Brom
+ort: H
+wettbewerb: Testspiel
+taktik_slot: null
+werte:
+  tore:
+  - '4'
+  - '1'
+  ballbesitz:
+  - '53'
+  - '47'
+  schuesse:
+  - '16'
+  - '14'
+  schuesse_aufs_tor:
+  - '6'
+  - '7'
+  xg:
+  - 2,08
+  - 1,20
+  ppda:
+  - 16,36
+  - 18,46
+  grosschancen:
+  - '3'
+  - '1'
+  ecken:
+  - '4'
+  - '11'
+  prog_paesse:
+  - '40'
+  - '35'
+  passquote:
+  - '83'
+  - '82'
+  flankenquote:
+  - '31'
+  - '12'
+  fouls:
+  - '5'
+  - '6'
+  gelb:
+  - '0'
+  - '0'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '109'
+  - '105'
+  notenschnitt:
+  - 7,1
+  - 6,5
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: IV l
+  spieler: Jarrett
+  uid: '2000337007'
+- slot: FV r
+  spieler: Wheeler
+  uid: '2000316310'
+  rolle: FV
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+- slot: FV l
+  spieler: Dunkerley
+  uid: '2000346298'
+  rolle: FV
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: OM

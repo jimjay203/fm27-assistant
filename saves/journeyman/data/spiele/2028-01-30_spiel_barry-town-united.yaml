@@ -1,0 +1,92 @@
+# Automatisch aus F3-Export 20261205_123417_728.json und SpielLogger-Mitschnitt 2028-01-30_barry-town-united.jsonl.gz
+datum: 2028-01-30
+gegner: Barry Town United
+ort: H
+wettbewerb: Adran Premier
+taktik_slot: null
+werte:
+  tore:
+  - '0'
+  - '1'
+  ballbesitz:
+  - '59'
+  - '41'
+  schuesse:
+  - '14'
+  - '5'
+  schuesse_aufs_tor:
+  - '4'
+  - '3'
+  xg:
+  - 0,86
+  - 0,59
+  ppda:
+  - 9,86
+  - 22,15
+  grosschancen:
+  - '0'
+  - '1'
+  ecken:
+  - '6'
+  - '1'
+  prog_paesse:
+  - '41'
+  - '26'
+  passquote:
+  - '88'
+  - '82'
+  flankenquote:
+  - '6'
+  - '15'
+  fouls:
+  - '13'
+  - '10'
+  gelb:
+  - '4'
+  - '3'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '109'
+  - '107'
+  notenschnitt:
+  - 6,5
+  - 6,8
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Jarrett
+  uid: '2000337007'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: SpIV
+- slot: IV l
+  spieler: Morphet
+  uid: '2000169036'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+  rolle: B2B
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+- slot: OM zl
+  spieler: Deacon
+  uid: '2000311146'
+  rolle: OM
+- slot: ST
+  spieler: Klammer
+  uid: '2000532137'

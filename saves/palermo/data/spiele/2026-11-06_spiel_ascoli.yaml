@@ -1,0 +1,99 @@
+# Automatisch aus F3-Export 20261213_073714_457.json und SpielLogger-Mitschnitt 2026-11-06_ascoli.jsonl.gz
+datum: 2026-11-06
+gegner: Ascoli
+ort: A
+wettbewerb: Serie B
+taktik_slot: null
+werte:
+  tore:
+  - '2'
+  - '0'
+  ballbesitz:
+  - '57'
+  - '43'
+  schuesse:
+  - '14'
+  - '9'
+  schuesse_aufs_tor:
+  - '6'
+  - '3'
+  xg:
+  - 1,32
+  - 0,52
+  ppda:
+  - 14,34
+  - 28,33
+  grosschancen:
+  - '2'
+  - '0'
+  ecken:
+  - '9'
+  - '5'
+  prog_paesse:
+  - '54'
+  - '38'
+  passquote:
+  - '91'
+  - '87'
+  flankenquote:
+  - '8'
+  - '0'
+  fouls:
+  - '7'
+  - '5'
+  gelb:
+  - '0'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '122'
+  - '120'
+  notenschnitt:
+  - 7,2
+  - 6,5
+aufstellung:
+- slot: TW
+  spieler: Perin
+  uid: 43044345
+  rolle: TW
+- slot: IV r
+  spieler: Cassandro
+  uid: 43296005
+- slot: IV z
+  spieler: Bani
+  uid: 43091093
+  rolle: SpIV
+- slot: IV l
+  spieler: Ceccaroni
+  uid: 43113705
+- slot: FV r
+  spieler: Pierozzi
+  uid: 43392081
+  rolle: FV
+- slot: DM r
+  spieler: Segre
+  uid: 43153083
+  rolle: DM
+- slot: DM l
+  spieler: Ranocchia
+  uid: 43375253
+  tore: 1
+- slot: FV l
+  spieler: Augello
+  uid: 43096264
+  rolle: FV
+- slot: OM r
+  spieler: Johnsen
+  uid: 53116120
+  rolle: AS
+  vorlagen: 2
+- slot: OM l
+  spieler: Vavassori
+  uid: 2000145303
+  rolle: IAS
+  tore: 1
+- slot: ST
+  spieler: Pohjanpalo
+  uid: 33027508

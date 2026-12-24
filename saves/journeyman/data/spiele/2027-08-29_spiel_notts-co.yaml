@@ -1,0 +1,85 @@
+# Automatisch aus F3-Export 20261205_123150_075.json
+datum: 2027-08-29
+gegner: Notts Co
+ort: H
+wettbewerb: Testspiel
+taktik_slot: null
+werte:
+  tore:
+  - '4'
+  - '1'
+  ballbesitz:
+  - '68'
+  - '32'
+  schuesse:
+  - '22'
+  - '2'
+  schuesse_aufs_tor:
+  - '11'
+  - '1'
+  xg:
+  - 2,38
+  - 0,54
+  ppda:
+  - 11,57
+  - 19,30
+  grosschancen:
+  - '3'
+  - '1'
+  ecken:
+  - '14'
+  - '1'
+  prog_paesse:
+  - '68'
+  - '15'
+  passquote:
+  - '90'
+  - '78'
+  flankenquote:
+  - '17'
+  - '17'
+  fouls:
+  - '9'
+  - '5'
+  gelb:
+  - '0'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '112'
+  - '105'
+  notenschnitt:
+  - 7,2
+  - 6,5
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: IV l
+  spieler: Jarrett
+  uid: '2000337007'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: OM

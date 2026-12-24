@@ -1,0 +1,146 @@
+# Rollen der aktuellen Werder-Taktik je Slot (mit Ball / ohne Ball), für scripts/rollen.py --slot / --alle.
+#
+# Quelle: saves/werder/taktik.md, Standard "4-1-3-2 BTN Konter light" (seit 30.07.2028).
+# Diese Datei ist eine KOPIE für die Auswertung; maßgeblich bleibt taktik.md (nur der Agent `taktik` ändert sie).
+#   Bei Änderungen der Taktik hier nachziehen.
+# stamm: Stand der Taktikansicht 30.07.2028, KEINE beschlossene Stammelf.
+# slots_4411 = früherer Standard 4-4-1-1 (bis 30.07.2028).
+
+quelle: "taktik.md, Standard 4-1-3-2 BTN Konter light (seit 30.07.2028)"
+
+slots:
+  "TW": {mit: "Torwart", ohne: "Libero-Torhüter", stamm: ["Reichert"]}
+  "RV": {mit: "Flügelverteidiger", ohne: "Außenverteidiger", stamm: ["Arthur"]}
+  "IV r": {mit: "Spielaufbauender Innenverteidiger", ohne: "Innenverteidiger", stamm: ["Gechter"]}
+  "IV l": {mit: "Innenverteidiger", ohne: "Innenverteidiger", stamm: ["Córdoba"]}
+  "LV": {mit: "Flügelverteidiger", ohne: "Außenverteidiger", stamm: ["N'Diaye"]}
+  "DM": {mit: "Abkippender Sechser", ohne: "Defensiver Mittelfeldspieler", stamm: ["Román"]}
+  "M zr": {mit: "Zentraler Mittelfeldspieler", ohne: "Pressender Achter", stamm: ["Escobar"]}
+  "M z": {mit: "Offensiver Mittelfeldspieler", ohne: "Zentraler Mittelfeldspieler", stamm: ["Chuki"]}
+  "M zl": {mit: "Spielmacher", ohne: "Pressender Achter", stamm: ["Amatucci"]}
+  "ST l": {mit: "Halbraumstürmer", ohne: "Ausweichender Umschaltstürmer", stamm: ["Manneh"]}
+  "ST r": {mit: "Halbraumstürmer", ohne: "Mitarbeitender Mittelstürmer", stamm: ["Kaars"]}
+
+# Früherer Standard 4-4-1-1 (bis 30.07.2028). Wird von keinem Skript gelesen.
+slots_4411:
+  TW:
+    mit: "Ballspielender Torhüter"
+    ohne: "Libero-Torhüter"
+    stamm: [Hein, Schlager]
+  RV:
+    mit: "Außenverteidiger"
+    ohne: "Pressender Außenverteidiger"
+    stamm: [Arthur, Keidel, Schmetgens]
+    hinweis: "Stand 23.02.2028 (Entscheidung Jimmy): Arthur Stamm-RV, mit Ball Außenverteidiger; damit überholt, was folgt, soweit es Besetzung und Rolle mit Ball betrifft. Seit 03.07.2027: rückt mit Ball neben den DM (Lynen). Bis 2026/27 mit Ball Außenverteidiger. Seit 06.07.2027 Keidel vor Gechter (Entscheidung Jimmy, entgegen Rollen-Score)."
+  "IV r":
+    mit: "Spielaufbauender Innenverteidiger"
+    ohne: "Innenverteidiger"
+    stamm: [Gechter, Pfeiffer, Stark, Pieper]
+    hinweis: "Gechter Stamm seit 19.02.2028 (Entscheidung Jimmy). Ohne Ball Innenverteidiger (Entscheidung Jimmy, bestätigt 12.12.2027, Umstellungsdatum nicht genannt; F9-Export 28.11. und 12.12.2027). Überholt: Absichernder IV (ab 03.07.2027)."
+  "IV l":
+    mit: "Innenverteidiger"
+    ohne: "Innenverteidiger"
+    stamm: [Córdoba, Andrade, Ndiaye]
+    hinweis: "Ohne Ball Innenverteidiger wie IV r (bestätigt 12.12.2027); überholt: Absichernder IV (ab 03.07.2027). Bis 2026/27: Spielaufbauender IV (SpIV) / Stoppender IV. Córdoba ist Linksfuß."
+  LV:
+    mit: "Flügelverteidiger"
+    ohne: "Pressender Außenverteidiger"
+    stamm: [Ndiaye, Oppie, Agu]
+    hinweis: "Seit 03.07.2027 mit Ball Flügelverteidiger (Breite links). Bis 2026/27 Außenverteidiger. Seit 04.09.2027 Oppie 1. Backup, Deman nicht mehr im Kader."
+  "DM Lynen":
+    mit: "Defensiver Mittelfeldspieler"
+    ohne: "Abschirmender Sechser"
+    stamm: [Lynen, Amatucci, Keidel, Stark]
+    hinweis: "Amatucci seit 09.10.2027 erste Wechseloption für Lynen (Entscheidung Jimmy; vorher nur Spielkontroll-Option seit 04.09.2027), nicht Stamm: mit Ball Tiefer Spielmacher statt Defensiver Mittelfeldspieler, ohne Ball nicht genannt; Rollen-Score hier mit Standardrollen gerechnet. Keidel seit 06.07.2027 Stamm-RV (Doppelrolle); danach Stark."
+  "DM Svanberg":
+    mit: "Box-to-Box-Spieler"
+    ohne: "Pressender Sechser"
+    stamm: [Stage, Svanberg, Reis]
+    hinweis: "Rechter Sechser. Seit 03.07.2027 ohne Ball Pressender Sechser (bis 2026/27 Flügelsichernder Sechser). Amatucci seit 04.09.2027 unter DM Lynen (Option für Lynen), nicht mehr hier."
+  "OM r":
+    mit: "Flügelspieler"
+    ohne: "Mitarbeitender Außenspieler"
+    stamm: [Gulliksen, Erevbenagie]
+    hinweis: "Stand 23.02.2028 (Entscheidung Jimmy): Gulliksen Stamm M r (Arthur jetzt RV); damit überholt, was folgt, soweit es die Besetzung betrifft. Seit 19.02.2028 ohne Ball Mitarbeitender Außenspieler auf M r / M l (4-4-1-1). Seit 03.07.2027 (bis 2026/27 Außenstürmer / Umschaltflügelspieler). Seit 06.07.2027 Arthur (vorher RV); kein Transfer OM r nötig. Seit 17.07.2027: Mbangula nicht mehr im Kader; Chuki nur als Plan E (mit Ball Äußerer Spielmacher, ohne Ball Inverser Umschaltflügelspieler), Rollen-Score hier mit Standardrollen gerechnet. Seit 04.09.2027 Backups Guliashvili, dann Chuki (Plan E). Guliashvili erster Backup trotz Rollen-Score Vorsaison 32 (Daten vermutlich aus anderer Position), Neubewertung nach 5 BL-Spielen mit echten Einsätzen. Arthur verletzt seit 16.10.2027 (Dauer offen), Guliashvili vertritt; fällt auch er aus: Plan E. Agu am 20.10.2027 als zusätzliche offensive Wechseloption getestet, keine beschlossene Reihenfolge."
+  "OM z":
+    mit: "Vorgeschobener Spielmacher"
+    ohne: "Mitarbeitender Zehner"
+    stamm: [Chuki, Yamamoto]
+    hinweis: "Stand 23.02.2028 (Entscheidung Jimmy): Ersatz Yamamoto. Seit 03.07.2027: mit Ball Vorgeschobener Spielmacher statt Zweiter Stürmer. Seit 17.07.2027 Medina Rotation hinter Chuki (nicht DM); Medina wieder im Einsatz (Start OM z in Meppen 27.10.2027; Verletzung vom 23.08.2027 überholt, Genesungsdatum nicht erfasst)."
+  "OM l":
+    mit: "Halbraumflügel"
+    ohne: "Mitarbeitender Außenspieler"
+    stamm: [Grüll, Medina]
+    hinweis: "Stand 23.02.2028 (Entscheidung Jimmy): mit Ball Halbraumflügel (UI HFl), Ersatz Medina; damit überholt, was folgt, soweit es Rolle mit Ball und Besetzung betrifft. Seit 19.02.2028 ohne Ball Mitarbeitender Außenspieler auf M r / M l (4-4-1-1). Grüll in den 6 Spielen 09.10.–30.10.2027 wieder auf OM l (Verletzung vom 14.08.2027 überholt, Genesungsdatum nicht erfasst). Seit 04.09.2027 Backups Guliashvili, Erevbenagie (Manneh jetzt Stamm-ST). Solange Arthur fehlt und Guliashvili OM r spielt, ist Erevbenagie erster Backup OM l (Entscheidung Jimmy, Datenstand 31.10.2027). Guliashvili erster Backup trotz Rollen-Score Vorsaison 28 (Daten vermutlich aus anderer Position), Neubewertung nach 5 BL-Spielen mit echten Einsätzen."
+  ST:
+    mit: "Halbraumstürmer"
+    ohne: "Mittelstürmer"
+    stamm: [Ilenikhena, Manneh, Kaars]
+    hinweis: "Stand 23.02.2028 (Entscheidung Jimmy): Reihenfolge Ilenikhena, Manneh, Kaars. Seit 03.07.2027 (bis 2026/27 Zielspieler / Zentraler Umschaltstürmer). Seit 04.09.2027 Manneh Stamm, Kaars Backup/Joker; Itten nicht mehr im Kader. Topp nur Plan D (mit Ball Zielspieler, Joker ~30 Min.); Rollen-Score hier mit Standardrollen gerechnet. Kaars nicht für die Europa League registriert (Stand 20.10.2027): dort Topp hinter Manneh."
+
+# Test 3-4-1-2 (15.-17.07.2028), beendet. Wird von keinem Skript gelesen.
+slots_3412:
+  TW:
+    mit: "Ballspielender Torhüter"
+    ohne: "Libero-Torhüter"
+    stamm: [Hein, Reichert, Schlager]
+  "IV r":
+    mit: "Spielaufbauender Innenverteidiger"
+    ohne: "Stoppender Innenverteidiger"
+    stamm: [Román, Pfeiffer]
+  "IV z":
+    mit: "Innenverteidiger"
+    ohne: "Absichernder Innenverteidiger"
+    stamm: [Gechter, Pfeiffer, Schmetgens]
+  "IV l":
+    mit: "Halbraumverteidiger"
+    ohne: "Stoppender Halbraumverteidiger"
+    stamm: [Córdoba, Ndiaye]
+    hinweis: "Ndiaye als Backup mit Ball Hinterlaufender Halbraumverteidiger."
+  "FV r":
+    mit: "Flügelverteidiger"
+    ohne: "Flügelverteidiger"
+    stamm: [Pinto Pedrosa, Arthur, Keidel]
+  "FV l":
+    mit: "Flügelverteidiger"
+    ohne: "Flügelverteidiger"
+    stamm: [Muheim, Oppie, Ndiaye]
+  "DM l":
+    mit: "Defensiver Mittelfeldspieler"
+    ohne: "Abschirmender Sechser"
+    stamm: [Amatucci, Lynen, Keidel]
+  "DM r":
+    mit: "Box-to-Box-Spieler"
+    ohne: "Pressender Sechser"
+    stamm: [Stage, Lynen, Escobar]
+  "OM z":
+    mit: "Vorgeschobener Spielmacher"
+    ohne: "Mitarbeitender Zehner"
+    stamm: [Chuki, Manneh, Čović]
+    hinweis: "Manneh als Backup mit Ball Zweiter Stürmer."
+  "ST l":
+    mit: "Hängende Spitze"
+    ohne: "Mitarbeitender Mittelstürmer"
+    stamm: [Guliashvili, Grüll]
+  "ST r":
+    mit: "Knipser"
+    ohne: "Mittelstürmer"
+    stamm: [Manneh, Quetant, Musah]
+    hinweis: "Quetant als Backup mit Ball Zielspieler."
+
+# Zweite Taktik (taktik.md, "Slot 2"; Entscheidung Jimmy 19.02.2028). Noch von keinem Skript gelesen: rollen.py
+# --slot/--alle rechnet nur mit "slots" (Standard).
+slot2:
+  name: "4-1-3-2 BTN Konter"
+  slots:
+    "TW": {mit: "Torwart", ohne: "Libero-Torhüter", stamm: ["Hein"]}
+    "RV": {mit: "Außenverteidiger", ohne: "Außenverteidiger", stamm: ["Arthur"]}
+    "IV r": {mit: "Spielaufbauender Innenverteidiger", ohne: "Innenverteidiger", stamm: ["Gechter"]}
+    "IV l": {mit: "Innenverteidiger", ohne: "Innenverteidiger", stamm: ["Córdoba"]}
+    "LV": {mit: "Außenverteidiger", ohne: "Außenverteidiger", stamm: ["N'Diaye"]}
+    "DM": {mit: "Abkippender Sechser", ohne: "Defensiver Mittelfeldspieler", stamm: ["Lynen"]}
+    "M zr": {mit: "Weiter Achter", ohne: "Pressender Achter", stamm: ["Gulliksen"]}
+    "M z": {mit: "Offensiver Mittelfeldspieler", ohne: "ZM", stamm: ["Chuki", "Yamamoto"]}
+    "M zl": {mit: "Weiter Achter", ohne: "Pressender Achter", stamm: ["Stage"]}
+    "ST l": {mit: "Mittelstürmer", ohne: "Ausweichender Umschaltstürmer", stamm: ["Grüll"]}
+    "ST r": {mit: "Mittelstürmer", ohne: "Ausweichender Umschaltstürmer", stamm: ["Ilenikhena"]}

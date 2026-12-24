@@ -19,6 +19,8 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import benchmark as b
 import common
+import live
+import fmparse
 import per90
 import planer
 import rollen
@@ -92,7 +94,7 @@ ATTRIBUT_GRUPPEN: dict[str, list[str]] = {
 
 INFO_LABELS = {
     "nation": "Nation", "geburtsland": "Geburtsland", "groesse": "Größe", "fuss_links": "Linker Fuß",
-    "fuss_rechts": "Rechter Fuß", "idealpos": "Idealposition", "persoenlichkeit": "Persönlichkeit",
+    "fuss_rechts": "Rechter Fuß", "starker_fuss": "Starker Fuß", "idealpos": "Idealposition", "persoenlichkeit": "Persönlichkeit",
     "medienumgang": "Medienumgang", "rolle": "Einsatzzeiten", "rolle_tatsaechlich": "Tatsächliche Einsatzzeiten",
     "zufriedenheit": "Zufriedenheit", "gesamtzufriedenheit": "Gesamtzufriedenheit",
     "zufriedenheit_einsaetze": "Zufriedenheit Einsätze", "vertragsart": "Vertragsart",
@@ -258,6 +260,7 @@ def attribute_und_info(ctx: planer.Kontext, row: pd.DataFrame) -> dict:
     bevorzugt = None if snap_id is None or pd.isna(snap_id) else int(snap_id)
     conn = common.connect(ctx.db_path)
     try:
+        roh = ctx.attr_roh.get(str(r["uid"])) if ctx.attr_namen else None  # live geladen
         snap = _snapshot_fuer(conn, ctx.save, r["uid"], bevorzugt)
         info_snap = bevorzugt or (snap[0] if snap else None)
         info = []
@@ -268,21 +271,44 @@ def attribute_und_info(ctx: planer.Kontext, row: pd.DataFrame) -> dict:
             ):
                 if feld in INFO_LABELS and text:
                     info.append({"feld": feld, "label": INFO_LABELS[feld], "text": text})
-            info.sort(key=lambda e: list(INFO_LABELS).index(e["feld"]))
-        if not snap:
+        # Live-Stände kennen Persönlichkeit, Verletzung usw. nicht: aus dem letzten Export ergänzen, mit Datum
+        export = conn.execute(
+            "SELECT s.id, s.ingame_date FROM snapshots s JOIN players p ON p.snapshot_id = s.id "
+            "WHERE s.save = ? AND p.player_uid = ? AND s.view_type IN ('kader', 'suche') "
+            "AND s.source_file NOT LIKE 'live_%' ORDER BY s.ingame_date DESC, s.id DESC LIMIT 1",
+            (ctx.save, str(r["uid"])),
+        ).fetchone()
+        if export and export[0] != info_snap:
+            da = {e["feld"] for e in info}
+            stand = f"{pd.to_datetime(export[1]):%d.%m.%Y}"
+            for feld, text in conn.execute(
+                "SELECT field, text FROM player_info WHERE snapshot_id = ? AND player_uid = ?",
+                (export[0], str(r["uid"])),
+            ):
+                if feld in INFO_LABELS and text and feld not in da:
+                    info.append({"feld": feld, "label": f"{INFO_LABELS[feld]} (Stand {stand})", "text": text})
+        info.sort(key=lambda e: list(INFO_LABELS).index(e["feld"]))
+        if not snap and not roh:
             return {
-                "grund": "Keine Attribute in der DB: Spieler steht in keinem Kader- oder Suche-Export "
-                "(live gibt es Attribute nur für eigene Spieler).",
+                "grund": "Keine Attribute: Spieler steht in keinem gespeicherten Stand (scripts/live.py).",
                 "gruppen": [], "info": info,
             }  # fmt: skip
-        werte = {
-            a: {"wert": _w(v), "lo": _w(lo), "hi": _w(hi), "verdeckt": bool(m)}
-            for a, v, m, lo, hi in conn.execute(
-                "SELECT attribute, value, masked, lo, hi FROM player_attributes "
-                "WHERE snapshot_id = ? AND player_uid = ?",
-                (snap[0], str(r["uid"])),
-            )
-        }
+        if roh:
+            werte = {
+                a: {"wert": _w(v), "lo": _w(lo), "hi": _w(hi), "verdeckt": v is None}
+                for a, (v, lo, hi) in live.attr_entpacken(roh, ctx.attr_namen).items()
+            }
+            quelle = {"datum": fmparse.parse_date(ctx.stand.get("datum")), "ansicht": "live"}
+        else:
+            werte = {
+                a: {"wert": _w(v), "lo": _w(lo), "hi": _w(hi), "verdeckt": bool(m)}
+                for a, v, m, lo, hi in conn.execute(
+                    "SELECT attribute, value, masked, lo, hi FROM player_attributes "
+                    "WHERE snapshot_id = ? AND player_uid = ?",
+                    (snap[0], str(r["uid"])),
+                )
+            }
+            quelle = {"datum": snap[1], "ansicht": snap[2]}
     finally:
         conn.close()
     ist_tw = any(t == "GK" for t, _ in b.parse_positions(r["position"]))
@@ -299,7 +325,7 @@ def attribute_und_info(ctx: planer.Kontext, row: pd.DataFrame) -> dict:
         gruppen.append({"gruppe": "Weitere", "attribute": rest})
     n_spanne = sum(1 for w in werte.values() if w["wert"] is None and w["lo"] is not None)
     return {
-        "quelle": {"datum": snap[1], "ansicht": snap[2]}, "gruppen": gruppen, "info": info,
+        "quelle": quelle, "gruppen": gruppen, "info": info,
         "n_exakt": sum(1 for w in werte.values() if w["wert"] is not None), "n_spanne": n_spanne,
     }  # fmt: skip
 

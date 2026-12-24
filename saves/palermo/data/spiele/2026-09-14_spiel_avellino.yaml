@@ -1,0 +1,96 @@
+# Automatisch aus F3-Export 20261213_063617_715.json und SpielLogger-Mitschnitt 2026-09-14_avellino.jsonl.gz
+datum: 2026-09-14
+gegner: Avellino
+ort: A
+wettbewerb: Serie B
+taktik_slot: null
+werte:
+  tore:
+  - '1'
+  - '0'
+  ballbesitz:
+  - '70'
+  - '30'
+  schuesse:
+  - '19'
+  - '10'
+  schuesse_aufs_tor:
+  - '8'
+  - '2'
+  xg:
+  - 1,87
+  - 0,43
+  ppda:
+  - 12,22
+  - 21,33
+  grosschancen:
+  - '2'
+  - '0'
+  ecken:
+  - '14'
+  - '8'
+  prog_paesse:
+  - '47'
+  - '35'
+  passquote:
+  - '89'
+  - '80'
+  flankenquote:
+  - '22'
+  - '7'
+  fouls:
+  - '3'
+  - '6'
+  gelb:
+  - '0'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '123'
+  - '121'
+  notenschnitt:
+  - 7,2
+  - 6,5
+aufstellung:
+- slot: TW
+  spieler: Perin
+  uid: 43044345
+  rolle: TW
+- slot: IV r
+  spieler: Cassandro
+  uid: 43296005
+  tore: 1
+- slot: IV z
+  spieler: Bani
+  uid: 43091093
+- slot: IV l
+  spieler: Ceccaroni
+  uid: 43113705
+- slot: FV r
+  spieler: Pierozzi
+  uid: 43392081
+  rolle: FV
+- slot: DM r
+  spieler: Estévez
+  uid: 14131343
+  rolle: DM
+- slot: DM l
+  spieler: Ranocchia
+  uid: 43375253
+- slot: FV l
+  spieler: Augello
+  uid: 43096264
+  rolle: FV
+- slot: OM zr
+  spieler: Johnsen
+  uid: 53116120
+  rolle: OM
+- slot: OM zl
+  spieler: Palumbo
+  uid: 43161989
+  rolle: ZwS
+- slot: ST
+  spieler: Pohjanpalo
+  uid: 33027508

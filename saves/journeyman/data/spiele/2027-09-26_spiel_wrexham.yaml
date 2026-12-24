@@ -1,0 +1,89 @@
+# Automatisch aus F3-Export 20261205_123235_552.json und SpielLogger-Mitschnitt 2027-09-26_wrexham.jsonl.gz
+datum: 2027-09-26
+gegner: Wrexham
+ort: H
+wettbewerb: Adran Premier
+taktik_slot: null
+werte:
+  tore:
+  - '0'
+  - '0'
+  ballbesitz:
+  - '48'
+  - '52'
+  schuesse:
+  - '2'
+  - '4'
+  schuesse_aufs_tor:
+  - '0'
+  - '2'
+  xg:
+  - 0,08
+  - 0,43
+  ppda:
+  - 20,73
+  - 15,17
+  grosschancen:
+  - '0'
+  - '1'
+  ecken:
+  - '5'
+  - '4'
+  prog_paesse:
+  - '33'
+  - '29'
+  passquote:
+  - '87'
+  - '90'
+  flankenquote:
+  - '7'
+  - '20'
+  fouls:
+  - '11'
+  - '8'
+  gelb:
+  - '1'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '105'
+  - '109'
+  notenschnitt:
+  - 6,8
+  - 6,8
+aufstellung:
+- slot: TW
+  spieler: Tarullo
+  uid: '2000436986'
+  rolle: TW
+- slot: IV r
+  spieler: Williams
+  uid: '2000312488'
+- slot: IV z
+  spieler: Humphries
+  uid: '2000378135'
+  rolle: IV
+- slot: IV l
+  spieler: Jarrett
+  uid: '2000337007'
+- slot: FV r
+  spieler: Lake
+  uid: '2000312497'
+  rolle: FV
+- slot: DM l
+  spieler: Rowe
+  uid: '2000109362'
+  rolle: DM
+- slot: FV l
+  spieler: Mazrouai
+  uid: '2000260784'
+  rolle: FV
+- slot: OM zr
+  spieler: Chivers
+  uid: '2000306866'
+  rolle: VSm
+- slot: ST
+  spieler: Deacon
+  uid: '2000311146'

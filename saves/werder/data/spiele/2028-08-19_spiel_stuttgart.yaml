@@ -1,0 +1,95 @@
+# Automatisch aus F9-Export 20261129_005516_856.json und SpielLogger-Mitschnitt 2028-08-19_stuttgart.jsonl.gz
+datum: 2028-08-19
+gegner: Stuttgart
+ort: A
+wettbewerb: Bundesliga
+# Start mit light, nach dem 0:1 (20') auf Slot 2 gewechselt (Angabe Jimmy); Slot = überwiegend gespielte Taktik
+taktik_slot: 4-1-3-2 BTN Konter
+werte:
+  tore:
+  - '0'
+  - '2'
+  ballbesitz:
+  - '53'
+  - '47'
+  schuesse:
+  - '6'
+  - '12'
+  schuesse_aufs_tor:
+  - '2'
+  - '5'
+  xg:
+  - 0,77
+  - 1,68
+  ppda:
+  - 17,08
+  - 19,66
+  grosschancen:
+  - '0'
+  - '2'
+  ecken:
+  - '1'
+  - '8'
+  prog_paesse:
+  - '43'
+  - '35'
+  passquote:
+  - '90'
+  - '89'
+  flankenquote:
+  - '10'
+  - '25'
+  fouls:
+  - '9'
+  - '8'
+  gelb:
+  - '1'
+  - '1'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '132'
+  - '135'
+  notenschnitt:
+  - 6,7
+  - 7,2
+aufstellung:
+- slot: TW
+  spieler: Hein
+  uid: 28121290
+- slot: RV
+  spieler: Pinto Pedrosa
+  uid: 2000258809
+  rolle: FV
+- slot: IV r
+  spieler: Gechter
+  uid: 2000071246
+  rolle: IV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+- slot: LV
+  spieler: Muheim
+  uid: 28100045
+  rolle: FV
+- slot: DM
+  spieler: Román
+  uid: 2000230119
+- slot: M zr
+  spieler: Adeh
+  uid: 2000327143
+  rolle: OM
+- slot: M z
+  spieler: Čović
+  uid: 2000330177
+- slot: M zl
+  spieler: Amatucci
+  uid: 2000025303
+- slot: ST r
+  spieler: Guliashvili
+  uid: 59138345
+- slot: ST l
+  spieler: Manneh
+  uid: 2000195393

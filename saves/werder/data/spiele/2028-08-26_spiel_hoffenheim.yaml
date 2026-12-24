@@ -1,0 +1,98 @@
+# Automatisch aus F9-Export 20261129_094315_281.json und SpielLogger-Mitschnitt 2028-08-26_hoffenheim.jsonl.gz
+datum: 2028-08-26
+gegner: Hoffenheim
+ort: A
+wettbewerb: Bundesliga
+taktik_slot: 4-1-3-2 BTN Konter
+werte:
+  tore:
+  - '2'
+  - '0'
+  ballbesitz:
+  - '43'
+  - '57'
+  schuesse:
+  - '6'
+  - '11'
+  schuesse_aufs_tor:
+  - '4'
+  - '5'
+  xg:
+  - 1,04
+  - 1,39
+  ppda:
+  - 14,71
+  - 11,82
+  grosschancen:
+  - '2'
+  - '0'
+  ecken:
+  - '3'
+  - '9'
+  prog_paesse:
+  - '44'
+  - '36'
+  passquote:
+  - '87'
+  - '92'
+  flankenquote:
+  - '30'
+  - '15'
+  fouls:
+  - '8'
+  - '11'
+  gelb:
+  - '2'
+  - '2'
+  rot:
+  - '0'
+  - '0'
+  laufleistung:
+  - '125'
+  - '125'
+  notenschnitt:
+  - 7,1
+  - 6,6
+aufstellung:
+- slot: TW
+  spieler: Hein
+  uid: 28121290
+- slot: RV
+  spieler: Keidel
+  uid: 2000069240
+  rolle: AV
+- slot: IV r
+  spieler: Gechter
+  uid: 2000071246
+  rolle: IV
+- slot: IV l
+  spieler: Córdoba
+  uid: 2000079847
+  rolle: IV
+  tore: 1
+- slot: LV
+  spieler: Muheim
+  uid: 28100045
+  rolle: AV
+- slot: DM
+  spieler: Lynen
+  uid: 18096574
+- slot: M zr
+  spieler: Adeh
+  uid: 2000327143
+  rolle: OM
+  vorlagen: 1
+- slot: M z
+  spieler: Chuki
+  uid: 2000139344
+  vorlagen: 1
+- slot: M zl
+  spieler: Amatucci
+  uid: 2000025303
+- slot: ST r
+  spieler: Guliashvili
+  uid: 59138345
+  tore: 1
+- slot: ST l
+  spieler: Stepanov
+  uid: 2000290285
